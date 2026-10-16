@@ -17,19 +17,19 @@ export async function GET(request: NextRequest) {
     const mdContent = `# Contact Me
 
 - **Name**: Rajeev Puri
-- **Email**: contact@rajeevpuri.com.np
+- **Email**: contact@razeev.com
 - **GitHub**: https://github.com/razeevascx
-- **Website**: https://rajeevpuri.com.np
+- **Website**: https://razeev.com
 
 ## Social Links
 ${socialLinks.map(s => `- **${s.name}**: [${s.username || s.name}](${s.url})`).join("\n")}
 
 ## Legend
-- Home: curl rajeevpuri.com.np/llms.txt
-- About: curl rajeevpuri.com.np/about/llms.txt
-- Projects: curl rajeevpuri.com.np/projects/llms.txt
-- Blog: curl rajeevpuri.com.np/blog/llms.txt
-- Contact: curl rajeevpuri.com.np/contact/llms.txt
+- Home: curl razeev.com/llms.txt
+- About: curl razeev.com/about/llms.txt
+- Projects: curl razeev.com/projects/llms.txt
+- Blog: curl razeev.com/blog/llms.txt
+- Contact: curl razeev.com/contact/llms.txt
 `;
     return CurlResponse(mdContent);
   }
@@ -37,10 +37,10 @@ ${socialLinks.map(s => `- **${s.name}**: [${s.username || s.name}](${s.url})`).j
   const contactInfo = `  ${colors.GRAY}// Contact Information${colors.RESET}
   ${colors.YELLOW}{${colors.RESET}
     ${colors.LIGHT_CYAN}name${colors.RESET}: ${colors.CYAN}"Rajeev Puri"${colors.RESET},
-    ${colors.LIGHT_CYAN}email${colors.RESET}: ${colors.CYAN}"contact@rajeevpuri.com.np"${colors.RESET},
+    ${colors.LIGHT_CYAN}email${colors.RESET}: ${colors.CYAN}"contact@razeev.com"${colors.RESET},
     ${colors.LIGHT_CYAN}title${colors.RESET}: ${colors.CYAN}"BSc Student && Software Engineer"${colors.RESET},
     ${colors.LIGHT_CYAN}github${colors.RESET}: ${colors.CYAN}"https://github.com/razeevascx"${colors.RESET},
-    ${colors.LIGHT_CYAN}website${colors.RESET}: ${colors.CYAN}"https://rajeevpuri.com.np"${colors.RESET}
+    ${colors.LIGHT_CYAN}website${colors.RESET}: ${colors.CYAN}"https://razeev.com"${colors.RESET}
   ${colors.YELLOW}}${colors.RESET}`;
 
   const socialLinksContent = socialLinks
@@ -68,7 +68,7 @@ ${socialLinks.map(s => `- **${s.name}**: [${s.username || s.name}](${s.url})`).j
   const quickActions = `
   ${colors.GOLD}${colors.BOLD}🚀 Quick Actions${colors.RESET}
 
-  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl rajeevpuri.com.np/projects/llms.txt${colors.RESET} ${colors.DIM}View my work${colors.RESET}
+  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl razeev.com/projects/llms.txt${colors.RESET} ${colors.DIM}View my work${colors.RESET}
 `;
 
   const content = `${Header("CONTACT", "04", " Get in touch with me")}

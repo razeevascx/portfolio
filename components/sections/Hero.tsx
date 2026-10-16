@@ -126,7 +126,7 @@ export default function Hero() {
 
               <motion.div variants={itemVariants} className="max-w-xl mb-8 md:mb-12 ">
                 <CopyCommand
-                  command="curl -L https://rajeevpuri.com.np"
+                  command="curl -L https://razeev.com"
                   label="View in terminal"
                 />
               </motion.div>

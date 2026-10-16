@@ -84,6 +84,14 @@ Built with **Next.js 16** and **React 19**, it serves as both a showcase of tech
 6. **Verify installation**
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Image storage
+
+Site artwork and the project fallback image live in the Cloudflare R2 `portfolio` bucket,
+under `site/`, served from `https://assests.rajeevpuri.com.np`. Unused `ogbg.png`
+and `oglogo.png` are preserved under `archive/` in the same bucket.
+Only `public/logo.svg` and Next.js's `app/opengraph-image.png` remain local.
+Images supplied by Notion keep their existing remote sources.
+
 ## License
 
 This project is licensed under the **ISC License** — see the [package.json](package.json) file for details.

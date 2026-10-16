@@ -1,29 +1,24 @@
 import {
-  ReactLight,
   Docker,
   Python,
   TailwindCSS,
   TypeScript,
   Nextjs,
-  Vite,
-  Nodejs,
+
   Figma,
-  Firebase,
-  ExpressjsDark,
+
   MongoDBDark,
-  MySQLDark,
+
   Supabase,
   Spring,
-  FramerDark,
-  Git,
-  Postman,
+
   Java,
   BashDark,
   C,
   GoDark,
   AmazonWebServicesDark,
   ShadcnUiDark,
-  PrismaDark,
+
   Bun,
   GoogleAnalytics,
   Meta,
@@ -31,25 +26,21 @@ import {
   GoogleCloud,
   VercelDark,
   GraphQL,
-  Redux,
-  Zod,
+
   Redis,
   PostgreSQL,
-  ESLintDark,
-  PrettierDark,
-  GitHubDark,
+
   Cloudflare,
   Kubernetes,
   ClerkLight,
   Stripe,
-  Notion,
+
   XDark,
   Pinterest,
   ModelContextProtocolDark,
   Shopify,
   ElysiaJS,
   TurborepoDark,
-  TanStack,
   ResendDark,
   OpenClaw,
   ApacheKafkaDark,
@@ -136,11 +127,11 @@ export const frameworksAndTools: Skill[] = [
     icon:<TurborepoDark className="size-10" />,
     description:"A high-performance build system for JavaScript and TypeScript monorepos.",
   },
-  {
-    label:"TanStack",
-    icon:<TanStack className="size-10" />,
-    description:"A set of open-source tools for building modern web applications.",
-  },
+  // {
+  //   label:"TanStack",
+  //   icon:<TanStack className="size-10" />,
+  //   description:"A set of open-source tools for building modern web applications.",
+  // },
 
   {
     label: "TailwindCSS",

@@ -24,11 +24,11 @@ ${p.description}
 `).join("\n\n")}
 
 ## Legend
-- Home: curl rajeevpuri.com.np/llms.txt
-- About: curl rajeevpuri.com.np/about/llms.txt
-- Projects: curl rajeevpuri.com.np/projects/llms.txt
-- Blog: curl rajeevpuri.com.np/blog/llms.txt
-- Contact: curl rajeevpuri.com.np/contact/llms.txt
+- Home: curl razeev.com/llms.txt
+- About: curl razeev.com/about/llms.txt
+- Projects: curl razeev.com/projects/llms.txt
+- Blog: curl razeev.com/blog/llms.txt
+- Contact: curl razeev.com/contact/llms.txt
 `;
     return CurlResponse(mdContent);
   }
@@ -60,8 +60,8 @@ ${wrappedDescription}
 
   ${colors.DIM}I'm always open to discussing new projects and opportunities.${colors.RESET}
 
-  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl rajeevpuri.com.np/contact/llms.txt${colors.RESET}  ${colors.DIM}Get in touch${colors.RESET}
-  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl rajeevpuri.com.np/services/llms.txt${colors.RESET}  ${colors.DIM}See what I can do for you${colors.RESET}`;
+  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl razeev.com/contact/llms.txt${colors.RESET}  ${colors.DIM}Get in touch${colors.RESET}
+  ${colors.BRIGHT_CYAN}▸${colors.RESET} ${colors.CYAN}curl razeev.com/services/llms.txt${colors.RESET}  ${colors.DIM}See what I can do for you${colors.RESET}`;
 
   const content = `${Header("PROJECTS", "02", " Showcase of my work")}
 ${projectsContent.join("\n")}

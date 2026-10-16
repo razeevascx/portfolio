@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rajeevpuri.com.np"),
+  metadataBase: new URL("https://razeev.com"),
   title: {
     default: "Rajeev Puri",
     template: "%s ",
@@ -69,12 +69,9 @@ export const metadata: Metadata = {
     "Fintech Development",
     "Scalable SaaS",
   ],
-  authors: [{ name: "Rajeev Puri", url: "https://rajeevpuri.com.np" }],
+  authors: [{ name: "Rajeev Puri", url: "https://razeev.com" }],
   creator: "Rajeev Puri",
   category: "technology",
-  alternates: {
-    canonical: "https://rajeevpuri.com.np",
-  },
   icons: {
     icon: "/logo.svg",
   },
@@ -93,7 +90,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://rajeevpuri.com.np",
+    url: "https://razeev.com",
     siteName: "Rajeev Puri ",
     title: "Rajeev Puri ",
   },
@@ -109,9 +106,9 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://rajeevpuri.com.np/#person",
+      "@id": "https://razeev.com/#person",
       name: "Rajeev Puri",
-      url: "https://rajeevpuri.com.np",
+      url: "https://razeev.com",
       jobTitle: "Software Engineer",
       address: {
         "@type": "PostalAddress",
@@ -120,7 +117,7 @@ const jsonLd = {
       },
       description:
         "Full-stack Software Engineer based in London, UK, specializing in Next.js, React, TypeScript, and scalable Cloud Architecture. Expert in building high-performance web applications and system design.",
-      email: "contact@rajeevpuri.com.np",
+      email: "contact@razeev.com",
       sameAs: [
         "https://github.com/razeevascx",
         "https://linkedin.com/in/razeevasnx",
@@ -143,12 +140,12 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://rajeevpuri.com.np/#website",
-      url: "https://rajeevpuri.com.np",
+      "@id": "https://razeev.com/#website",
+      url: "https://razeev.com",
       name: "Rajeev Puri Portfolio",
       description:
         "Professional portfolio of Rajeev Puri, a London-based software engineer specializing in Next.js and System Architecture.",
-      publisher: { "@id": "https://rajeevpuri.com.np/#person" },
+      publisher: { "@id": "https://razeev.com/#person" },
     },
   ],
 };

@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   title: "About | Rajeev Puri",
   description: "Learn more about Rajeev Puri, a software engineer with expertise in Next.js, React, and modern web technologies.",
   alternates: {
-    canonical: "https://rajeevpuri.com.np/about",
+    canonical: "https://razeev.com/about",
   },
   openGraph: {
     title: "About | Rajeev Puri",
     description: "Learn more about Rajeev Puri, a software engineer with expertise in Next.js, React, and modern web technologies.",
-    url: "https://rajeevpuri.com.np/about",
+    url: "https://razeev.com/about",
     type: "website",
   },
 };

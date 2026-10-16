@@ -18,6 +18,7 @@ interface SocialiconProps {
   className?: string;
   links?: SocialLink[];
   showLabel?: boolean;
+  showIcon?: boolean;
   showUsername?: boolean;
 }
 
@@ -28,6 +29,7 @@ function Socialicons({
   className,
   showUsername = false,
   showLabel = false,
+  showIcon = true,
 }: Readonly<SocialiconProps>) {
   const renderLinks = links || socialLinks;
   const sizeClasses = {
@@ -49,7 +51,7 @@ function Socialicons({
           whileTap={{ scale: 0.95 }}
           aria-label={showUsername && link.username ? `${link.name}: ${link.username}` : link.name}
         >
-          {link.icon}
+          {showIcon && link.icon}
           {showLabel && link.name && (
             <span className="text-sm font-bold">{link.name}</span>
           )}

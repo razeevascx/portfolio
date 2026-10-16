@@ -39,11 +39,11 @@ I believe that great software isn't just written in code—it's fueled by curios
 - **Lifelong Learner**: Always exploring new horizons in technology and design.
 
 ## Legend
-- Home: curl rajeevpuri.com.np/llms.txt
-- About: curl rajeevpuri.com.np/about/llms.txt
-- Projects: curl rajeevpuri.com.np/projects/llms.txt
-- Blog: curl rajeevpuri.com.np/blog/llms.txt
-- Contact: curl rajeevpuri.com.np/contact/llms.txt
+- Home: curl razeev.com/llms.txt
+- About: curl razeev.com/about/llms.txt
+- Projects: curl razeev.com/projects/llms.txt
+- Blog: curl razeev.com/blog/llms.txt
+- Contact: curl razeev.com/contact/llms.txt
 `;
     return CurlResponse(mdContent);
   }

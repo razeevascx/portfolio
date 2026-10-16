@@ -6,13 +6,13 @@ import { Mail } from "lucide-react";
 import Service from "./Service";
 
 function Contact({ isPage = false }: { isPage?: boolean }) {
-  const email = "contact@rajeevpuri.com.np";
+  const email = "contact@razeev.com";
   const emailCode = `{
     name: "Rajeev Puri",
     email: "${email}",
     title: "BSc Student && Software Engineer",
     gitHub: "https://github.com/razeevascx",
-    website: "https://rajeevpuri.com.np",
+    website: "https://razeev.com",
 }`;
 
   return (

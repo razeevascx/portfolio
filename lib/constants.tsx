@@ -71,6 +71,7 @@ export interface Project {
   description: string;
   link: string;
   liveLink?: string;
+  image?: string;
   tech: Record<string, { id: string; icon: React.ReactNode | null }>;
   featured?: boolean;
   stars?: number;
@@ -79,8 +80,8 @@ export interface Project {
 
 export const socialLinks: SocialLink[] = [
   {
-    name: "X (Formerly Twitter)",
-    url: "https://x.com/razeev_asnx",
+    name: "X",
+    url: "https://x.com/razeevascx",
     icon: <IconXTwitter className="w-6 h-6" />,
     hoverColor: "hover:text-white",
     bgColor: "bg-white/10",
@@ -89,7 +90,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/razeevasnx",
+    url: "https://www.linkedin.com/in/razeevascx",
     icon: <IconLinkedin className="w-6 h-6" />,
     hoverColor: "hover:text-blue-600",
     bgColor: "bg-blue-600/10",
@@ -107,12 +108,12 @@ export const socialLinks: SocialLink[] = [
   },
   {
     name: "Mail",
-    url: "mailto:contact@rajeevpuri.com.np",
+    url: "mailto:contact@razeev.com",
     icon: <Mail size={30} />,
     hoverColor: "hover:text-blue-400",
     bgColor: "bg-blue-400/10",
     description: "Mail service",
-    username: "contact@rajeevpuri.com.np",
+    username: "contact@razeev.com",
   },
 ];
 
@@ -252,7 +253,7 @@ export const projectList = [
     description:
       "Portfolio website to showcase my ideas - A modern, responsive personal portfolio built with Next.js, featuring smooth animations and professional design.",
     link: "https://github.com/razeevascx/Portfolio",
-    liveLink: "https://rajeevpuri.com.np",
+    liveLink: "https://razeev.com",
     tech: {
       nextjs: {
         id: "Next.js",

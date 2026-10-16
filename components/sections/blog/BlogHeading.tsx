@@ -1,7 +1,7 @@
 import { Children, isValidElement } from 'react';
 
 interface BlogHeadingProps {
-  level?: 'h1' | 'h2' | 'h3';
+  level?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   children: React.ReactNode;
   className?: string;
 }
@@ -30,12 +30,15 @@ export function BlogHeading({
   children,
   className = '',
 }: BlogHeadingProps) {
-  const baseStyles = 'text-foreground font-geist scroll-m-20 mb-4 mt-8 first:mt-0 tracking-tight';
+  const baseStyles = 'text-foreground scroll-m-24 mb-4 mt-10 first:mt-0 font-semibold leading-snug tracking-tight';
 
   const sizeStyles = {
-    h1: "text-4xl md:text-5xl lg:text-6xl leading-[0.95] font-extrabold text-balance ",
-    h2: "text-3xl md:text-4xl lg:text-5xl border-b pb-2 font-semibold tracking-tight first:mt-0 leading-[0.95]",
-    h3: "text-2xl md:text-3xl lg:text-4xl leading-[0.95] font-semibold tracking-tight",
+    h1: "text-3xl md:text-4xl",
+    h2: "text-2xl md:text-3xl",
+    h3: "text-xl md:text-2xl",
+    h4: "text-lg md:text-xl",
+    h5: "text-base md:text-lg",
+    h6: "text-base md:text-lg",
   };
 
   const HeadingTag = level;

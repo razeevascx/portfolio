@@ -29,6 +29,9 @@
       "@/shaders/*": [
         "./shaders/*"
       ],
+      "@/hooks/*":[
+"./hooks/*"
+      ],
       "@/components/*": [
         "./components/*"
       ],

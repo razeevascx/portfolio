@@ -136,7 +136,7 @@ export default async function Image() {
 							color: "rgba(255,255,255,0.66)",
 						}}
 					>
-						<span>rajeevpuri.com.np</span>
+						<span>razeev.com</span>
 						<span>Portfolio · Blog · Projects</span>
 					</div>
 				</div>

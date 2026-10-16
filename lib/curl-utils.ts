@@ -59,7 +59,7 @@ function centerInWidth(line: string, width: number): string {
 
 // ─── URL ─────────────────────────────────────────────────────────────────────
 
-const DEFAULT_URL = process.env.BASE_URL ?? "rajeevpuri.com.np";
+const DEFAULT_URL = process.env.BASE_URL ?? "razeev.com";
 
 // ─── ASCII Banner ─────────────────────────────────────────────────────────────
 
@@ -119,7 +119,7 @@ export function Header(title: string, number: string, desc: string): string {
     "CYAN",
     "IBM Z Student Ambassador | Software Engineer | Linux Enthusiast",
   );
-  const links = `${paint("CYAN", "rajeevpuri.com.np")} ${paint("PURPLE", "|")} ${paint("CYAN", "github.com/razeevascx")}`;
+  const links = `${paint("CYAN", "razeev.com")} ${paint("PURPLE", "|")} ${paint("CYAN", "github.com/razeevascx")}`;
   const source = `${paint("CYAN", "Source:")} ${paint("CYAN", "github.com/razeevascx/portfolio")}`;
 
   const sectionTitle =

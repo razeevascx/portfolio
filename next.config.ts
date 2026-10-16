@@ -5,7 +5,7 @@ const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' va.vercel-scripts.com cal.com cdn.cal.com app.cal.com;
   style-src 'self' 'unsafe-inline' cal.com cdn.cal.com app.cal.com;
-  img-src 'self' blob: data: avatars.githubusercontent.com storage.efferd.com images.credly.com images.unsplash.com brandfetch.com *.amazonaws.com *.s3.*.amazonaws.com cal.com app.cal.com;
+  img-src 'self' blob: data: assests.rajeevpuri.com.np avatars.githubusercontent.com storage.efferd.com images.credly.com images.unsplash.com brandfetch.com *.amazonaws.com *.s3.*.amazonaws.com cal.com app.cal.com;
   font-src 'self' cal.com app.cal.com;
   connect-src 'self' cal.com api.cal.com app.cal.com;
   frame-src cal.com https://cal.com app.cal.com https://app.cal.com;
@@ -19,6 +19,16 @@ const ContentSecurityPolicy = `
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  redirects() {
+    return ["rajeevpuri.com.np", "www.rajeevpuri.com.np", "www.razeev.com"].map(
+      (host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host.replace(/\./g, "\\.") }],
+        destination: "https://razeev.com/:path*",
+        permanent: true,
+      }),
+    );
+  },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
     remotePatterns: [

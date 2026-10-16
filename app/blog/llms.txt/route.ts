@@ -33,11 +33,11 @@ ${post.tags.length > 0 ? `- **Tags**: ${post.tags.join(", ")}` : ""}
 `).join("\n")}
 
 ## Legend
-- Home: curl rajeevpuri.com.np/llms.txt
-- About: curl rajeevpuri.com.np/about/llms.txt
-- Blog: curl rajeevpuri.com.np/blog/llms.txt
-- Projects: curl rajeevpuri.com.np/projects/llms.txt
-- Contact: curl rajeevpuri.com.np/contact/llms.txt
+- Home: curl razeev.com/llms.txt
+- About: curl razeev.com/about/llms.txt
+- Blog: curl razeev.com/blog/llms.txt
+- Projects: curl razeev.com/projects/llms.txt
+- Contact: curl razeev.com/contact/llms.txt
 `;
     return CurlResponse(mdContent);
   }

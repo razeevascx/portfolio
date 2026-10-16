@@ -1,131 +1,168 @@
-import * as motion from "motion/react-client";
-import { navlink as quicklink } from "@/lib/data/Navlink";
-import { Mail } from "lucide-react";
+import { navlink as quicklink } from "@/lib/Navlinks";
 import Container from "@/components/Container";
 import { Suspense } from "react";
 import { currentYear } from "@/lib/utils";
 import Image from "next/image";
+import FooterArt from "@/components/FooterArt";
+import Socialicons from "@/components/ui/Socialicons";
+import CalBookingButton from "@/components/ui/CalBookingButton";
 
+const aiPrompt = encodeURIComponent(
+  "Using https://razeev.com, explain why I should hire Rajeev Puri for software development. Cover his skills, what makes his work stand out, the projects he has built, and what his portfolio reveals about how he works. Base your answer on the website and distinguish documented experience from inference.",
+);
+const aiLinks = [
+  {
+    title: "Gemini",
+    url: `https://www.google.com/search?udm=50&q=${aiPrompt}`,
+  },
+  { title: "Claude", url: `https://claude.ai/new?q=${aiPrompt}` },
+  { title: "ChatGPT", url: `https://chatgpt.com/?q=${aiPrompt}` },
+  { title: "Perplexity", url: `https://www.perplexity.ai/search?q=${aiPrompt}` },
+  { title: "Grok", url: `https://grok.com/?q=${aiPrompt}` },
+];
 
-function Footer() {
- const llms = [
-   {
-     id: "llms-file",
-     title: "llms.txt",
-     url: "/llms.txt",
-     icon: "llms.txt",
-     hoverColor: "hover:text-blue-400",
-     bgColor: "bg-blue-400/10",
-     description: "Explore the llms.txt file...",
-   },
- ];
+// Verified public product deployments.
+const products = [
+  { title: "Starboard", url: "https://starboard.razeev.com" },
+  { title: "Hangry UI", url: "https://ui.razeev.com" },
+  { title: "Qwizzed", url: "https://qwizzed.rajeevpuri.com.np" },
+];
+
+function ProductLinks() {
   return (
-    <footer className="mt-20 border-t border-zinc-900  selection:bg-blue-600 selection:text-white overflow-hidden">
-      <div className="h-0.5 bg-linear-to-r from-transparent via-accent-purple/35 to-transparent w-full" />
+    <nav aria-label="Products" className="grid">
+      {products.map((product) => (
+        <a
+          key={product.title}
+          href={product.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-11 items-center py-2.5 text-sm font-medium leading-6 text-zinc-400 transition-colors hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {product.title}
+        </a>
+      ))}
+    </nav>
+  );
+}
 
+export default function Footer() {
+  return (
+    <footer className="relative mt-20 overflow-hidden border-t border-border selection:bg-blue-600 selection:text-white">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/60 to-transparent"
+      />
       <Container>
-        <ShipItCTA />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-b border-zinc-900">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="p-8 space-y-6 border-b md:border-b-0 md:border-r border-zinc-900"
-          >
+        <div className="space-y-8 border-b border-border px-5 py-10 md:space-y-10 md:px-10 md:py-12">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <h2 className="text-3xl font-semibold leading-tight tracking-tight text-zinc-100 md:text-5xl">
+              Ready to ship your product
+            </h2>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-8">
+              <a
+                href="/projects"
+                className="inline-flex min-h-11 items-center py-2.5 text-base font-medium leading-6 text-zinc-400 underline-offset-4 transition-colors hover:text-zinc-100 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                See my work
+              </a>
+              <CalBookingButton />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-b border-border px-5 py-10 md:grid-cols-4 lg:grid-cols-[1.4fr_repeat(4,1fr)] md:gap-8 md:px-10 md:py-14">
+          <div className="col-span-2 space-y-4 md:col-span-4 lg:col-span-1">
             <Image
-              src="/lettermark.svg"
+              src="https://assests.rajeevpuri.com.np/site/lettermark.svg"
               width={162}
               height={46}
-              alt="lettermark"
+              alt="Rajeev Puri"
               className="h-8 w-auto"
             />
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Building immersive digital experiences optimized for speed and
-              accessibility. Specializing in conversion-focused design and
-              robust software engineering.
-            </p>
-            <a
-              href="mailto:contact@rajeevpuri.com.np"
-              className="inline-flex items-center text-white hover:text-blue-400 transition-colors duration-300 group"
-            >
-              <Mail className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-medium">
-                contact@rajeevpuri.com.np
-              </span>
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="p-8  space-y-6 border-b md:border-b-0 border-border"
-          >
-            <h3 className="text-white text-xl font-semibold">Quick Links</h3>
-            <nav className="grid grid-cols-2 gap-2">
-              {[...quicklink, ...llms].map((link) => (
-                <motion.a
-                  key={link.id}
-                  href={link.url}
-                  className="flex items-center text-gray-400 hover:text-white transition-colors duration-300"
-                  whileHover={{ x: 4 }}
-                >
-                  <span>{link.title}</span>
-                </motion.a>
-              ))}
-            </nav>
-          </motion.div>
-
-
-        </div>
-
-        <div className="px-8  py-10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <Suspense>
-              <p className="text-gray-400 text-xs md:text-sm">
-                &copy; {currentYear} Rajeev Puri. All rights reserved.
+              <p className="text-sm leading-6 text-zinc-500">
+                &copy; {currentYear} Rajeev Puri.
               </p>
             </Suspense>
+          </div>
 
-            <nav className="flex gap-4 flex-wrap justify-center md:justify-end">
-              {[...quicklink, ...llms].map((link) => (
-                <motion.a
+          <div>
+            <h3 className="mb-4 text-base font-semibold leading-6 text-zinc-100">
+              Pages
+            </h3>
+            <nav aria-label="Footer navigation" className="grid">
+              {quicklink.map((link) => (
+                <a
                   key={link.id}
                   href={link.url}
-                  className="flex items-center text-gray-400 hover:text-white transition-colors duration-300"
-                  whileHover={{ x: 4 }}
+                  className="group flex min-h-11 items-center justify-between gap-3 py-2.5 text-sm font-medium leading-6 text-zinc-400 transition-colors hover:border-primary/50 hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <span>{link.title}</span>
-                </motion.a>
+                </a>
               ))}
             </nav>
           </div>
+          <div>
+            <h3 className="mb-4 text-base font-semibold leading-6 text-zinc-100">
+              Ask AI
+            </h3>
+            <nav aria-label="Ask AI about this portfolio" className="grid">
+              {aiLinks.map(({ title, url }) => (
+                <a
+                  key={title}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center gap-3 text-sm font-medium leading-6 text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  {title}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div>
+            <h3 className="mb-4 text-base font-semibold leading-6 text-zinc-100">
+              Product
+            </h3>
+            <ProductLinks />
+          </div>
+          <div>
+            <h3 className="mb-4 text-base font-semibold leading-6 text-zinc-100">
+              Social
+            </h3>
+            <Socialicons
+              size="sm"
+              showLabel
+              showIcon={false}
+              gap="gap-0"
+              className="flex-col items-start [&_a]:min-h-11 [&_a]:gap-3 [&_a]:text-zinc-400 [&_a:hover]:text-white [&_span]:font-medium [&_span]:leading-6 [&_svg]:size-6 [&_svg]:shrink-0"
+            />
+          </div>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between py-6">
+          <Socialicons
+            size="sm"
+            gap="gap-3"
+            className="items-center [&_a]:grid [&_a]:size-10 [&_a]:place-items-center [&_svg]:size-6"
+          />
+          <nav
+            aria-label="Footer quick links"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 lg:gap-x-8"
+          >
+            {...quicklink.map((link) => (
+              <a
+                key={link.id}
+                href={link.url}
+                className="py-2 text-sm leading-6 text-zinc-500 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                {link.title}
+              </a>
+            ))}
+          </nav>
+        </div>
+        <FooterArt />
       </Container>
     </footer>
   );
 }
-
-function ShipItCTA() {
-  return (
-    <section className="py-2 group overflow-hidden border-b border-zinc-900">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative z-10 px-6 text-5xl sm:text-6xl md:text-7xl lg:text-9xl"
-      >
-        <h2 className="font-black tracking-wide leading-tight md:leading-none select-none transition-all duration-700 ">
-          <span className="text-white block md:inline md:mx-2">SAY IT.</span>
-
-          <span className="text-zinc-800 block md:inline md:mx-2">SHARE IT.</span>
-
-          <span className="text-blue-600 block md:inline md:mx-2">SHIP IT.</span>
-        </h2>
-      </motion.div>
-    </section>
-  );
-}
-
-export default Footer;

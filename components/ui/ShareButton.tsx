@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Check, Share, TwitterIcon } from "lucide-react";
+import { ChevronDown, Check, Share, Nfc, LoaderCircle } from "lucide-react";
 import * as motion from "motion/react-client";
 import { AnimatePresence } from "motion/react";
 import { toast } from "react-hot-toast";
+import { getNfcReader } from "@/lib/web-nfc";
 import {
   ClaudeAI,
   GrokDark,
@@ -54,6 +55,9 @@ export default function ShareButton({
 }: Readonly<ShareButtonProps>) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [nfcAvailable, setNfcAvailable] = useState(false);
+  const [writingNfc, setWritingNfc] = useState(false);
+  const nfcWrite = useRef<AbortController | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,8 +65,48 @@ export default function ShareButton({
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    return () => {
+      document.removeEventListener("mousedown", handler);
+      nfcWrite.current?.abort();
+    };
   }, []);
+
+  const handleNfcShare = async () => {
+    if (nfcWrite.current) {
+      nfcWrite.current.abort();
+      return;
+    }
+    const Reader = getNfcReader();
+    if (!Reader) return;
+
+    const controller = new AbortController();
+    nfcWrite.current = controller;
+    setWritingNfc(true);
+    const toastId = toast.loading("Hold your phone near a writable NFC tag.", { style: toastStyle });
+    try {
+      await new Reader().write(
+        { records: [{ recordType: "url", data: pageUrl || window.location.href }] },
+        { signal: controller.signal },
+      );
+      toast.success("Blog link written to the NFC tag!", { id: toastId, style: toastStyle });
+      setOpen(false);
+    } catch (error) {
+      if (controller.signal.aborted) {
+        toast.dismiss(toastId);
+      } else {
+        const name = error instanceof Error ? error.name : "";
+        const message = name === "NotAllowedError"
+          ? "Allow NFC access to share this blog."
+          : name === "NotSupportedError"
+            ? "NFC is not available on this device."
+            : "Couldn't write the link. Turn on NFC and try a writable tag.";
+        toast.error(message, { id: toastId, style: toastStyle });
+      }
+    } finally {
+      nfcWrite.current = null;
+      setWritingNfc(false);
+    }
+  };
 
   const handleShare = async () => {
     try {
@@ -125,7 +169,10 @@ export default function ShareButton({
       </motion.button>
 
       <motion.button
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setNfcAvailable(getNfcReader() !== undefined);
+          setOpen((o) => !o);
+        }}
         whileTap={{ scale: 0.97 }}
         aria-expanded={open}
         aria-haspopup="menu"
@@ -162,6 +209,19 @@ export default function ShareButton({
                 {item.label}
               </a>
             ))}
+            {nfcAvailable && (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={handleNfcShare}
+                className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-zinc-200 hover:text-white hover:bg-zinc-700/50 transition-colors duration-100"
+              >
+                {writingNfc
+                  ? <LoaderCircle className="size-4 shrink-0 animate-spin text-zinc-400" />
+                  : <Nfc className="size-4 shrink-0 text-zinc-400" />}
+                {writingNfc ? "Cancel NFC sharing" : "Share with NFC"}
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

@@ -13,7 +13,7 @@ import { frameworksAndTools, language } from "@/lib/skills-data";
 export async function GET(request: NextRequest) {
   const userAgent = request.headers.get("user-agent") || "";
   const isCurl = isCurlRequest(userAgent);
-  const baseUrl = "https://rajeevpuri.com.np";
+  const baseUrl = "https://razeev.com";
 
   if (isCurl) {
     const welcomeTitle = `${colors.BRIGHT_CYAN}${colors.BOLD}Welcome to my portfolio${colors.RESET}`;
@@ -64,7 +64,7 @@ ${Legend()}
     ...projectList.map(p => `### ${p.title}\n${p.description}\n- **Tech Stack**: ${Object.values(p.tech).map(t => t.id).join(", ")}\n- **Link**: [GitHub](${p.link})${p.stars ? `\n- **Stars**: ${p.stars}` : ""}${p.forks ? `\n- **Forks**: ${p.forks}` : ""}`),
 
     `## Contact Information`,
-    `- **Email**: contact@rajeevpuri.com.np`,
+    `- **Email**: contact@razeev.com`,
     `- **Website**: ${baseUrl}`,
     ...socialLinks.map(s => `- **${s.name}**: [${s.username || s.name}](${s.url})`),
 

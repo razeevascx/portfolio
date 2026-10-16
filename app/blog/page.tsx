@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Technical insights and articles on Next.js, React, TypeScript, and software engineering. Sharing knowledge on building scalable web applications and modern digital experiences.",
   alternates: {
-    canonical: "https://rajeevpuri.com.np/blog",
+    canonical: "https://razeev.com/blog",
   },
   openGraph: {
     title: "Blog | Rajeev Puri",
     description:
       "Technical insights and articles on Next.js, React, TypeScript, and software engineering. Sharing knowledge on building scalable web applications and modern digital experiences.",
-    url: "https://rajeevpuri.com.np/blog",
+    url: "https://razeev.com/blog",
     type: "website",
   },
 };

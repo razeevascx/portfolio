@@ -2,26 +2,40 @@
 
 import * as motion from "motion/react-client";
 import Link from "next/link";
-import { useState,memo } from "react";
+import { useState, memo } from "react";
 import Container from "@/components/Container";
 import MobileMenu from "@/components/MobileMenu";
-import { ArrowRight, Menu, X } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import Image from "next/image";
-import { navlink as quicklink } from "@/lib/data/Navlink";
+import { navlink as quicklink } from "@/lib/Navlinks";
+import { cn } from "@/lib/utils";
+import { useScroll } from "@/hooks/scroll";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const scrolled = useScroll(10);
 
   return (
-    <nav className="py-4 z-50 sticky top-0 shadow-md backdrop-blur-sm bg-black/50">
-      <Container className="px-4">
+    <nav
+      aria-label="Main navigation"
+      className={cn(
+        "sticky top-1 z-50 mx-auto w-full max-w-6xl border-b border-transparent  py-4 md:rounded-md md:border motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out",
+        scrolled &&
+          "border-zinc-800/60  backdrop-blur-sm  md:top-2 md:max-w-5xl md:shadow-lg md:shadow-black/20",
+      )}
+    >
+      <Container
+        className={cn(
+          "px-4 motion-safe:transition-all motion-safe:duration-200",
+          scrolled && "md:px-2",
+        )}
+      >
         <div className="flex justify-between ">
           <motion.div whileTap={{ scale: 1.05 }} className="cursor-pointer">
             <Link href="/" aria-label="Home">
-
               <Image
-              src="/logo.svg"
+                src="/logo.svg"
                 width={50}
                 height={25}
                 alt="logo"
@@ -34,11 +48,10 @@ function Navbar() {
           <NavLinks />
 
           <motion.a
-            href="mailto:contact@rajeevpuri.com.np"
+            href="mailto:contact@razeev.com"
             className="hidden md:flex items-center hover:text-blue-500 hover:underline font-semibold transition-all "
           >
-            contact@rajeevpuri.com.np
-
+            contact@razeev.com
           </motion.a>
 
           <motion.button

@@ -2,7 +2,7 @@
 
 import * as motion from "motion/react-client";
 import { ArrowRight } from "lucide-react";
-import { navlink as quicklink } from "@/lib/data/Navlink";
+import { navlink as quicklink } from "@/lib/Navlinks";
 
 interface MobileMenuProps {
   onClose: () => void;
@@ -30,7 +30,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
           </motion.a>
         ))}
         <motion.a
-          href="mailto:contact@rajeevpuri.com.np"
+          href="mailto:contact@razeev.com"
           className="flex items-center pt-4"
           onClick={onClose}
         >

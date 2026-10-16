@@ -37,8 +37,10 @@ export async function generateMetadata(props: BlogPostPageProps) {
   }
 
   const description = post.excerpt || post.content.substring(0, 160);
-  const canonical = `https://rajeevpuri.com.np/blog/${post.slug}`;
-  const imageUrl = post.image || "https://rajeevpuri.com.np/opengraph-image.jpg";
+  const canonical = `https://razeev.com/blog/${post.slug}`;
+  const imageUrl = post.image
+    ? `${canonical}/cover`
+    : "https://razeev.com/opengraph-image.png";
 
   return {
     title: post.title,
@@ -118,8 +120,10 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const components = useMDXComponents();
 
-  const canonicalUrl = `https://rajeevpuri.com.np/blog/${post.slug}`;
-  const imageUrl = post.image || "https://rajeevpuri.com.np/opengraph-image.jpg";
+  const canonicalUrl = `https://razeev.com/blog/${post.slug}`;
+  const imageUrl = post.image
+    ? `${canonicalUrl}/cover`
+    : "https://razeev.com/opengraph-image.png";
 
   const ld = {
     "@context": "https://schema.org",
@@ -133,7 +137,7 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
         author: {
           "@type": "Person",
           name: "Rajeev Puri",
-          url: "https://rajeevpuri.com.np",
+          url: "https://razeev.com",
         },
         mainEntityOfPage: canonicalUrl,
         image: {
@@ -151,13 +155,13 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://rajeevpuri.com.np",
+            item: "https://razeev.com",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Blog",
-            item: "https://rajeevpuri.com.np/blog",
+            item: "https://razeev.com/blog",
           },
           {
             "@type": "ListItem",
@@ -172,7 +176,7 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
 
   return (
     <Container
-      className="pt-6  px-8 mx-auto max-w-4xl"
+      className="pt-6 px-5 md:px-8 mx-auto max-w-4xl"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
@@ -188,7 +192,7 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
         <article className="flex flex-col lg:flex-row gap-12 relative items-start">
           <motion.div
             variants={itemVariants}
-            className="blog-content border-border text-foreground-secondary leading-relaxed font-light prose prose-invert prose-a:text-blue-400 prose-a:no-underline prose-a:transition-colors prose-a:hover:text-blue-500 max-w-none"
+            className="blog-content min-w-0 w-full"
           >
             <motion.div
               variants={itemVariants}
@@ -246,7 +250,7 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
                   className="relative w-full h-[50dvh] mb-8 rounded-lg overflow-hidden"
                 >
                   <Image
-                    src={post.image}
+                    src={`/blog/${post.slug}/cover`}
                     alt={post.title}
                     fill
                     sizes="(min-width: 1024px) 100vw, 100vw"

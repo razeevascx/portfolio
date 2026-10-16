@@ -23,24 +23,27 @@ export const components = {
   h1: ({ children }: any) => <BlogHeading level="h1">{children}</BlogHeading>,
   h2: ({ children }: any) => <BlogHeading level="h2">{children}</BlogHeading>,
   h3: ({ children }: any) => <BlogHeading level="h3">{children}</BlogHeading>,
+  h4: ({ children }: any) => <BlogHeading level="h4">{children}</BlogHeading>,
+  h5: ({ children }: any) => <BlogHeading level="h5">{children}</BlogHeading>,
+  h6: ({ children }: any) => <BlogHeading level="h6">{children}</BlogHeading>,
 
   // Paragraphs
   p: ({ children }: any) => <BlogBody>{children}</BlogBody>,
   ul: ({ children }: any) => (
-    <ul className="my-6 ml-6 list-disc [&>li]:mt-2 font-mono font-medium text-foreground/90  text-md/loose tracking-tight text-justify ">
+    <ul className="my-5 list-disc pl-6 marker:text-muted-foreground [&>li]:mt-2 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
       {children}
     </ul>
   ),
   ol: ({ children }: any) => (
-    <ol className="my-6 ml-6 list-decimal [&>li]:mt-2 font-mono font-medium text-foreground/90  text-md/loose tracking-tight text-justify ">
+    <ol className="my-5 list-decimal pl-6 marker:text-muted-foreground [&>li]:mt-2 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
       {children}
     </ol>
   ),
   blockquote: ({ children }: any) => (
-    <blockquote className="mt-6 border-l-2 pl-6 italic">{children}</blockquote>
+    <blockquote className="my-6 border-l-2 border-primary/50 pl-5">{children}</blockquote>
   ),
   code: ({ children }: any) => (
-    <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
+    <code className="rounded bg-muted px-[0.3em] py-[0.15em] font-mono text-[0.9em] text-foreground [overflow-wrap:anywhere]">
       {children}
     </code>
   ),
@@ -111,8 +114,8 @@ export const components = {
 
   // Tables
   table: ({ children }: any) => (
-    <div className="my-8 overflow-x-auto rounded-none border border-zinc-800 bg-zinc-950/60 shadow-sm backdrop-blur-sm">
-      <table className="w-full min-w-160 border-collapse text-sm">
+    <div className="table-wrapper my-8 overflow-x-auto">
+      <table className="w-full min-w-160">
         {Children.toArray(children).some((child) => {
           if (!isValidElement(child)) {
             return false;
@@ -132,12 +135,12 @@ export const components = {
     </div>
   ),
   th: ({ children }: any) => (
-    <th className="border-b border-zinc-800 bg-zinc-900/40 px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
+    <th>
       {children}
     </th>
   ),
   td: ({ children }: any) => (
-    <td className="border-b border-zinc-800 px-4 py-4 align-top text-zinc-400 font-light leading-6">
+    <td>
       {children}
     </td>
   ),

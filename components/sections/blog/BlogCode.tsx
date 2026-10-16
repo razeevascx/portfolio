@@ -80,7 +80,7 @@ export function BlogCode({
       </div>
 
       <div className="relative overflow-hidden bg-background">
-        <div className="text-[13px] md:text-sm font-mono leading-relaxed py-6 transition-opacity duration-slow">
+        <div className="overflow-x-auto text-sm md:text-base font-mono leading-7 py-5 transition-opacity duration-slow">
           {showLineNumbers ? (
             <table className="w-full">
               <tbody>
@@ -91,7 +91,7 @@ export function BlogCode({
                     </td>
                     <td>
                       <code
-                        className="text-foreground"
+                        className="whitespace-pre text-foreground"
                         dangerouslySetInnerHTML={{
                           __html: highlightedCode.split("\n")[i] || line,
                         }}
@@ -103,7 +103,7 @@ export function BlogCode({
             </table>
           ) : (
             <code
-              className="px-6 block text-foreground"
+              className="px-6 block whitespace-pre text-foreground"
               dangerouslySetInnerHTML={{
                 __html: highlightedCode,
               }}

@@ -6,10 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/"],
+        disallow: ["/api/", "/admin/"],
       },
     ],
-    sitemap: "https://rajeevpuri.com.np/sitemap.xml",
-    host: "https://rajeevpuri.com.np",
+    sitemap: "https://razeev.com/sitemap.xml",
+    host: "https://razeev.com",
   };
 }

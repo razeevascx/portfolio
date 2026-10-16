@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import { getBlogPostBySlug } from "@/lib/notion/blog";
 
 export const alt = "Blog post";
-export const runtime = "nodejs";
 export const size = {
   width: 1200,
   height: 630,

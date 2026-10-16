@@ -183,6 +183,22 @@
            transition-all duration-200 active:scale-95;
   }
 
+  .blog-content {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: left;
+    color: color-mix(in oklab, var(--foreground) 90%, var(--background));
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 768px) {
+    .blog-content {
+      font-size: 1.25rem;
+    }
+  }
+
   .blog-content > table,
   .blog-content > .table-wrapper > table {
     width: 100%;
@@ -193,7 +209,8 @@
     border: 1px solid var(--border);
     background: color-mix(in oklab, var(--background) 60%, transparent);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
-    font-size: 0.95rem;
+    font-size: inherit;
+    line-height: inherit;
   }
 
   .blog-content > table[header-row="true"] tbody tr:first-child td,
@@ -202,10 +219,9 @@
   .blog-content > .table-wrapper > table thead th {
     background: color-mix(in oklab, var(--muted) 40%, transparent);
     color: var(--foreground);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: inherit;
+    font-weight: 600;
+    letter-spacing: normal;
   }
 
   .blog-content > table td,
@@ -216,7 +232,7 @@
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
-    color: var(--muted-foreground);
+    color: inherit;
   }
 
   .blog-content > table tr:last-child td,
@@ -235,9 +251,9 @@
     border-radius: calc(var(--radius) * 0.45);
     background: var(--muted);
     color: var(--foreground);
-    font-family: var(--font-sans);
-    font-size: 0.85em;
-    font-weight: 600;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.9em;
+    font-weight: 400;
   }
 
 

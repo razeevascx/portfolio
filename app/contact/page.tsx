@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "Contact | Rajeev Puri",
   description: "Get in touch with Rajeev Puri for collaboration, project inquiries, or professional networking.",
   alternates: {
-    canonical: "https://rajeevpuri.com.np/contact",
+    canonical: "https://razeev.com/contact",
   },
   openGraph: {
     title: "Contact | Rajeev Puri",
     description: "Get in touch with Rajeev Puri for collaboration, project inquiries, or professional networking.",
-    url: "https://rajeevpuri.com.np/contact",
+    url: "https://razeev.com/contact",
     type: "website",
   },
 };

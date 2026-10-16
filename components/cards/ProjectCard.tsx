@@ -1,4 +1,4 @@
-import * as motion from "motion/react-client";
+import ProjectCardFrame from "./ProjectCardFrame";
 import Image from "next/image";
 import {
   ReactLight,
@@ -16,7 +16,7 @@ import {
   Vue,
   MongoDBDark,
 } from "@ridemountainpig/svgl-react";
-import { Database, Github } from "lucide-react";
+import { Database } from "lucide-react";
 
 interface TechItem {
   id: string;
@@ -96,56 +96,53 @@ const Project = ({
 }: ProjectProps) => {
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      className=" group transition-colors  duration-normal flex items-center hover:bg-white/2 p-4 border-border border hover:border-primary/50"
-    >
-      <div className="space-y-4 ">
-
+    <ProjectCardFrame>
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="min-w-0 bg-muted/20">
           <Image
-            src={image || "/sample.webp"}
-            loading="eager"
+            src={image || "https://assests.rajeevpuri.com.np/site/sample.webp"}
             alt={`Screenshot of ${title} project`}
             width={800}
             height={450}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out group-hover:shadow-lg"
+            sizes="(max-width: 768px) calc(100vw - 64px), 62vw"
+            className="block h-auto max-h-[max(6rem,calc(90dvh-17rem))] w-full object-contain"
           />
-
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2"
-        >
-          <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-zinc-100 transition-colors">
-            {title}
+        </div>
+        <header className="min-w-0 space-y-2">
+          <h3 className="line-clamp-2 wrap-anywhere text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl">
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {title}
+            </a>
           </h3>
-        </a>
-        <p className="text-xs font-normal text-zinc-400 line-clamp-2 leading-relaxed">
-          {description}
-        </p>
-
-        <div className="pt-3 flex items-center justify-between border-t border-zinc-900 text-xs text-zinc-400 font-mono">
-
-          <div className="flex items-center space-x-1">
+          <p className="line-clamp-3 wrap-anywhere text-sm leading-6 text-muted-foreground sm:text-base">
+            {description}
+          </p>
+          <div
+            aria-label="Technologies"
+            className="flex flex-wrap items-center gap-2 border-t border-border pt-3"
+          >
             {Object.values(tech)
               .filter((item): item is TechItem => item !== undefined)
               .slice(0, 3)
-              .map((item, idx) => (
-                <div
-                  key={idx}
+              .map((item) => (
+                <span
+                  key={item.id}
                   title={item.id}
-                  className="p-1.5  bg-zinc-900/80 border border-zinc-800 text-zinc-300 hover:border-zinc-700 transition-colors"
+                  className="inline-flex size-9 items-center justify-center  bg-muted/30 [&>svg]:size-5"
                 >
                   {item.icon ?? renderTechIcon(item.id)}
-                </div>
+                  <span className="sr-only">{item.id}</span>
+                </span>
               ))}
           </div>
-        </div>
+        </header>
       </div>
-    </motion.div>
+    </ProjectCardFrame>
   );
 };
 

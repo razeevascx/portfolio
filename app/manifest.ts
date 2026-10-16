@@ -19,8 +19,8 @@ export default function manifest(): MetadataRoute.Manifest {
     related_applications: [],
     screenshots: [
       {
-        src: "/opengraph-image.jpg",
-        type: "image/jpeg",
+        src: "/opengraph-image.png",
+        type: "image/png",
         sizes: "1200x630",
         form_factor: "wide",
       },

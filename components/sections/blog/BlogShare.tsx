@@ -11,7 +11,7 @@ interface BlogShareProps {
 }
 
 export function BlogShare({ title, slug }: BlogShareProps) {
-  const url = `https://rajeevpuri.com.np/blog/${slug}`;
+  const url = `https://razeev.com/blog/${slug}`;
 
   const handleShare = async () => {
     if (navigator.share) {

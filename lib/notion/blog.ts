@@ -18,6 +18,9 @@ export interface BlogPost {
 
 export async function getBlogPostMarkdown(pageId: string): Promise<string> {
   "use cache";
+  // Markdown contains signed image URLs that expire after one hour.
+  cacheLife({ stale: 60, revalidate: 300, expire: 1800 });
+  cacheTag("blog-posts");
   try {
     const response: any = await Notionclient.pages.retrieveMarkdown({
       page_id: pageId,
@@ -77,7 +80,8 @@ function normalizeSlug(s: string | undefined): string {
 
 export async function getBlogPosts(dataSourceId?: string): Promise<BlogPost[]> {
   "use cache";
-  cacheLife("hours");
+  // Refresh cover URLs before Notion's one-hour signatures expire.
+  cacheLife({ stale: 60, revalidate: 300, expire: 1800 });
   cacheTag("blog-posts");
 
   const sourceId =
