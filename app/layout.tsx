@@ -8,7 +8,7 @@ import { Databuddy } from "@databuddy/sdk/react";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { NoiseOverlay } from "@/components/background/Nebula";
-import Script from "next/script";
+import { socialLinks } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://razeev.com"),
   title: {
     default: "Rajeev Puri",
-    template: "%s ",
+    template: "%s",
   },
   description:
-    "London-based Software Engineer building high-performance Next.js, React, and TypeScript web apps with scalable cloud architecture.",
+    "Rajeev Puri, also known as razeevascx and razeevpuree, is a London-based software engineer. Explore his Next.js, React, and TypeScript projects and articles.",
   keywords: [
     // Core Roles
     "Software Engineer London",
@@ -91,13 +91,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     url: "https://razeev.com",
-    siteName: "Rajeev Puri ",
-    title: "Rajeev Puri ",
+    siteName: "Rajeev Puri",
+    title: "Rajeev Puri",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rajeev Puri | Software Engineer",
-    creator: "@razeev_asnx",
+    title: "Rajeev Puri",
+    creator: "@razeevascx",
   },
 };
 
@@ -108,7 +108,9 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://razeev.com/#person",
       name: "Rajeev Puri",
+      alternateName: ["razeevascx", "razeevpuree"],
       url: "https://razeev.com",
+      image: "https://avatars.githubusercontent.com/u/154011772?v=4",
       jobTitle: "Software Engineer",
       address: {
         "@type": "PostalAddress",
@@ -118,11 +120,7 @@ const jsonLd = {
       description:
         "Full-stack Software Engineer based in London, UK, specializing in Next.js, React, TypeScript, and scalable Cloud Architecture. Expert in building high-performance web applications and system design.",
       email: "contact@razeev.com",
-      sameAs: [
-        "https://github.com/razeevascx",
-        "https://linkedin.com/in/razeevasnx",
-        "https://twitter.com/razeev_asnx",
-      ],
+      sameAs: socialLinks.map((link) => link.url).filter((url) => url.startsWith("https://")),
       knowsAbout: [
         "Software Development",
         "React",
@@ -143,8 +141,9 @@ const jsonLd = {
       "@id": "https://razeev.com/#website",
       url: "https://razeev.com",
       name: "Rajeev Puri Portfolio",
+      alternateName: "razeevascx",
       description:
-        "Professional portfolio of Rajeev Puri, a London-based software engineer specializing in Next.js and System Architecture.",
+        "Official portfolio of Rajeev Puri (razeevascx), a London-based software engineer building Next.js, React, and TypeScript applications.",
       publisher: { "@id": "https://razeev.com/#person" },
     },
   ],
@@ -158,7 +157,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.className}`}>
       <head>
-        <Script
+        <script
           id="schema-org"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

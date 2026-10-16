@@ -24,7 +24,9 @@ export default function ProfileCard() {
             <h2 className="text-6xl md:text-8xl font-bold px-8 py-4 text-white tracking-tight">
               Rajeev Puri
             </h2>
-
+            <p className="px-8 text-base text-zinc-400">
+              I’m known online as <strong className="font-medium text-white">razeevascx</strong> on GitHub, Medium, X, and Pinterest. I also go by <strong className="font-medium text-white">razeevpuree</strong>.
+            </p>
 
             <p className="text-lg px-8 py-5 text-zinc-400 font-medium mt-1 border-t border-border ">
               Currently Bsc Student at University of Wolverhampton
@@ -40,7 +42,7 @@ export default function ProfileCard() {
         <div className="w-full h-px bg-linear-to-r from-white/5 via-white/10 to-white/5 my-10" />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="flex gap-6 text-zinc-500">
+          <div className="flex min-w-0 text-zinc-500">
             <Socialicons showLabel />
           </div>
         </div>

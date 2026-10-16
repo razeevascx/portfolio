@@ -19,6 +19,7 @@ const ContentSecurityPolicy = `
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  partialPrefetching: true,
   redirects() {
     return ["rajeevpuri.com.np", "www.rajeevpuri.com.np", "www.razeev.com"].map(
       (host) => ({
@@ -60,7 +61,7 @@ const nextConfig: NextConfig = {
 
     ],
   },
-  async headers() {
+  headers() {
     return [
       {
         source: "/(.*)",

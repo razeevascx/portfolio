@@ -39,7 +39,7 @@ function Socialicons({
   };
 
   return (
-    <div className={cn(`flex ${gap} ${className}`)}>
+    <div className={cn(`flex flex-wrap ${gap} ${className}`)}>
       {renderLinks.map((link) => (
         <motion.a
           key={link.name}

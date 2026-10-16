@@ -20,13 +20,13 @@ import { getCredlyBadges } from "@/lib/credly";
 
 export const metadata: Metadata = {
   title: "About | Rajeev Puri",
-  description: "Learn more about Rajeev Puri, a software engineer with expertise in Next.js, React, and modern web technologies.",
+  description: "Meet Rajeev Puri, also known as razeevascx and razeevpuree. Learn about his software engineering work and find his GitHub, Medium, X, and Pinterest profiles.",
   alternates: {
     canonical: "https://razeev.com/about",
   },
   openGraph: {
     title: "About | Rajeev Puri",
-    description: "Learn more about Rajeev Puri, a software engineer with expertise in Next.js, React, and modern web technologies.",
+    description: "Meet Rajeev Puri, also known as razeevascx and razeevpuree. Find his projects, background, and GitHub, Medium, X, and Pinterest profiles.",
     url: "https://razeev.com/about",
     type: "website",
   },

@@ -36,7 +36,7 @@ import {
   FullStackIllustration,
   UIUXIllustration,
 } from "@/components/illustration/ServiceIllustrations";
-import { IconXTwitter, IconGithub, IconLinkedin } from "nucleo-social-media";
+import { IconXTwitter, IconGithub, IconMedium, IconPinterest } from "nucleo-social-media";
 
 
 
@@ -86,16 +86,7 @@ export const socialLinks: SocialLink[] = [
     hoverColor: "hover:text-white",
     bgColor: "bg-white/10",
     description: "Latest updates & thoughts",
-    username: "@razeev_asnx",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/razeevascx",
-    icon: <IconLinkedin className="w-6 h-6" />,
-    hoverColor: "hover:text-blue-600",
-    bgColor: "bg-blue-600/10",
-    description: "Professional network",
-    username: "Rajeev Puri",
+    username: "@razeevascx",
   },
   {
     name: "GitHub",
@@ -105,6 +96,24 @@ export const socialLinks: SocialLink[] = [
     bgColor: "bg-white/10",
     description: "Check out my projects",
     username: "razeevascx",
+  },
+  {
+    name: "Medium",
+    url: "https://medium.com/@razeevascx",
+    icon: <IconMedium className="w-6 h-6" />,
+    hoverColor: "hover:text-white",
+    bgColor: "bg-white/10",
+    description: "Articles by razeevascx",
+    username: "@razeevascx",
+  },
+  {
+    name: "Pinterest",
+    url: "https://www.pinterest.com/razeevascx/",
+    icon: <IconPinterest className="w-6 h-6" />,
+    hoverColor: "hover:text-red-500",
+    bgColor: "bg-red-500/10",
+    description: "Ideas and inspiration from razeevascx",
+    username: "@razeevascx",
   },
   {
     name: "Mail",
