@@ -61,7 +61,7 @@ function Contact({ isPage = false }: { isPage?: boolean }) {
                 </div>
               </motion.a>
               {socialLinks
-                .filter((link) => link.name !== "Mail")
+                .filter((link) => link.name !== "Mail" && link.name !== "Pinterest")
                 .map((link, index) => (
                   <motion.a
                     key={index}

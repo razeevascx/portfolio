@@ -41,6 +41,7 @@ import {
   Shopify,
   ElysiaJS,
   TurborepoDark,
+  TanStackDark,
   ResendDark,
   OpenClaw,
   ApacheKafkaDark,
@@ -127,11 +128,11 @@ export const frameworksAndTools: Skill[] = [
     icon:<TurborepoDark className="size-10" />,
     description:"A high-performance build system for JavaScript and TypeScript monorepos.",
   },
-  // {
-  //   label:"TanStack",
-  //   icon:<TanStack className="size-10" />,
-  //   description:"A set of open-source tools for building modern web applications.",
-  // },
+  {
+    label: "TanStack",
+    icon: <TanStackDark className="size-10" />,
+    description: "A set of open-source tools for building modern web applications.",
+  },
 
   {
     label: "TailwindCSS",

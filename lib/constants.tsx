@@ -19,9 +19,7 @@ import {
 
   Code,
   Palette,
-  Database,
   PaletteIcon,
-  Layers,
   Infinity,
   Search,
   Pencil,
@@ -29,9 +27,7 @@ import {
   Rocket,
 } from "lucide-react";
 import {
-  ArchitectureIllustration,
   BrandingIllustration,
-  DatabaseIllustration,
   DevOpsIllustration,
   FullStackIllustration,
   UIUXIllustration,
@@ -128,90 +124,58 @@ export const socialLinks: SocialLink[] = [
 
 export const services = [
   {
+    id: "06",
+    icon: <Infinity />,
+    illustration: <DevOpsIllustration />,
+    title: "Cloud & DevOps",
+    description:
+      "I build and manage cloud infrastructure, automate deployments, and add monitoring so your applications stay secure, reliable, and ready to scale.",
+    gridClass: "md:row-span-2",
+    technologies: ["AWS/Vercel", "Docker", "Kubernetes", "GitHub Actions"],
+    type: "capable",
+  },
+  {
     id: "01",
     icon: <PaletteIcon />,
     illustration: <BrandingIllustration />,
-    title: "Brand Strategy & Digital Identity Systems",
-
-    gridClass: "md:col-span-2 md:row-span-1",
+    title: "Branding",
+    description:
+      "I help shape your brand from strategy to visual identity, then build a design system that keeps every digital touchpoint consistent.",
+    gridClass: "md:col-span-2",
     technologies: [
       "Brand Architecture",
       "Figma",
       "Design Systems",
       "Typography",
     ],
-    category: "Digital Branding",
     type: "capable",
   },
   {
     id: "02",
     icon: <Code />,
     illustration: <FullStackIllustration />,
-    title: "Scalable Next.js & Full-Stack Development",
-
+    title: "Product Engineering",
+    description:
+      "I take web products from idea to launch, building the frontend and backend around thoughtful architecture, responsive design, and strong performance.",
+    gridClass: "md:col-span-1",
     technologies: [
       "TypeScript",
       "PostgreSQL",
       "Performance Optimization",
       "Tailwind CSS",
     ],
-    category: "Software Engineering",
     type: "core",
-    gridClass: "md:col-span-1 md:row-span-1",
   },
   {
     id: "03",
     icon: <Palette />,
     illustration: <UIUXIllustration />,
-    title: "Conversion-Focused UI/UX & Product Design",
-
+    title: "Product Design",
+    description:
+      "I translate user needs into clear journeys, wireframes, and polished interfaces, making your product easier and more enjoyable to use.",
+    gridClass: "md:row-span-1",
     technologies: ["Figma", "Wireframing", "User Testing", "Framer Motion"],
-    category: "UX/UI Design",
     type: "core",
-    gridClass: "md:col-span-1 md:row-span-1",
-  },
-  {
-    id: "04",
-    icon: <Database />,
-    illustration: <DatabaseIllustration />,
-    title: "Database Architecture & Query Optimization",
-
-    technologies: [
-      "Redis",
-      "Prisma ORM",
-      "Indexing Strategies",
-      "Data Modeling",
-    ],
-    category: "Backend & Data",
-    type: "core",
-    gridClass: "md:col-span-1 md:row-span-1",
-  },
-  {
-    id: "05",
-    icon: <Layers />,
-    illustration: <ArchitectureIllustration />,
-    title: "Enterprise System Design & Architecture",
-
-    technologies: [
-      "Microservices",
-      "Serverless Architecture",
-      "REST & GraphQL",
-      "Load Balancing",
-    ],
-    category: "Systems Architecture",
-    type: "core",
-    gridClass: "md:col-span-1 md:row-span-1",
-  },
-  {
-    id: "06",
-    icon: <Infinity />,
-    illustration: <DevOpsIllustration />,
-    title: "Cloud DevOps & Infrastructure Security",
-
-    technologies: ["AWS/Vercel", "Docker", "Kubernetes", "GitHub Actions"],
-    category: "DevOps & Cloud",
-    type: "capable",
-    gridClass: "md:col-span-2 md:row-span-1",
   },
 ];
 
