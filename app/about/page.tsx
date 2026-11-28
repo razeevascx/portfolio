@@ -56,7 +56,7 @@ export default async function Page() {
         <section>
           <SectionHeading className="mb-12">Core Philosophy</SectionHeading>
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-base">
+            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-md">
               <Zap className="w-10 h-10 text-primary mb-6 group-hover:scale-110 transition-transform duration-slow" />
               <h3 className="text-xl font-bold text-foreground mb-3 tracking-tight">
                 Performance First
@@ -66,7 +66,7 @@ export default async function Page() {
                 ensuring applications are snappy and responsive.
               </p>
             </div>
-            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-base">
+            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-md">
               <Target className="w-10 h-10 text-primary-light mb-6 group-hover:scale-110 transition-transform duration-slow" />
               <h3 className="text-xl font-bold text-foreground mb-3 tracking-tight">
                 User Centric
@@ -76,7 +76,7 @@ export default async function Page() {
                 on creating intuitive and accessible interfaces.
               </p>
             </div>
-            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-base">
+            <div className="p-8 bg-muted/10 border border-border hover:border-primary/50 transition-all duration-normal group rounded-md">
               <Book className="w-10 h-10 text-emerald-500 mb-6 group-hover:scale-110 transition-transform duration-slow" />
               <h3 className="text-xl font-bold text-foreground mb-3 tracking-tight">
                 Lifelong Learner
@@ -86,7 +86,7 @@ export default async function Page() {
                 learn new patterns, tools, and best practices.
               </p>
             </div>
-            <div className="bg-muted/5 border border-border p-10 md:p-16 relative overflow-hidden md:col-span-3 rounded-base">
+            <div className="bg-muted/5 border border-border p-10 md:p-16 relative overflow-hidden md:col-span-3 rounded-md">
               <SectionHeading className="mb-6 leading-[1.1]">
                 Beyond the Terminal.
               </SectionHeading>
@@ -127,7 +127,7 @@ export default async function Page() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 px-5 py-3 bg-muted/30 border border-border hover:border-primary/50 transition-all duration-normal hover:bg-muted/50 group rounded-base"
+                    className="flex items-center gap-3 px-5 py-3 bg-muted/30 border border-border hover:border-primary/50 transition-all duration-normal hover:bg-muted/50 group rounded-md"
                   >
                     <item.icon
                       className={`w-5 h-5 ${item.color} group-hover:scale-110 transition-transform duration-slow`}

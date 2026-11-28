@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ViewTransition } from "react";
 import { formatDate } from "@/lib/utils";
 import type { BlogPost } from "@/lib/notion/blog";
 
@@ -8,59 +10,50 @@ type BlogPostCardProps = {
   priority?: boolean;
 };
 
-export function BlogPostCard({ post, featured = false, priority = false }: Readonly<BlogPostCardProps>) {
-
+export function BlogPostCard({ post, priority = false }: Readonly<BlogPostCardProps>) {
   return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="block group h-full border group transition-colors duration-normal   hover:bg-white/2 p-6 border-border hover:border-primary/50"
-    >
-      <article className="flex flex-col h-full justify-between">
-        <div
-          className={`flex items-center gap-2 mb-6 border-b pb-4 border-zinc-900`}
-        >
-          <div className="flex gap-1.5 ">
-            <div className="w-2 h-2 bg-primary"></div>
-            <div className="w-2 h-2 bg-zinc-500"></div>
-            <div className="w-2 h-2 bg-zinc-700"></div>
+    <ViewTransition name={`blog-post-${post.id}`} default="none" share="blog-card-transition">
+      <Link
+        href={`/blog/${post.slug}`}
+        prefetch={true}
+        className="group block h-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary"
+      >
+        <article className="flex h-full flex-col">
+          <div className="relative mb-6 aspect-video overflow-hidden rounded-md border border-border bg-card">
+            <Image
+              src={`/blog/${post.slug}/${post.image ? "cover" : "opengraph-image"}`}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : undefined}
+                unoptimized={!post.image}
+                className="object-cover"
+            />
           </div>
-        </div>
 
-        <div className="flex-1">
-          <div className="flex font-mono text-sm mr-auto items-center gap-4 text-foreground-muted mb-3 opacity-40 max-w-4xl">
-            {post.publishedDate && (
-              <time dateTime={post.publishedDate}>
-                {formatDate(post.publishedDate)}
-              </time>
-            )}
-            {post.readingTime > 0 && (
-              <>
-                <span>•</span>
-                <span>{post.readingTime} min read</span>
-              </>
-            )}
-          </div>
-          <h3 className="text-3xl group-hover:text-primary font-bold text-foreground transition-colors duration-normal tracking-tight">
-            {post.title}
-          </h3>
-          <p className="text-sm md:text-base text-foreground-secondary leading-relaxed group-hover:text-foreground transition-colors duration-normal mt-4 max-w-3xl font-light">
+          <ViewTransition name={`blog-title-${post.id}`} default="none" share="blog-title-transition">
+            <h2 className="text-xl font-medium leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary motion-reduce:transition-none">
+              {post.title}
+            </h2>
+          </ViewTransition>
+          <p className="mt-3 line-clamp-2 text-base leading-relaxed text-muted-foreground">
             {post.excerpt}
           </p>
-        </div>
 
-        <div className="  gap-4 pt-6 mt-2 border-t border-zinc-900/60">
-          <div className="flex flex-wrap gap-2" aria-label="Tags">
-            {post.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="bg-zinc-900/60 text-zinc-400 group-hover:text-zinc-300 px-3 py-1 border border-zinc-800 group-hover:border-zinc-700/80 text-[10px] font-mono uppercase tracking-widest transition-all duration-300 "
-              >
-                {tag}
-              </span>
-            ))}
+          <div className="mt-auto pt-6">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+              <span>{post.createdby}</span>
+              {post.publishedDate && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.publishedDate}>{formatDate(post.publishedDate)}</time>
+                </>
+              )}
+            </div>
           </div>
-        </div>
-      </article>
-    </Link>
+        </article>
+      </Link>
+    </ViewTransition>
   );
 }

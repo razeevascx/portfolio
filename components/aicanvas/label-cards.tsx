@@ -181,7 +181,7 @@ export default function LabelCards() {
               position: 'absolute',
               width: cardW,
               height: cardH,
-              borderRadius: 10 * scale,
+              borderRadius: 'var(--radius-md)',
               overflow: 'hidden',
               cursor: 'pointer',
               background: card.bg,

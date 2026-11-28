@@ -44,7 +44,7 @@ export default function BookingCards({ duration = "30min" }: Readonly<CalBookerP
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: idx * 0.2 }}
             viewport={{ once: true }}
-            className={`relative group p-8 transition-all duration-300 overflow-hidden border border-zinc-800  cursor-pointer  hover:border-primary`}
+            className={`relative group p-8 rounded-md transition-all duration-300 overflow-hidden border border-zinc-800  cursor-pointer  hover:border-primary`}
           >
             {/* Content */}
             <div className="relative z-10 space-y-6">

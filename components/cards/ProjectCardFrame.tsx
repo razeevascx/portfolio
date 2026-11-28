@@ -29,12 +29,12 @@ export default function ProjectCardFrame({ children }: { children: ReactNode }) 
       whileHover="hover"
       onPointerEnter={trackPointer}
       onPointerMove={trackPointer}
-      className="group relative min-w-0 border border-border p-3 transition-colors hover:border-border/20 hover:bg-white/2 focus-within:border-primary/50 md:p-4"
+      className="group relative min-w-0 rounded-md border border-border p-3 transition-colors hover:border-border/20 hover:bg-white/2 focus-within:border-primary/50 md:p-4"
     >
       {children}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px border-2 border-primary shadow-glow-lg"
+        className="pointer-events-none absolute -inset-px rounded-md border-2 border-primary shadow-glow-lg"
         variants={{ rest: { opacity: 0 }, hover: { opacity: 1 } }}
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
         style={{ maskImage: mask, WebkitMaskImage: mask }}

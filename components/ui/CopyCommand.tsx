@@ -29,7 +29,7 @@ export default function CopyCommand({
   return (
     <button
       onClick={handleCopy}
-      className={`flex flex-col sm:flex-row sm:items-center sm:justify-between px-4 py-3 gap-3 border border-white/10 transition-all bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-md group cursor-pointer w-full rounded-base text-left ${className}`}
+      className={`flex flex-col sm:flex-row sm:items-center sm:justify-between px-4 py-3 gap-3 border border-white/10 transition-all bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-md group cursor-pointer w-full rounded-md text-left ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1 min-w-0">
         <span className="text-sm md:text-base font-bold text-white whitespace-nowrap shrink-0">

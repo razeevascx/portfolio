@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function ProfileCard() {
   return (
-    <div className=" w-full mx-auto overflow-hidden shadow-2xl relative border border-border backdrop-blur-sm rounded-base">
+    <div className=" w-full mx-auto overflow-hidden shadow-2xl relative border border-border backdrop-blur-sm rounded-md">
       <div className="px-6 md:px-10 pb-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] border-b border-border">
           <div className="p-2  flex items-center justify-center border-b md:border-b-0 md:border-r ">

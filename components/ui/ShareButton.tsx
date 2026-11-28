@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check, Share, Nfc, LoaderCircle } from "lucide-react";
 import * as motion from "motion/react-client";
 import { AnimatePresence } from "motion/react";
-import { toast } from "react-hot-toast";
+import { toast } from "@/components/hangry-ui/components/toast";
 import { getNfcReader } from "@/lib/web-nfc";
 import {
   ClaudeAI,
@@ -13,14 +13,6 @@ import {
   XDark,
 
 } from "@ridemountainpig/svgl-react";
-
-const toastStyle = {
-  background: "#18181b",
-  color: "#fff",
-  border: "1px solid #27272a",
-  fontSize: "12px",
-  fontFamily: "var(--font-mono)",
-};
 
 const MarkdownIcon = () => (
   <svg viewBox="0 0 208 128" className="size-4 fill-current" aria-hidden>
@@ -82,13 +74,14 @@ export default function ShareButton({
     const controller = new AbortController();
     nfcWrite.current = controller;
     setWritingNfc(true);
-    const toastId = toast.loading("Hold your phone near a writable NFC tag.", { style: toastStyle });
+    const toastId = toast.info("Hold your phone near a writable NFC tag.", { duration: 0 });
     try {
       await new Reader().write(
         { records: [{ recordType: "url", data: pageUrl || window.location.href }] },
         { signal: controller.signal },
       );
-      toast.success("Blog link written to the NFC tag!", { id: toastId, style: toastStyle });
+      toast.dismiss(toastId);
+      toast.success("Blog link written to the NFC tag!");
       setOpen(false);
     } catch (error) {
       if (controller.signal.aborted) {
@@ -100,7 +93,8 @@ export default function ShareButton({
           : name === "NotSupportedError"
             ? "NFC is not available on this device."
             : "Couldn't write the link. Turn on NFC and try a writable tag.";
-        toast.error(message, { id: toastId, style: toastStyle });
+        toast.dismiss(toastId);
+        toast.error(message);
       }
     } finally {
       nfcWrite.current = null;
@@ -116,7 +110,7 @@ export default function ShareButton({
         url: pageUrl,
       });
       setCopied(true);
-      toast.success("Shared successfully!", { style: toastStyle });
+      toast.success("Shared successfully!");
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
       console.error("Error sharing content:", error);
@@ -154,35 +148,37 @@ export default function ShareButton({
 
   return (
     <div ref={ref} className="relative inline-flex items-center font-mono">
-      <motion.button
-        onClick={handleShare}
-        whileTap={{ scale: 0.97 }}
-        className="flex items-center gap-2 h-9 pl-3 pr-3 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-colors duration-150 border-r border-zinc-700"
-        title="Copy page"
-      >
-        {copied ? (
-          <Check className="size-3.5 text-primary" />
-        ) : (
-          <Share className="size-3.5" />
-        )}
-        <span>Share Blog</span>
-      </motion.button>
+      <div className="inline-flex overflow-hidden rounded-md bg-zinc-800">
+        <motion.button
+          onClick={handleShare}
+          whileTap={{ scale: 0.97 }}
+          className="rounded-none flex items-center gap-2 h-9 pl-3 pr-3 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-colors duration-150 border-r border-zinc-700"
+          title="Copy page"
+        >
+          {copied ? (
+            <Check className="size-3.5 text-primary" />
+          ) : (
+            <Share className="size-3.5" />
+          )}
+          <span>Share Blog</span>
+        </motion.button>
 
-      <motion.button
-        onClick={() => {
-          setNfcAvailable(getNfcReader() !== undefined);
-          setOpen((o) => !o);
-        }}
-        whileTap={{ scale: 0.97 }}
-        aria-expanded={open}
-        aria-haspopup="menu"
-        className="flex items-center justify-center h-9 w-10 bg-zinc-800 hover:bg-zinc-700 text-white transition-colors duration-150"
-        title="More options"
-      >
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.15 }}>
-          <ChevronDown className="size-3.5" />
-        </motion.span>
-      </motion.button>
+        <motion.button
+          onClick={() => {
+            setNfcAvailable(getNfcReader() !== undefined);
+            setOpen((o) => !o);
+          }}
+          whileTap={{ scale: 0.97 }}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          className="rounded-none flex items-center justify-center h-9 w-10 bg-zinc-800 hover:bg-zinc-700 text-white transition-colors duration-150"
+          title="More options"
+        >
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.15 }}>
+            <ChevronDown className="size-3.5" />
+          </motion.span>
+        </motion.button>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -192,7 +188,7 @@ export default function ShareButton({
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ duration: 0.12 }}
             role="menu"
-            className="absolute top-[calc(100%+6px)] z-50 min-w-55 bg-zinc-900 border border-zinc-700/60 py-1.5 shadow-xl shadow-black/40"
+            className="absolute left-0 top-[calc(100%+6px)] z-50 min-w-55 rounded-md bg-zinc-900 border border-zinc-700/60 py-1.5 shadow-xl shadow-black/40 sm:left-auto sm:right-0"
           >
             {items.map((item) => (
               <a

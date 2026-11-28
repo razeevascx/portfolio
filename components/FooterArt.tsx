@@ -39,7 +39,7 @@ const FooterArt = memo(function FooterArt() {
       onPointerMove={trackPointer}
     >
       <Image
-        src="https://assests.rajeevpuri.com.np/site/footer.svg"
+        src="/footer.svg"
         fill
         sizes="100vw"
         alt=""
@@ -52,7 +52,7 @@ const FooterArt = memo(function FooterArt() {
         style={{ maskImage: mask, WebkitMaskImage: mask }}
       >
         <Image
-          src="https://assests.rajeevpuri.com.np/site/footer.svg"
+          src="/footer.svg"
           fill
           sizes="100vw"
           alt=""

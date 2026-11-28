@@ -46,9 +46,7 @@ const itemVariants: any = {
   },
 };
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts();
-
+export default function BlogPage() {
   return (
     <Container
       id="blog"
@@ -67,35 +65,38 @@ export default async function BlogPage() {
         />
       </motion.div>
 
-      {posts.length === 0 ? (
-        <motion.div
-          variants={itemVariants}
-          className="text-center py-20 border border-dashed border-border rounded-base"
-        >
-          <p className="text-foreground-muted text-lg tracking-widest font-bold">
-            No blog posts yet. Check back soon!
-          </p>
-        </motion.div>
-      ) : (
-        <Suspense
-          fallback={
-            <div className="size-60 mx-auto">
-              <DotmSquare11 size={100} />
-            </div>
-          }
-        >
-          <motion.div
-            variants={containerVariants}
-            className="grid grid-cols-1"
-          >
-            {posts.map((post, index) => (
-              <motion.div key={post.id} variants={itemVariants}>
-                <BlogPostCard post={post} priority={index === 0} />
-              </motion.div>
-            ))}
-          </motion.div>
-        </Suspense>
-      )}
+      <Suspense
+        fallback={
+          <div className="size-60 mx-auto">
+            <DotmSquare11 size={100} />
+          </div>
+        }
+      >
+        <BlogPosts />
+      </Suspense>
     </Container>
+  );
+}
+
+async function BlogPosts() {
+  const posts = await getBlogPosts();
+
+  return posts.length === 0 ? (
+    <motion.div
+      variants={itemVariants}
+      className="text-center py-20 border border-dashed border-border rounded-base"
+    >
+      <p className="text-foreground-muted text-lg tracking-widest font-bold">
+        No blog posts yet. Check back soon!
+      </p>
+    </motion.div>
+  ) : (
+    <motion.div variants={containerVariants} className="blog-card-grid grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, index) => (
+        <motion.div key={post.id} variants={itemVariants} className="relative">
+          <BlogPostCard post={post} priority={index === 0} />
+        </motion.div>
+      ))}
+    </motion.div>
   );
 }

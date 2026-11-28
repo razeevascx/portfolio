@@ -26,7 +26,8 @@ export function BlogPicture({
           width={width}
           height={height}
           className="w-full h-auto object-cover"
-          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
         />
       </div>
       {caption && (

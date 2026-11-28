@@ -23,7 +23,7 @@ export default function ProcessCard({
       viewport={{ once: true }}
       className="relative group h-full"
     >
-      <div className="relative h-full border border-white/10 p-8 hover:border-blue-500/50 bg-zinc-900/5 hover:bg-zinc-900/20 transition-all duration-500 flex flex-col gap-6 overflow-hidden">
+      <div className="relative h-full rounded-md border border-white/10 p-8 hover:border-blue-500/50 bg-zinc-900/5 hover:bg-zinc-900/20 transition-all duration-500 flex flex-col gap-6 overflow-hidden">
         {/* Background Step Number */}
         <span className="absolute -top-4 -right-4 text-9xl font-black text-white/2 group-hover:text-blue-500/3 transition-colors pointer-events-none select-none">
           {step}

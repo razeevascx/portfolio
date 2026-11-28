@@ -17,7 +17,7 @@ export default function LanguageCard({
   return (
     <div
       className={cn(
-        "gap-4 p-4  border transition-colors duration-300 flex items-center justify-center bg-background px-4 py-8 md:p-8 hover:bg-white/8  group select-none cursor-pointer",
+        "gap-4 p-4 rounded-md border transition-colors duration-300 flex items-center justify-center bg-background px-4 py-8 md:p-8 hover:bg-white/8  group select-none cursor-pointer",
         className,
       )}
     >

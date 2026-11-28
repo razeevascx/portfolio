@@ -77,7 +77,6 @@
   --primary-light: #5c78ff;
   --primary-hover: #5ea2ff;
 
-
   /* UI States */
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -124,8 +123,6 @@
   --primary: #2883ff;
   --secondary: #28b9ff;
 
-
-
   /* Secondary - High energy purple */
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -160,6 +157,10 @@
 }
 
 @layer base {
+  button {
+    @apply rounded-md;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -256,5 +257,102 @@
     font-weight: 400;
   }
 
+}
 
+@utility surface-raised {
+    border-width: 1px;
+    border-color: transparent;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-color, var(--card)) 97%, white), var(--surface-bottom, color-mix(in srgb, var(--surface-color, var(--card)) 95%, var(--foreground)))) padding-box, linear-gradient(to bottom, var(--surface-stroke-top, color-mix(in srgb, var(--border) 75%, var(--foreground))), var(--surface-stroke-bottom, var(--border))) border-box;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.25);
+}
+
+@utility typography-page-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+  @media (width >= 40rem) {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  @media (width >= 40rem) {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@utility typography-section-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+}
+
+@utility typography-subsection-title {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+}
+
+@utility typography-body {
+    font-size: 1rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+}
+
+@utility typography-label {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+}
+
+@utility typography-caption {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    color: var(--muted-foreground);
+}
+
+::view-transition-group(.blog-card-transition),
+::view-transition-group(.blog-title-transition) {
+  animation-duration: 350ms;
+  animation-timing-function: ease-in-out;
+}
+
+.blog-card-grid > div::after {
+  content: "";
+  display: none;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -1rem;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+@media (48rem <= width < 64rem) {
+  .blog-card-grid > div:nth-child(odd):not(:last-child)::after {
+    display: block;
+  }
+}
+
+@media (width >= 64rem) {
+  .blog-card-grid > div:not(:nth-child(3n)):not(:last-child)::after {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(.blog-card-transition),
+  ::view-transition-group(.blog-title-transition),
+  ::view-transition-old(.blog-card-transition),
+  ::view-transition-new(.blog-card-transition),
+  ::view-transition-old(.blog-title-transition),
+  ::view-transition-new(.blog-title-transition) {
+    animation: none;
+  }
 }

@@ -34,7 +34,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
           className="flex items-center pt-4"
           onClick={onClose}
         >
-          <button className="w-full bg-white text-black px-6 py-4 rounded-full text-sm font-bold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all active:scale-95">
+          <button className="w-full bg-white text-black px-6 py-4 rounded-md text-sm font-bold flex items-center justify-center gap-2 hover:bg-zinc-200 transition-all active:scale-95">
             Lets Talk <ArrowRight size={16} />
           </button>
         </motion.a>

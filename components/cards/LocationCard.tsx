@@ -20,7 +20,7 @@ export default function LocationCard({
   statusDotClass = "bg-emerald-500",
 }: LocationCardProps) {
   return (
-    <div className="p-8 md:p-10 space-y-6 border border-zinc-800  cursor-pointer  hover:border-primary ">
+    <div className="p-8 md:p-10 space-y-6 rounded-md border border-zinc-800  cursor-pointer  hover:border-primary ">
       <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.25em] block">
         {label}
       </span>

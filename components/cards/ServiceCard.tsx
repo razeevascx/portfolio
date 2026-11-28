@@ -17,7 +17,7 @@ const ServiceCard = ({ service, index,className }: ServiceCardProps) => {
       viewport={{ once: true }}
       className={cn(
         className,
-        "group relative flex flex-col border border-zinc-800 bg-black transition-all duration-300 hover:border-primary overflow-hidden ",
+        "group relative flex flex-col rounded-md border border-zinc-800 bg-black transition-all duration-300 hover:border-primary overflow-hidden ",
       )}
     >
       {/* Visual Header / Illustration Slot */}

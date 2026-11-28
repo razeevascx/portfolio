@@ -23,7 +23,7 @@ export default function Error({
       </p>
       <Button
         onClick={() => reset()}
-        className="bg-white text-black hover:bg-zinc-200 px-8 py-3 rounded-full font-bold"
+        className="bg-white text-black hover:bg-zinc-200 px-8 py-3 rounded-md font-bold"
       >
         Try again
       </Button>

@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import { Children, isValidElement,ReactNode } from "react";
+import { Children, isValidElement, ReactNode } from "react";
 import {
   BlogHeading,
   BlogBody,
@@ -11,6 +11,17 @@ import Link from "next/link";
 interface MDXHeadingProps {
   children: ReactNode;
   id?: string;
+}
+
+function containsImage(children: ReactNode): boolean {
+  return Children.toArray(children).some((child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return false;
+    return (
+      child.type === "img" ||
+      child.type === components.img ||
+      containsImage(child.props.children)
+    );
+  });
 }
 
 // This file allows you to provide custom React components
@@ -28,7 +39,12 @@ export const components = {
   h6: ({ children }: any) => <BlogHeading level="h6">{children}</BlogHeading>,
 
   // Paragraphs
-  p: ({ children }: any) => <BlogBody>{children}</BlogBody>,
+  p: ({ children }: any) =>
+    containsImage(children) ? (
+      <div className="my-5">{children}</div>
+    ) : (
+      <BlogBody>{children}</BlogBody>
+    ),
   ul: ({ children }: any) => (
     <ul className="my-5 list-disc pl-6 marker:text-muted-foreground [&>li]:mt-2 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
       {children}
@@ -43,7 +59,7 @@ export const components = {
     <blockquote className="my-6 border-l-2 border-primary/50 pl-5">{children}</blockquote>
   ),
   code: ({ children }: any) => (
-    <code className="rounded bg-muted px-[0.3em] py-[0.15em] font-mono text-[0.9em] text-foreground [overflow-wrap:anywhere]">
+    <code className="rounded bg-muted px-[0.3em] py-[0.15em] font-mono text-[0.9em] text-foreground wrap-anywhere">
       {children}
     </code>
   ),

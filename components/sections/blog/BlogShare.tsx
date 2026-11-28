@@ -3,7 +3,7 @@
 import { Share2 } from 'lucide-react';
 import { IconXTwitter, IconLinkedin } from 'nucleo-social-media';
 import * as motion from 'motion/react-client';
-import { toast } from 'react-hot-toast';
+import { toast } from "@/components/hangry-ui/components/toast-store";
 
 interface BlogShareProps {
   title: string;
@@ -28,15 +28,7 @@ export function BlogShare({ title, slug }: BlogShareProps) {
       }
     } else {
       navigator.clipboard.writeText(url);
-      toast.success('Link copied to clipboard!', {
-        style: {
-          background: '#18181b',
-          color: '#fff',
-          border: '1px solid #27272a',
-          fontSize: '12px',
-          fontFamily: 'var(--font-mono)',
-        },
-      });
+      toast.success('Link copied to clipboard!');
     }
   };
 
@@ -71,7 +63,7 @@ export function BlogShare({ title, slug }: BlogShareProps) {
       ))}
       <motion.button
         onClick={handleShare}
-        className="p-1.5 rounded-sm bg-primary/5 text-foreground-muted hover:text-primary hover:bg-primary/10 transition-all duration-300 border border-border/50 hover:border-primary/30"
+        className="p-1.5 rounded-md bg-primary/5 text-foreground-muted hover:text-primary hover:bg-primary/10 transition-all duration-300 border border-border/50 hover:border-primary/30"
         whileHover={{ y: -1 }}
         whileTap={{ scale: 0.95 }}
         title="Share"

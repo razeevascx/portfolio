@@ -18,6 +18,11 @@ import {
 // --- Standardized Style Tokens ---
 const COLORS = {
   accent: "#2883ff",
+  emerald: "#10b981",
+  amber: "#f59e0b",
+  rose: "#f43f5e",
+  purple: "#a855f7",
+  cyan: "#06b6d4",
   zinc: {
     950: "#020203",
     900: "#09090b",
@@ -25,8 +30,8 @@ const COLORS = {
     700: "#27272a",
     600: "#3f3f46",
     500: "#71717a",
-    300: "#d4d4d8",
     400: "#a1a1aa",
+    300: "#d4d4d8",
     200: "#e4e4e7",
   },
 };
@@ -45,92 +50,58 @@ const draw = {
 } satisfies Variants;
 
 const FullStackIllustration = () => (
-  <motion.svg
-    viewBox="0 0 400 240"
-    className="w-full h-full"
-    whileHover="hover"
-  >
-    <rect
-      x="40"
-      y="60"
-      width="120"
-      height="100"
-      rx="4"
-      fill={COLORS.zinc[950]}
-      stroke={COLORS.zinc[800]}
-      strokeWidth="2"
-    />
-    <rect
-      x="40"
-      y="60"
-      width="120"
-      height="20"
-      rx="4"
-      fill={COLORS.zinc[900]}
-    />
-    <motion.circle
-      cx="55"
-      cy="70"
-      r="3"
-      fill={COLORS.accent}
-      animate={{ opacity: [0.4, 1, 0.4] }}
-      transition={{ repeat: Number.POSITIVE_INFINITY, duration: 1.5 }}
-    />
-    <motion.g
-      variants={{ hover: { x: -10 } }}
-      transition={{ type: "spring", stiffness: 100 }}
-    >
-      <rect
-        x="240"
-        y="80"
-        width="130"
-        height="110"
-        rx="4"
-        fill={COLORS.zinc[900]}
-        stroke={COLORS.zinc[700]}
-        strokeWidth="2"
-      />
-      <text
-        x="255"
-        y="105"
-        fill={COLORS.accent}
-        fontSize="10"
-        fontFamily="monospace"
-        fontWeight="bold"
-      >
-        {"SERVER_V2"}
-      </text>
-      <Database x="255" y="145" size={24} color={COLORS.zinc[600]} />
-      <motion.rect
-        x="240"
-        y="80"
-        width="130"
-        height="110"
-        rx="4"
-        fill="transparent"
-        stroke={COLORS.accent}
-        animate={{ strokeWidth: [0, 4, 0], opacity: [0, 0.3, 0] }}
-        transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-      />
-    </motion.g>
-    <motion.path
-      d="M170 110h60"
-      stroke={COLORS.accent}
-      strokeWidth="2"
-      strokeDasharray="6 4"
-      animate={{ strokeDashoffset: [0, -24] }}
-      transition={{ repeat: Number.POSITIVE_INFINITY, duration: 1, ease: "linear" }}
-    />
-    <motion.path
-      d="M230 145h-60"
-      stroke={COLORS.zinc[400]}
-      strokeWidth="1.5"
-      strokeDasharray="6 4"
-      animate={{ strokeDashoffset: [0, 24] }}
-      transition={{ repeat: Number.POSITIVE_INFINITY, duration: 1, ease: "linear" }}
-    />
-  </motion.svg>
-);
+      <motion.svg viewBox="0 0 400 220" className="w-full h-full" whileHover="hover">
+        {/* Step 1: Client */}
+        <g transform="translate(30, 65)">
+          <rect x="0" y="0" width="75" height="80" rx="8" fill={COLORS.zinc[950]} stroke={COLORS.zinc[800]} strokeWidth="1.5" />
+          <rect x="0" y="0" width="75" height="18" rx="8" fill={COLORS.zinc[900]} />
+          <circle cx="10" cy="9" r="2.5" fill={COLORS.rose} />
+          <circle cx="18" cy="9" r="2.5" fill={COLORS.amber} />
+          <circle cx="26" cy="9" r="2.5" fill={COLORS.emerald} />
+          <rect x="10" y="28" width="55" height="6" rx="2" fill={COLORS.zinc[800]} />
+          <rect x="10" y="40" width="35" height="6" rx="2" fill={COLORS.accent} />
+          <rect x="10" y="52" width="55" height="18" rx="4" fill={COLORS.zinc[900]} stroke={COLORS.zinc[800]} />
+        </g>
+
+        {/* Step 2: Server */}
+        <motion.g transform="translate(160, 65)" variants={{ hover: { y: -4 } }}>
+          <rect x="0" y="0" width="75" height="80" rx="8" fill={COLORS.zinc[950]} stroke={COLORS.accent} strokeWidth="1.5" />
+          <rect x="8" y="12" width="59" height="16" rx="4" fill={COLORS.zinc[900]} stroke={COLORS.accent} strokeWidth="0.5" />
+          <circle cx="18" cy="20" r="3" fill={COLORS.emerald} />
+          <line x1="28" y1="20" x2="58" y2="20" stroke={COLORS.zinc[600]} strokeWidth="2" strokeLinecap="round" />
+
+          <rect x="8" y="34" width="59" height="16" rx="4" fill={COLORS.zinc[900]} />
+          <circle cx="18" cy="42" r="3" fill={COLORS.amber} />
+          <line x1="28" y1="42" x2="48" y2="42" stroke={COLORS.zinc[600]} strokeWidth="2" strokeLinecap="round" />
+
+          <rect x="8" y="56" width="59" height="16" rx="4" fill={COLORS.zinc[900]} />
+          <circle cx="18" cy="64" r="3" fill={COLORS.accent} />
+          <line x1="28" y1="64" x2="54" y2="64" stroke={COLORS.zinc[600]} strokeWidth="2" strokeLinecap="round" />
+        </motion.g>
+
+        {/* Step 3: Database */}
+        <g transform="translate(290, 65)">
+          <rect x="0" y="0" width="75" height="80" rx="8" fill={COLORS.zinc[950]} stroke={COLORS.zinc[800]} strokeWidth="1.5" />
+          <path d="M15 24 C 15 17, 60 17, 60 24 C 60 31, 15 31, 15 24 Z" fill={COLORS.zinc[800]} stroke={COLORS.zinc[600]} />
+          <path d="M15 24 L15 42 C 15 49, 60 49, 60 42 L60 24" fill="none" stroke={COLORS.zinc[600]} strokeWidth="1.5" />
+          <path d="M15 42 L15 60 C 15 67, 60 67, 60 60 L60 42" fill="none" stroke={COLORS.zinc[600]} strokeWidth="1.5" />
+        </g>
+
+        {/* Request Flow */}
+        <path d="M105 92 L160 92" stroke={COLORS.zinc[700]} strokeWidth="2" strokeDasharray="4 3" />
+        <motion.circle cx="105" cy="92" r="3.5" fill={COLORS.accent} animate={{ cx: [105, 160] }} transition={{ repeat: Infinity, duration: 1.2, ease: "linear" }} />
+
+        <path d="M235 92 L290 92" stroke={COLORS.zinc[700]} strokeWidth="2" strokeDasharray="4 3" />
+        <motion.circle cx="235" cy="92" r="3.5" fill={COLORS.accent} animate={{ cx: [235, 290] }} transition={{ repeat: Infinity, duration: 1.2, delay: 0.3, ease: "linear" }} />
+
+        {/* Response Flow */}
+        <path d="M290 118 L235 118" stroke={COLORS.zinc[800]} strokeWidth="1.5" strokeDasharray="4 3" />
+        <motion.circle cx="290" cy="118" r="3" fill={COLORS.emerald} animate={{ cx: [290, 235] }} transition={{ repeat: Infinity, duration: 1.2, delay: 0.6, ease: "linear" }} />
+
+        <path d="M160 118 L105 118" stroke={COLORS.zinc[800]} strokeWidth="1.5" strokeDasharray="4 3" />
+        <motion.circle cx="160" cy="118" r="3" fill={COLORS.emerald} animate={{ cx: [160, 105] }} transition={{ repeat: Infinity, duration: 1.2, delay: 0.9, ease: "linear" }} />
+      </motion.svg>
+    );
 
 const BrandingIllustration = () => (
   <motion.svg
@@ -753,92 +724,102 @@ const DevOpsIllustration = () => (
 
 const UIUXIllustration = () => (
   <motion.svg
-    viewBox="0 0 400 240"
+    viewBox="0 0 400 220"
     className="w-full h-full"
     whileHover="hover"
   >
     <rect
-      x="60"
-      y="40"
-      width="280"
-      height="160"
-      rx="12"
+      x="40"
+      y="25"
+      width="320"
+      height="170"
+      rx="10"
       fill={COLORS.zinc[950]}
       stroke={COLORS.zinc[800]}
-      strokeWidth="2.5"
+      strokeWidth="2"
     />
 
-    <motion.g variants={{ hover: { y: -5 } }}>
+    <rect
+      x="60"
+      y="45"
+      width="280"
+      height="30"
+      rx="6"
+      fill={COLORS.zinc[900]}
+      stroke={COLORS.zinc[700]}
+      strokeWidth="1"
+    />
+    <circle cx="80" cy="60" r="4" fill={COLORS.rose} />
+    <rect x="95" y="57" width="60" height="6" rx="2" fill={COLORS.zinc[700]} />
+
+    <g transform="translate(60, 90)">
       <rect
-        x="80"
-        y="60"
-        width="240"
-        height="50"
-        rx="8"
+        x="0"
+        y="0"
+        width="130"
+        height="80"
+        rx="6"
         fill={COLORS.zinc[900]}
-        stroke={COLORS.zinc[700]}
-        strokeWidth="1.5"
-      />
-      <motion.circle
-        cx="105"
-        cy="85"
-        r="14"
-        fill={COLORS.accent}
-        opacity="0.15"
         stroke={COLORS.accent}
-        strokeWidth="2"
-        animate={{ r: [14, 18, 14] }}
-        transition={{ repeat: Infinity, duration: 2 }}
+        strokeWidth="1"
+        strokeDasharray="3 3"
       />
-
-      {/* Redlines Spacing */}
-      <motion.g initial={{ opacity: 0 }} variants={{ hover: { opacity: 1 } }}>
-        <path
-          d="M80 85h25M80 80v10M105 80v10"
-          stroke={COLORS.accent}
-          strokeWidth="1.5"
-        />
-        <motion.path
-          d="M200 110v20M192 110h16M192 130h16"
-          stroke={COLORS.accent}
-          strokeWidth="1.5"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-        />
-      </motion.g>
-
-      <rect
-        x="80"
-        y="130"
-        width="110"
-        height="40"
-        rx="6"
-        fill={COLORS.accent}
+      <line
+        x1="0"
+        y1="20"
+        x2="130"
+        y2="20"
+        stroke={COLORS.rose}
+        strokeWidth="1"
       />
+      <line
+        x1="0"
+        y1="60"
+        x2="130"
+        y2="60"
+        stroke={COLORS.rose}
+        strokeWidth="1"
+      />
+      <rect x="15" y="30" width="100" height="20" rx="4" fill={COLORS.accent} />
+    </g>
+
+    <g transform="translate(205, 90)">
       <rect
-        x="205"
-        y="130"
-        width="115"
-        height="40"
+        x="0"
+        y="0"
+        width="135"
+        height="80"
         rx="6"
-        fill="transparent"
-        stroke={COLORS.zinc[700]}
+        fill={COLORS.zinc[900]}
+        stroke={COLORS.emerald}
+        strokeWidth="1"
+      />
+      <circle
+        cx="30"
+        cy="40"
+        r="12"
+        fill={COLORS.emerald}
+        opacity="0.2"
+        stroke={COLORS.emerald}
         strokeWidth="1.5"
       />
-    </motion.g>
-
-    <motion.g
-      animate={{ x: [0, 10, 0], y: [0, -10, 0] }}
-      transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-    >
-      <MousePointer2
-        x="320"
-        y="180"
-        size={28}
-        color={COLORS.accent}
-        strokeWidth={2.5}
+      <rect
+        x="52"
+        y="32"
+        width="60"
+        height="6"
+        rx="2"
+        fill={COLORS.zinc[700]}
       />
-    </motion.g>
+      <rect
+        x="52"
+        y="44"
+        width="40"
+        height="5"
+        rx="2"
+        fill={COLORS.zinc[800]}
+      />
+    </g>
   </motion.svg>
 );
 export { FullStackIllustration, BrandingIllustration, DatabaseIllustration, ArchitectureIllustration, DevOpsIllustration, UIUXIllustration };

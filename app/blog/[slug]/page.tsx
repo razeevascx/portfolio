@@ -1,4 +1,5 @@
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/notion/blog";
+import { normalizeNotionDividers } from "@/lib/notion/markdown";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import { MDXRemote } from "next-mdx-remote-client/rsc";
@@ -14,7 +15,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import ShareButton from "@/components/ui/ShareButton";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { DotmSquare11 } from "@/components/ui/dotm-square-11";
 
 interface BlogPostPageProps {
@@ -108,7 +109,37 @@ function normalizeRawTables(markdown: string): string {
   );
 }
 
-export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
+export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
+  return (
+    <Container
+      className="pt-6 px-5 md:px-8 mx-auto max-w-4xl"
+      initial={false}
+      animate="visible"
+      variants={containerVariants}
+    >
+      <Suspense
+        fallback={
+          <>
+            <Breadcrumb className="text-lg mb-6">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+            <div className="size-60 mx-auto">
+              <DotmSquare11 size={100} />
+            </div>
+          </>
+        }
+      >
+        <BlogPostContent params={props.params} />
+      </Suspense>
+    </Container>
+  );
+}
+
+async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   const params = await props.params;
   const post = await getBlogPostBySlug(params.slug);
 
@@ -116,7 +147,7 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
     notFound();
   }
 
-  const markdown = normalizeRawTables(post.content);
+  const markdown = normalizeRawTables(normalizeNotionDividers(post.content));
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const components = useMDXComponents();
 
@@ -175,103 +206,93 @@ export default async function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   };
 
   return (
-    <Container
-      className="pt-6 px-5 md:px-8 mx-auto max-w-4xl"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      <Suspense
-        fallback={
-          <div className="size-60 mx-auto">
-            <DotmSquare11 size={100} />
-          </div>
-        }
+    <article className="flex flex-col lg:flex-row gap-12 relative items-start">
+      <motion.div
+        initial={false}
+        variants={itemVariants}
+        className="blog-content min-w-0 w-full"
       >
-        {" "}
-        <article className="flex flex-col lg:flex-row gap-12 relative items-start">
-          <motion.div
-            variants={itemVariants}
-            className="blog-content min-w-0 w-full"
-          >
-            <motion.div
-              variants={itemVariants}
-              className="mb-6 flex items-center justify-between flex-wrap gap-4"
-            >
-              <Breadcrumb className="text-lg">
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{post.title}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
+        <motion.div
+          variants={itemVariants}
+          className="mb-6 flex items-center justify-between flex-wrap gap-4"
+        >
+          <Breadcrumb className="text-lg">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{post.title}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
 
-              <ShareButton
-                pageContent={post.excerpt || post.title}
-                pageUrl={canonicalUrl}
-              />
-            </motion.div>
+          <ShareButton
+            pageContent={post.excerpt || post.title}
+            pageUrl={canonicalUrl}
+          />
+        </motion.div>
 
-            <header className="mb-5">
+        <ViewTransition name={`blog-post-${post.id}`} default="none" share="blog-card-transition">
+          <header className="mb-5">
+            <ViewTransition name={`blog-title-${post.id}`} default="none" share="blog-title-transition">
               <motion.h1
                 variants={itemVariants}
                 className="text-foreground text-4xl md:text-5xl lg:text-6xl  font-geist font-extrabold tracking-tight "
               >
                 {post.title}
               </motion.h1>
-              <motion.div variants={itemVariants} className="flex flex-wrap ">
-                <div className=" mt-4 mb-4 items-center gap-2 group transition-colors hover:text-foreground font-medium flex  text-lg text-zinc-400">
-                  Written by{" "}
-                  {post.createdByAvatar ? (
-                    <Image
-                      src={post.createdByAvatar}
-                      alt={post.createdby}
-                      width={24}
-                      height={24}
-                      className="rounded-full object-cover size-6"
-                      unoptimized
-                    />
-                  ) : (
-                    <span className="size-6 rounded-full ">
-                      {post.createdby.charAt(0)}
-                    </span>
-                  )}
-                  {post.createdby}
-                </div>
-              </motion.div>
-
-              {post.image && (
-                <motion.div
-                  variants={itemVariants}
-                  className="relative w-full h-[50dvh] mb-8 rounded-lg overflow-hidden"
-                >
+            </ViewTransition>
+            <motion.div variants={itemVariants} className="flex flex-wrap ">
+              <div className=" mt-4 mb-4 items-center gap-2 group transition-colors hover:text-foreground font-medium flex  text-lg text-zinc-400">
+                Written by{" "}
+                {post.createdByAvatar ? (
                   <Image
-                    src={`/blog/${post.slug}/cover`}
-                    alt={post.title}
-                    fill
-                    sizes="(min-width: 1024px) 100vw, 100vw"
-                    className="object-center object-cover rounded-lg"
-                    priority
+                    src={post.createdByAvatar}
+                    alt={post.createdby}
+                    width={24}
+                    height={24}
+                    className="rounded-full object-cover size-6"
+                    unoptimized
                   />
-                </motion.div>
-              )}
-            </header>
+                ) : (
+                  <span className="size-6 rounded-full ">
+                    {post.createdby.charAt(0)}
+                  </span>
+                )}
+                {post.createdby}
+              </div>
+            </motion.div>
 
-            {markdown && (
-              <MDXRemote source={markdown} components={components} />
+            {post.image && (
+              <motion.div
+                variants={itemVariants}
+                className="relative w-full h-[50dvh] mb-8 rounded-lg overflow-hidden"
+              >
+                <Image
+                  src={`/blog/${post.slug}/cover`}
+                  alt={post.title}
+                  fill
+                  sizes="(min-width: 1024px) 100vw, 100vw"
+                  className="object-center object-cover rounded-lg"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </motion.div>
             )}
-          </motion.div>
+          </header>
+        </ViewTransition>
 
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-          />
-        </article>
-      </Suspense>
-    </Container>
+        {markdown && (
+          <MDXRemote source={markdown} components={components} />
+        )}
+      </motion.div>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+      />
+    </article>
   );
 }

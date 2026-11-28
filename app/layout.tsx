@@ -2,11 +2,12 @@ import { Geist_Mono, Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Databuddy } from "@databuddy/sdk/react";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
+import { Toaster } from "@/components/hangry-ui/components/toast";
 import { NoiseOverlay } from "@/components/background/Nebula";
 import { socialLinks } from "@/lib/constants";
 
@@ -169,7 +170,9 @@ export default function RootLayout({
 
         {children}
         <Footer />
-        <Toaster />
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
         <Analytics />
         <SpeedInsights />
          <Databuddy

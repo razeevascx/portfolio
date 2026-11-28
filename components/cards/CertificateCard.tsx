@@ -22,7 +22,7 @@ export default function CertificateBadge({
   const verifyUrl = `https://www.credly.com/badges/${item.id}/public_url`;
 
   return (
-    <div className="border group transition-colors duration-300 flex items-center  hover:bg-white/2  p-6  border-slate-600/50 hover:border-blue-400/50">
+    <div className="rounded-md border group transition-colors duration-300 flex items-center  hover:bg-white/2  p-6  border-slate-600/50 hover:border-blue-400/50">
       {/* Header Row */}
       <div className="flex items-center gap-6 ">
         <div className="p-3  scale-110 transition-transform duration-500 shrink-0">
