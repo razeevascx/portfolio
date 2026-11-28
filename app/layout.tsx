@@ -5,7 +5,6 @@ import { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Databuddy } from "@databuddy/sdk/react";
 import "./globals.css";
 import { Toaster } from "@/components/hangry-ui/components/toast";
 import { NoiseOverlay } from "@/components/background/Nebula";
@@ -175,14 +174,6 @@ export default function RootLayout({
         </Suspense>
         <Analytics />
         <SpeedInsights />
-         <Databuddy
-        clientId="cc8ae8ec-22cb-437d-a43b-24b73259417f"
-        trackHashChanges={true}
-        trackAttributes={true}
-        trackOutgoingLinks={true}
-        trackInteractions={true}
-        trackWebVitals={true}
-      />
       </body>
     </html>
   );

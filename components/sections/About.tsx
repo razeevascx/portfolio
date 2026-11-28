@@ -19,7 +19,6 @@ const About = async ({ isPage = false }: { isPage?: boolean }) => {
         Number="02"
         title="About Me"
         headingTag={isPage ? "h1" : "h2"}
-        des="Full-stack developer specializing in high-performance web applications built with clean, scalable code to drive user growth and digital transformation."
       />
       <ProfileCard />
       <SectionHeading className="mt-12">

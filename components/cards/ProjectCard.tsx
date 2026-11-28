@@ -1,4 +1,5 @@
 import ProjectCardFrame from "./ProjectCardFrame";
+import { Lightbox } from "@/components/hangry-ui/components/lightbox";
 import Image from "next/image";
 import {
   ReactLight,
@@ -94,34 +95,44 @@ const Project = ({
   tech,
   image,
 }: ProjectProps) => {
+  const imageSrc = image || "https://assests.rajeevpuri.com.np/site/sample.webp";
 
   return (
     <ProjectCardFrame>
-      <div className="flex min-w-0 flex-col gap-4">
+      <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-[2.2fr_1fr] md:items-stretch">
         <div className="min-w-0 bg-muted/20">
-          <Image
-            src={image || "https://assests.rajeevpuri.com.np/site/sample.webp"}
+          <Lightbox
+            src={imageSrc}
             alt={`Screenshot of ${title} project`}
-            width={800}
-            height={450}
-            sizes="(max-width: 768px) calc(100vw - 64px), 62vw"
-            className="block h-auto max-h-[max(6rem,calc(90dvh-17rem))] w-full object-contain"
-          />
+            caption={title}
+            className="block w-full cursor-zoom-in border-0 bg-transparent p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <Image
+              src={imageSrc}
+              alt={`Screenshot of ${title} project`}
+              width={800}
+              height={450}
+              sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1152px) 60vw, 768px"
+              className="block h-auto max-h-[max(6rem,calc(90dvh-17rem))] w-full object-contain"
+            />
+          </Lightbox>
         </div>
-        <header className="min-w-0 space-y-2">
-          <h3 className="line-clamp-2 wrap-anywhere text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl">
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-            >
-              {title}
-            </a>
-          </h3>
-          <p className="line-clamp-3 wrap-anywhere text-sm leading-6 text-muted-foreground sm:text-base">
-            {description}
-          </p>
+        <header className="flex min-w-0 flex-col gap-2 md:h-full">
+          <div className="space-y-2 md:flex md:flex-1 md:flex-col md:justify-center">
+            <h3 className="line-clamp-2 wrap-anywhere text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl md:text-3xl">
+              <a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                {title}
+              </a>
+            </h3>
+            <p className="wrap-anywhere text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+              {description}
+            </p>
+          </div>
           <div
             aria-label="Technologies"
             className="flex flex-wrap items-center gap-2 border-t border-border pt-3"
@@ -133,7 +144,7 @@ const Project = ({
                 <span
                   key={item.id}
                   title={item.id}
-                  className="inline-flex size-9 items-center justify-center  bg-muted/30 [&>svg]:size-5"
+                  className="inline-flex size-9 items-center justify-center rounded-md bg-muted/30 [&>svg]:size-5"
                 >
                   {item.icon ?? renderTechIcon(item.id)}
                   <span className="sr-only">{item.id}</span>

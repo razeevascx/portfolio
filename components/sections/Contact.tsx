@@ -29,7 +29,6 @@ function Contact({ isPage = false }: { isPage?: boolean }) {
             Number="03"
             title="Contact Me"
             headingTag={isPage ? "h1" : "h2"}
-            des="Let’s bring your vision to life. Whether you're looking for UI/UX design or scalable web engineering, I’m here to help. Reach out through any of these channels to start our conversation."
           />
           <div className="relative">
             <div className="rounded-md border-dashed border-2  p-6 font-mono text-sm  border-slate-700/50   hover:border-primary transition-all duration-300 group">

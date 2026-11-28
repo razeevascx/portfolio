@@ -1,6 +1,6 @@
 import * as motion from "motion/react-client";
 
-function Items({ Number = "", title, des = "", headingTag = "h2" }: any) {
+function Items({ Number = "", title, headingTag = "h2" }: any) {
   const Heading = headingTag;
   return (
     <motion.div
@@ -20,7 +20,6 @@ function Items({ Number = "", title, des = "", headingTag = "h2" }: any) {
           {title}
         </Heading>
       </motion.div>
-      <p className="text-gray-400 max-w-xl text-lg">{des}</p>
     </motion.div>
   );
 }

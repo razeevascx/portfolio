@@ -18,12 +18,11 @@ export default async function Projects({ list = 4, isPage = false }: ProjectsPro
           Number="01"
           title="Projects"
           headingTag={isPage ? "h1" : "h2"}
-          des="Explore a curated gallery of  projects designed to solve complex business challenges. Each case study demonstrates my expertise in building scalable web applications, optimizing for Core Web Vitals, and delivering high-performance digital solutions that drive user engagement."
         />
       }
     >
       {projects.map((project) => (
-        <li key={project.title} className="w-full min-w-0 shrink-0 md:w-[62%]">
+        <li key={project.title} className="min-w-0">
           <ProjectCard {...project} />
         </li>
       ))}

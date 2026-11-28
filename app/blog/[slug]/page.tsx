@@ -1,10 +1,13 @@
+import BlogToc from "@/components/sections/blog/BlogToc";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/notion/blog";
 import { normalizeNotionDividers } from "@/lib/notion/markdown";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
-import { MDXRemote } from "next-mdx-remote-client/rsc";
+import { evaluate } from "next-mdx-remote-client/rsc";
+import { collectBlogHeadings, type BlogTocItem } from "@/lib/blog-headings";
 import { useMDXComponents } from "@/mdx-components";
 import Image from "next/image";
+import { Lightbox } from "@/components/hangry-ui/components/lightbox";
 import * as motion from "motion/react-client";
 import {
   Breadcrumb,
@@ -150,6 +153,17 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   const markdown = normalizeRawTables(normalizeNotionDividers(post.content));
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const components = useMDXComponents();
+  const tocItems: BlogTocItem[] = [];
+  const { content, error } = await evaluate({
+    source: markdown,
+    components,
+    options: {
+      mdxOptions: {
+        remarkPlugins: [() => (tree) => { tocItems.push(...collectBlogHeadings(tree)); }],
+      },
+    },
+  });
+  if (error) throw error;
 
   const canonicalUrl = `https://razeev.com/blog/${post.slug}`;
   const imageUrl = post.image
@@ -210,6 +224,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
       <motion.div
         initial={false}
         variants={itemVariants}
+        id={`blog-content-${post.id}`}
         className="blog-content min-w-0 w-full"
       >
         <motion.div
@@ -270,24 +285,31 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
                 variants={itemVariants}
                 className="relative w-full h-[50dvh] mb-8 rounded-lg overflow-hidden"
               >
-                <Image
+                <Lightbox
                   src={`/blog/${post.slug}/cover`}
                   alt={post.title}
-                  fill
-                  sizes="(min-width: 1024px) 100vw, 100vw"
-                  className="object-center object-cover rounded-lg"
-                  loading="eager"
-                  fetchPriority="high"
-                />
+                  caption={post.title}
+                  className="relative block size-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <Image
+                    src={`/blog/${post.slug}/cover`}
+                    alt={post.title}
+                    fill
+                    sizes="(min-width: 1024px) 100vw, 100vw"
+                    className="object-center object-cover rounded-lg"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                </Lightbox>
               </motion.div>
             )}
           </header>
         </ViewTransition>
 
-        {markdown && (
-          <MDXRemote source={markdown} components={components} />
-        )}
+        {content}
       </motion.div>
+
+      <BlogToc key={post.id} items={tocItems} />
 
       <script
         type="application/ld+json"

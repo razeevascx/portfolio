@@ -60,8 +60,6 @@ export default function BlogPage() {
           Number="04"
           title="Blog"
           headingTag="h1"
-          des="Thoughts on web development, Next.js, React, and building great digital
-          experiences."
         />
       </motion.div>
 

@@ -25,10 +25,10 @@ export function BlogPostCard({ post, priority = false }: Readonly<BlogPostCardPr
               alt=""
               fill
               sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-                loading={priority ? "eager" : "lazy"}
-                fetchPriority={priority ? "high" : undefined}
-                unoptimized={!post.image}
-                className="object-cover"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              unoptimized={!post.image}
+              className="object-cover"
             />
           </div>
 

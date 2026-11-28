@@ -1,4 +1,5 @@
 import { Children, isValidElement } from 'react';
+import { getHeadingId } from '@/lib/blog-headings';
 
 interface BlogHeadingProps {
   level?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
@@ -16,13 +17,6 @@ function getChildrenText(children: React.ReactNode): string {
     }
   });
   return text;
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
 }
 
 export function BlogHeading({
@@ -43,10 +37,10 @@ export function BlogHeading({
 
   const HeadingTag = level;
   const headingText = getChildrenText(children);
-  const id = slugify(headingText);
+  const id = getHeadingId(headingText);
 
   return (
-    <HeadingTag id={id} className={`${baseStyles} ${sizeStyles[level]} ${className}`}>
+    <HeadingTag id={id} tabIndex={-1} className={`${baseStyles} ${sizeStyles[level]} ${className}`}>
       {children}
     </HeadingTag>
   );
