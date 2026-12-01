@@ -1,6 +1,6 @@
 'use client';
 
-import { Share2 } from 'lucide-react';
+import { Copy, Share } from 'lucide-react';
 import { IconXTwitter, IconLinkedin } from 'nucleo-social-media';
 import * as motion from 'motion/react-client';
 import { toast } from "@/components/hangry-ui/components/toast-store";
@@ -14,21 +14,23 @@ export function BlogShare({ title, slug }: BlogShareProps) {
   const url = `https://razeev.com/blog/${slug}`;
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: title,
-          text: `Check out this blog post: ${title}`,
-          url: url,
-        });
-      } catch (err) {
-        if ((err as Error).name !== 'AbortError') {
-          console.error('Error sharing:', err);
-        }
-      }
-    } else {
-      navigator.clipboard.writeText(url);
+    try {
+      await navigator.clipboard.writeText(url);
       toast.success('Link copied to clipboard!');
+    } catch {
+      toast.error('Could not copy the link. Please try again.');
+    }
+  };
+
+  const handleNativeShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+      }
+    } catch {
+      // Dismissal or unavailable sharing needs no notification.
     }
   };
 
@@ -46,30 +48,42 @@ export function BlogShare({ title, slug }: BlogShareProps) {
   ];
 
   return (
-    <div className="flex items-center gap-2 ml-4 pl-4 ">
-      {socialShares.map((social) => (
-        <motion.a
-          key={social.name}
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-1.5  text-foreground-muted hover:text-primary hover:bg-primary/10 transition-all duration-300 border border-border/50 hover:border-primary/30"
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.95 }}
-          title={`Share on ${social.name}`}
+    <div className="flex flex-wrap items-center gap-3 text-sm text-foreground-secondary">
+      <span>Share on</span>
+      <div className="flex items-center divide-x divide-border">
+        {socialShares.map((social) => (
+          <motion.a
+            key={social.name}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-2 hover:text-foreground"
+            whileTap={{ scale: 0.95 }}
+            aria-label={`Share on ${social.name}`}
+            title={`Share on ${social.name}`}
+          >
+            {social.icon}
+          </motion.a>
+        ))}
+        <button
+          type="button"
+          onClick={handleShare}
+          className="px-3 py-2 hover:text-foreground"
+          aria-label="Copy link"
+          title="Copy link"
         >
-          {social.icon}
-        </motion.a>
-      ))}
-      <motion.button
-        onClick={handleShare}
-        className="p-1.5 rounded-md bg-primary/5 text-foreground-muted hover:text-primary hover:bg-primary/10 transition-all duration-300 border border-border/50 hover:border-primary/30"
-        whileHover={{ y: -1 }}
-        whileTap={{ scale: 0.95 }}
-        title="Share"
-      >
-        <Share2 className="size-3.5" />
-      </motion.button>
+          <Copy className="size-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={handleNativeShare}
+          className="px-3 py-2 hover:text-foreground"
+          aria-label="More sharing options"
+          title="More sharing options"
+        >
+          <Share className="size-3.5" aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }

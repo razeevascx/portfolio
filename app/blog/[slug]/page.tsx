@@ -7,17 +7,10 @@ import { evaluate } from "next-mdx-remote-client/rsc";
 import { collectBlogHeadings, type BlogTocItem } from "@/lib/blog-headings";
 import { useMDXComponents } from "@/mdx-components";
 import Image from "next/image";
+import Link from "next/link";
+import { BlogShare } from "@/components/sections/blog/BlogShare";
 import { Lightbox } from "@/components/hangry-ui/components/lightbox";
 import * as motion from "motion/react-client";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import ShareButton from "@/components/ui/ShareButton";
 import { Suspense, ViewTransition } from "react";
 import { DotmSquare11 } from "@/components/ui/dotm-square-11";
 
@@ -42,9 +35,7 @@ export async function generateMetadata(props: BlogPostPageProps) {
 
   const description = post.excerpt || post.content.substring(0, 160);
   const canonical = `https://razeev.com/blog/${post.slug}`;
-  const imageUrl = post.image
-    ? `${canonical}/cover`
-    : "https://razeev.com/opengraph-image.png";
+  const imageUrl = `${canonical}/opengraph-image`;
 
   return {
     title: post.title,
@@ -115,25 +106,16 @@ function normalizeRawTables(markdown: string): string {
 export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   return (
     <Container
-      className="pt-6 px-5 md:px-8 mx-auto max-w-4xl"
+      className="pt-6 mx-auto max-w-6xl"
       initial={false}
       animate="visible"
       variants={containerVariants}
     >
       <Suspense
         fallback={
-          <>
-            <Breadcrumb className="text-lg mb-6">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <div className="size-60 mx-auto">
-              <DotmSquare11 size={100} />
-            </div>
-          </>
+          <div className="size-60 mx-auto">
+            <DotmSquare11 size={100} />
+          </div>
         }
       >
         <BlogPostContent params={props.params} />
@@ -166,9 +148,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   if (error) throw error;
 
   const canonicalUrl = `https://razeev.com/blog/${post.slug}`;
-  const imageUrl = post.image
-    ? `${canonicalUrl}/cover`
-    : "https://razeev.com/opengraph-image.png";
+  const imageUrl = `${canonicalUrl}/opengraph-image`;
 
   const ld = {
     "@context": "https://schema.org",
@@ -220,35 +200,13 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   };
 
   return (
-    <article className="flex flex-col lg:flex-row gap-12 relative items-start">
+    <article className="mx-auto max-w-4xl pt-12 px-5 md:px-8 flex flex-col lg:flex-row gap-12 relative items-start">
       <motion.div
         initial={false}
         variants={itemVariants}
         id={`blog-content-${post.id}`}
         className="blog-content min-w-0 w-full"
       >
-        <motion.div
-          variants={itemVariants}
-          className="mb-6 flex items-center justify-between flex-wrap gap-4"
-        >
-          <Breadcrumb className="text-lg">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/blog">Blog</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{post.title}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-
-          <ShareButton
-            pageContent={post.excerpt || post.title}
-            pageUrl={canonicalUrl}
-          />
-        </motion.div>
-
         <ViewTransition name={`blog-post-${post.id}`} default="none" share="blog-card-transition">
           <header className="mb-5">
             <ViewTransition name={`blog-title-${post.id}`} default="none" share="blog-title-transition">
@@ -307,6 +265,17 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
         </ViewTransition>
 
         {content}
+
+        <hr className="my-8 border-border" />
+        <footer className="not-prose flex flex-wrap items-center justify-between gap-4 pb-6">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 text-sm text-foreground-secondary underline underline-offset-4 hover:text-foreground"
+          >
+            Blog
+          </Link>
+          <BlogShare title={post.title} slug={post.slug} />
+        </footer>
       </motion.div>
 
       <BlogToc key={post.id} items={tocItems} />
