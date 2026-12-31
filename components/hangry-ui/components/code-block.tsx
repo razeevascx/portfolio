@@ -231,7 +231,7 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
             ? `${packageManager} installation command`
             : `${language || "Plain text"} code`
       }
-      className="flex max-w-full gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-4 font-mono text-sm md:text-base leading-7 focus-visible:outline-2 focus-visible:outline-ring"
+      className="flex max-w-full gap-4 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden p-4 font-mono text-sm md:text-base leading-7 focus-visible:outline-2 focus-visible:outline-ring"
     >
       {showLineNumbers && (
         <span aria-hidden="true" className="flex shrink-0 select-none flex-col text-right text-muted-foreground">

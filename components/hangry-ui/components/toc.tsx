@@ -105,7 +105,7 @@ export const Toc = memo(function Toc({
       <div className="pointer-events-none absolute right-0 top-1/2 z-50 w-80 max-w-[calc(100vw-2rem)] -translate-y-1/2 opacity-0 transition-opacity duration-150 group-hover/toc:pointer-events-auto group-hover/toc:opacity-100 group-focus-within/toc:pointer-events-auto group-focus-within/toc:opacity-100">
         <Card size="sm" className="w-80 max-w-[calc(100vw-2rem)] border-border! bg-popover! bg-none! p-3 text-popover-foreground shadow-xl">
           <p className="sr-only">{title}</p>
-          <ul className="max-h-[70vh] space-y-0.5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="max-h-[70vh] space-y-0.5 overflow-y-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
             {items.map((item) => (
               <li key={item.id} style={{ paddingLeft: ((item.level ?? 1) - 1) * 20 }}>
                 <a

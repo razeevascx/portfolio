@@ -21,7 +21,7 @@ export function BlogCode({
       language={language}
       filename={title || language}
       showLineNumbers={showLineNumbers}
-      className="my-6 md:my-8 [color-scheme:dark]"
+      className="my-6 md:my-8 scheme-dark"
     />
   );
 }

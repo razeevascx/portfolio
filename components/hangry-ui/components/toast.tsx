@@ -159,7 +159,7 @@ export const Toaster = memo(function Toaster() {
   return (
     <aside
       aria-label="Notifications"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-[100] mx-auto w-auto max-w-sm sm:left-auto sm:mx-0 sm:w-96"
+      className="pointer-events-none fixed inset-x-4 bottom-4 z-100 mx-auto w-auto max-w-sm sm:left-auto sm:mx-0 sm:w-96"
     >
       <div
         onPointerEnter={() => setExpanded(true)}
@@ -198,7 +198,7 @@ export const Toaster = memo(function Toaster() {
                   : { type: "spring", stiffness: 280, damping: 30, opacity: { duration: 0.2 } }
               }
               style={{ zIndex: 3 - depth, order: -depth, transformOrigin: "center bottom" }}
-              className={`min-h-0 min-w-0 ${expanded ? "[grid-area:auto]" : `[grid-area:1/1] ${depth ? "h-full overflow-hidden [contain:size]" : ""}`}`}
+              className={`min-h-0 min-w-0 ${expanded ? "[grid-area:auto]" : `[grid-area:1/1] ${depth ? "h-full overflow-hidden contain-[size]" : ""}`}`}
             >
               <Toast
                 {...notification}
