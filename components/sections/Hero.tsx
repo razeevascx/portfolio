@@ -1,139 +1,95 @@
-import * as motion from "motion/react-client";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import Container from "@/components/Container";
 import Socialicons from "@/components/ui/Socialicons";
 import CopyCommand from "@/components/ui/CopyCommand";
-import Marquee from "../ui/Marquee";
-import { Suspense } from "react";
+import Marquee from "@/components/ui/Marquee";
 
-const TopographicCanvas = dynamic(
-  () =>
-    import("@/components/background/Topographic").then((mod) => mod.TopographicCanvas)
-);
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.215, 0.61, 0.355, 1] as const,
-    },
-  },
-};
-
-
+function Wireframe() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="-260 -260 520 520"
+      className="pointer-events-none absolute -top-6 -right-10 w-[52%] max-w-64 md:top-1/2 md:-right-4 md:max-w-none md:-translate-y-1/2"
+      fill="none"
+    >
+      <defs>
+        <radialGradient id="hero-glow">
+          <stop stopColor="#126aff" stopOpacity=".24" />
+          <stop offset="1" stopColor="#126aff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="hero-line" x2="1" y2="1">
+          <stop stopColor="#153cbb" />
+          <stop offset=".45" stopColor="#2883ff" />
+          <stop offset=".75" stopColor="#a2dcff" />
+          <stop offset="1" stopColor="#2863ff" />
+        </linearGradient>
+      </defs>
+      <circle r="260" fill="url(#hero-glow)" />
+      <g stroke="url(#hero-line)" strokeWidth="1.2" transform="rotate(-28)">
+        {Array.from({ length: 120 }, (_, index) => {
+          const angle = index * 3;
+          return (
+            <ellipse
+              key={angle}
+              cx="145"
+              rx="97"
+              ry="39"
+              transform={`rotate(${angle}) rotate(${angle / 2} 145 0)`}
+            />
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
 
 export default function Hero() {
-  const param = {
-    numContours: 18,
-    timeSpeed: 0.12,
-    noiseScale: 0.002,
-    colorScheme: "amber" as const,
-    showLabels: true,
-    showGrid: false,
-    mouseInfluence: false,
-    hueRotate: 175,
-  };
-
   return (
     <>
-      <Container id="home" className="w-full p-4 md:p-5 mx-auto">
-        <Suspense>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.5 }}
-            className="hidden md:block absolute inset-0 z-0"
+      <section
+        id="home"
+        aria-labelledby="hero-name"
+        className="relative mx-auto flex min-h-[78svh] max-w-6xl flex-col justify-center overflow-hidden px-5 pt-28 pb-12 md:py-20"
+      >
+        <Wireframe />
+        <div className="relative md:w-1/2">
+          <p className="flex items-center gap-3 font-mono text-xs tracking-widest text-zinc-400 uppercase">
+            <span className="h-px w-8 bg-primary" />
+            London, UK
+          </p>
+          <h1
+            id="hero-name"
+            className="mt-6 text-[clamp(3rem,15vw,7rem)] leading-none font-medium tracking-[-0.075em] md:text-[clamp(3rem,8.6vw,6.5rem)]"
           >
-            <TopographicCanvas {...param} />
-            <div className="absolute inset-0 pointer-events-none bg-linear-to-r from-[#030303] via-[#030303]/80 to-transparent w-full" />
-          </motion.div>
-        </Suspense>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="space-y-8 md:space-y-12 relative z-10"
-        >
-          <div className="flex items-center min-h-screen md:min-h-[90dvh] py-12 md:py-0">
-            <div className="w-full max-w-3xl">
-
-
-              <motion.h1
-                variants={itemVariants}
-                className="text-7xl  md:text-8xl l font-medium tracking-tight leading-[0.95] mb-6 md:mb-8"
-              >
-                Relearn how to <br />
-                wonder, feel, and{" "}
-                <motion.span
-
-
-                  className="mr-2 text-primary"
-                >
-                  Build 10X.
-                </motion.span>
-              </motion.h1>
-
-
-
-              <motion.p
-                variants={itemVariants}
-                className="text-[8px] md:text-[10px] text-zinc-400 font-medium mb-8 md:mb-10 uppercase tracking-widest hover:text-white transition-colors duration-300"
-              >
-                No deadlines — No noise — Just space to rediscover your
-                imagination
-              </motion.p>
-
-              <motion.div variants={itemVariants}>
-                <Socialicons showLabel className="mb-6 md:mb-8" />
-              </motion.div>
-
-              <motion.div
-                variants={itemVariants}
-                className="flex w-full gap-6 mb-8 md:mb-12"
-              >
-                <Link
-                  href="/projects"
-                  className="group relative flex items-center justify-center md:justify-start gap-3 text-xs px-6 md:px-10 py-4 md:py-5 border border-white/20 bg-transparent font-black uppercase tracking-[0.2em] hover:border-white transition-all overflow-hidden"
-                >
-                  <span className="relative z-10">VIEW PROJECTS</span>
-                  <motion.div
-                    className="absolute inset-0 bg-white/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
-                  />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="px-6 md:px-10 py-4 md:py-5 bg-white text-black font-black text-xs uppercase tracking-[0.2em] transition-all hover:bg-zinc-200 border border-white flex items-center justify-center"
-                >
-                  CONTACT
-                </Link>
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="max-w-xl mb-8 md:mb-12 ">
-                <CopyCommand
-                  command="curl -L https://razeev.com"
-                  label="View in terminal"
-                />
-              </motion.div>
-            </div>
+            Rajeev Puri<span className="text-primary">.</span>
+          </h1>
+          <p className="mt-4 text-2xl font-medium tracking-tight text-blue-400 md:text-3xl">
+            Software engineer
+          </p>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-300 lg:text-lg">
+            I build web applications with React, Next.js, and TypeScript.
+            I write about what I learn along the way.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3 text-sm font-medium">
+            <Link
+              href="/projects"
+              className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-black transition-colors hover:bg-blue-100"
+            >
+              View projects <ArrowUpRight size={17} aria-hidden />
+            </Link>
+            <Link
+              href="/contact"
+              className="flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 transition-colors hover:border-white"
+            >
+              <Mail size={16} aria-hidden /> Contact
+            </Link>
           </div>
-        </motion.div>
-      </Container>
+          <Socialicons className="mt-9" gap="gap-6" />
+        </div>
+        <div className="relative mt-10 w-full max-w-xl">
+          <CopyCommand command="curl -L https://razeev.com" label="View in terminal" />
+        </div>
+      </section>
       <Marquee />
     </>
   );

@@ -18,6 +18,13 @@ const ContentSecurityPolicy = `
 `;
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+      },
+    },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   redirects() {
