@@ -6,11 +6,11 @@ import { toast } from "@/components/hangry-ui/components/toast-store";
 
 interface BlogShareProps {
   title: string;
-  slug: string;
+  path: string;
 }
 
-export function BlogShare({ title, slug }: BlogShareProps) {
-  const url = `https://razeev.com/blog/${slug}`;
+export function BlogShare({ title, path }: BlogShareProps) {
+  const url = `https://razeev.com${path}`;
 
   const handleShare = async () => {
     try {

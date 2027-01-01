@@ -4,6 +4,11 @@ import FooterArt from "@/components/FooterArt";
 import Socialicons from "@/components/ui/Socialicons";
 import CalBookingButton from "@/components/ui/CalBookingButton";
 
+const pages = [
+  { id: "home", title: "Home", url: "/" },
+  ...quicklink,
+];
+
 const aiPrompt = encodeURIComponent(
   "Using https://razeev.com, explain why I should hire Rajeev Puri for software development. Cover his skills, what makes his work stand out, the projects he has built, and what his portfolio reveals about how he works. Base your answer on the website and distinguish documented experience from inference.",
 );
@@ -23,6 +28,8 @@ const products = [
   { title: "Starboard", url: "https://starboard.razeev.com" },
   { title: "Hangry UI", url: "https://ui.razeev.com" },
   { title: "Qwizzed", url: "https://qwizzed.razeev.com" },
+  { title: "Kozar", url: "https://kozar.razeev.com" },
+  { title: "Grotesk Icons", url: "https://icon.razeev.com" },
 ];
 
 function ProductLinks() {
@@ -67,7 +74,7 @@ export default function Footer() {
               Pages
             </h3>
             <nav aria-label="Footer navigation" className="grid">
-              {quicklink.map((link) => (
+              {pages.map((link) => (
                 <a
                   key={link.id}
                   href={link.url}
@@ -101,6 +108,18 @@ export default function Footer() {
               Product
             </h3>
             <ProductLinks />
+          </div>
+          <div>
+            <h3 className="mb-2 text-base font-semibold leading-6 text-foreground">
+              Social
+            </h3>
+            <Socialicons
+              size="sm"
+              showLabel
+              showIcon={false}
+              gap="gap-0"
+              className="flex-col items-start [&_a]:min-h-11 [&_span]:font-medium [&_span]:leading-6"
+            />
           </div>
         </div>
 

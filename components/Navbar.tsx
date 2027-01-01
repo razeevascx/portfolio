@@ -25,7 +25,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className={`sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b px-3 sm:px-4 py-2 text-sm font-semibold rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200 ${
+      className={`sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center border-b px-1 min-[360px]:px-3 sm:px-4 py-2 text-sm font-semibold rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200 ${
         scrolled
           ? "border-border bg-background/80 backdrop-blur-sm md:top-2 md:shadow-lg md:shadow-black/20"
           : "border-transparent"
@@ -46,7 +46,7 @@ export default function Navbar() {
       <Link
         href="/"
         aria-label="Home"
-        className="p-1 transition-opacity hover:opacity-80"
+        className="justify-self-center p-1 transition-opacity hover:opacity-80"
       >
         <Image
           src="/logo.svg"
@@ -62,8 +62,8 @@ export default function Navbar() {
           href="mailto:contact@razeev.com"
           className="py-2 transition-colors hover:text-primary"
         >
-          <span className="sm:hidden">Email</span>
-          <span className="hidden sm:inline">contact@razeev.com</span>
+          <span className="md:hidden">Email</span>
+          <span className="hidden md:inline">contact@razeev.com</span>
         </a>
         <button
           type="button"

@@ -381,8 +381,9 @@
   & :is(.hljs-name, .hljs-deletion, .hljs-selector-tag) { color: #a4203b; }
 }
 
-.footer-spotlight {
-  mask-image: radial-gradient(circle 120px at var(--spot-x, 0px) var(--spot-y, 0px), black 20%, transparent);
+.footer-matrix {
+  mask: url("/footer.svg") center / contain no-repeat;
+  background: radial-gradient(circle, currentColor 45%, transparent 50%) center / 5px 5px;
 }
 
 @keyframes error-title {

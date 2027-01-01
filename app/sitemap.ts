@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: ["https://avatars.githubusercontent.com/u/154011772?v=4", ...new Set(projectImages)],
     },
     { url: `${siteUrl}/pins` },
+    { url: `${siteUrl}/dotfile` },
     { url: `${siteUrl}/blog` },
     ...projects.map(({ slug, image, modifiedTime }) => ({
       url: `${siteUrl}/case-studies/${slug}`,

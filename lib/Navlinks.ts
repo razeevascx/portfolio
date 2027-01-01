@@ -10,4 +10,5 @@ export const navlink: QuickLink[] = [
     url: "/blog",
   },
   { id: "pins", title: "Pins", url: "/pins" },
+  { id: "dotfile", title: "Dotfile", url: "/dotfile" },
 ];

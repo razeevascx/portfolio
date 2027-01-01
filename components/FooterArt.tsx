@@ -1,45 +1,52 @@
 "use client";
 
-import { memo, type PointerEvent } from "react";
-import Image from "next/image";
-const FooterArt = memo(function FooterArt() {
-  function trackPointer(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === "touch") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const nextX = event.clientX - bounds.left;
-    const nextY = event.clientY - bounds.top;
-    const style = event.currentTarget.style;
-    style.setProperty("--spot-x", `${nextX}px`);
-    style.setProperty("--spot-y", `${nextY}px`);
-  }
+import { useEffect, useRef } from "react";
+
+export default function FooterArt() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let stop: (() => void) | undefined;
+    const update = () => {
+      if (!visible || motion.matches) {
+        stop?.();
+        stop = undefined;
+        return;
+      }
+      import("./footer-matrix")
+        .then(({ animateMatrix }) => {
+          if (visible && !motion.matches && !stop) stop = animateMatrix(canvas);
+        })
+        .catch(() => { /* Keep the static dot pattern if the shader cannot load. */ });
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(canvas);
+    motion.addEventListener("change", update);
+    return () => {
+      visible = false;
+      observer.disconnect();
+      motion.removeEventListener("change", update);
+      stop?.();
+    };
+  }, []);
 
   return (
-    <div
-      className="group/artwork relative h-32 w-full sm:h-48 lg:h-64"
-      aria-hidden="true"
-      onPointerEnter={trackPointer}
-      onPointerMove={trackPointer}
-    >
-      <Image
-        src="/footer.svg"
-        fill
-        sizes="100vw"
-        alt=""
-        className="pointer-events-none select-none object-fill grayscale opacity-40 transition-opacity duration-250 group-hover/artwork:opacity-[0.12] motion-reduce:transition-none"
+    <div aria-hidden="true" className="flex h-32 items-center justify-center sm:h-48 lg:h-64">
+      <canvas
+        ref={ref}
+        width={1797}
+        height={384}
+        className="footer-matrix block h-auto w-full text-[#135c25] dark:text-[#bfff50]"
       />
-      <div
-        className="footer-spotlight pointer-events-none absolute inset-0 opacity-0 group-hover/artwork:opacity-100 motion-safe:transition-opacity duration-250"
-      >
-        <Image
-          src="/footer.svg"
-          fill
-          sizes="100vw"
-          alt=""
-          className="select-none object-fill"
-        />
-      </div>
     </div>
   );
-});
-
-export default FooterArt;
+}
