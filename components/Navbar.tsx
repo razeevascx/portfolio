@@ -1,12 +1,15 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { loadSoundPreference, playSound, setSoundMuted } from "@/lib/sounds/glass-pin";
+import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { navlink } from "@/lib/Navlinks";
 import { useScroll } from "@/hooks/scroll";
 
+const controlClass = "grid h-10 w-8 min-[360px]:w-10 place-items-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:outline-primary";
 const links = [{ id: "home", title: "Home", url: "/" }, ...navlink];
 
 function toggleTheme() {
@@ -19,6 +22,23 @@ function toggleTheme() {
 }
 
 export default function Navbar() {
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    setMuted(loadSoundPreference());
+
+    function handleClick(event: MouseEvent) {
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest(
+        'a[href], button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]',
+      );
+      if (!control || control.matches('[data-sound-toggle], :disabled, [aria-disabled="true"]')) return;
+      playSound();
+    }
+
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
+  }, []);
+
   const scrolled = useScroll(10);
   const active = useSelectedLayoutSegment() ?? "home";
 
@@ -57,18 +77,35 @@ export default function Navbar() {
           className="size-7 invert dark:invert-0 md:size-8"
         />
       </Link>
-      <button
-        type="button"
-        onClick={toggleTheme}
-        className="grid size-10 justify-self-end place-items-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:outline-primary"
-      >
-        <span className="sr-only dark:hidden">Switch to dark mode</span>
-        <span className="sr-only hidden dark:block">
-          Switch to light mode
-        </span>
-        <Sun aria-hidden className="hidden size-5 dark:block" />
-        <Moon aria-hidden className="size-5 dark:hidden" />
-      </button>
+      <div className="flex justify-self-end">
+        <button
+          type="button"
+          data-sound-toggle
+          aria-label="Sound effects"
+          aria-pressed={!muted}
+          title={muted ? "Enable sound" : "Mute sound"}
+          className={controlClass}
+          onClick={() => {
+            setSoundMuted(!muted);
+            setMuted(!muted);
+          }}
+        >
+          {muted ? <VolumeX aria-hidden className="size-5" /> : <Volume2 aria-hidden className="size-5" />}
+        </button>
+        <span aria-hidden="true" className="h-4 w-px self-center bg-foreground/30" />
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className={controlClass}
+        >
+          <span className="sr-only dark:hidden">Switch to dark mode</span>
+          <span className="sr-only hidden dark:block">
+            Switch to light mode
+          </span>
+          <Sun aria-hidden className="hidden size-5 dark:block" />
+          <Moon aria-hidden className="size-5 dark:hidden" />
+        </button>
+      </div>
     </nav>
   );
 }
