@@ -1,5 +1,6 @@
 import BlogToc from "@/components/sections/blog/BlogToc";
-import { getBlogPostBySlug, getBlogPosts } from "@/lib/notion/blog";
+import { articleJsonLd, pageMetadata } from "@/lib/metadata";
+import { getBlogPostBySlug, getBlogPosts, type BlogPost } from "@/lib/notion/blog";
 import { normalizeNotionDividers } from "@/lib/notion/markdown";
 import { notFound } from "next/navigation";
 import { evaluate } from "next-mdx-remote-client/rsc";
@@ -23,49 +24,24 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata(props: BlogPostPageProps) {
-  const params = await props.params;
-  const post = await getBlogPostBySlug(params.slug);
-
-  if (!post) {
-    return {};
-  }
-
-  const description = post.excerpt || post.content.substring(0, 160);
-  const canonical = `https://razeev.com/blog/${post.slug}`;
-  const imageUrl = `${canonical}/opengraph-image`;
-
+function articleDetails(post: BlogPost) {
+  const path = `/blog/${post.slug}`;
   return {
     title: post.title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      title: post.title,
-      description,
-      url: canonical,
-      type: "article",
-      siteName: "Rajeev Puri",
-      locale: "en_GB",
-      publishedTime: post.publishedDate,
-      authors: ["Rajeev Puri"],
-      tags: post.tags,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      creator: "@razeevascx",
-      title: post.title,
-      description,
-      images: [imageUrl],
-    },
-  } as any;
+    description: post.excerpt.trim() || `${post.title} — an engineering article by Rajeev Puri.`,
+    path,
+    image: `${path}/opengraph-image`,
+    publishedTime: post.publishedDate || undefined,
+    modifiedTime: post.modifiedTime,
+    tags: post.tags,
+  };
+}
+
+export async function generateMetadata({ params }: BlogPostPageProps) {
+  const post = await getBlogPostBySlug((await params).slug);
+  if (!post) notFound();
+  const { title, description, path, image, ...article } = articleDetails(post);
+  return pageMetadata(title, description, path, image, article);
 }
 
 function normalizeRawTables(markdown: string): string {
@@ -83,7 +59,7 @@ function normalizeRawTables(markdown: string): string {
 
 export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   return (
-    <section className="mx-auto max-w-6xl overflow-x-hidden">
+    <main className="mx-auto max-w-6xl overflow-x-hidden">
       <Suspense
         fallback={
           <div className="size-60 mx-auto">
@@ -93,7 +69,7 @@ export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
       >
         <BlogPostContent params={props.params} />
       </Suspense>
-    </section>
+    </main>
   );
 }
 
@@ -120,58 +96,6 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   });
   if (error) throw error;
 
-  const canonicalUrl = `https://razeev.com/blog/${post.slug}`;
-  const imageUrl = `${canonicalUrl}/opengraph-image`;
-
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: post.title,
-        description: post.excerpt || post.content.substring(0, 160),
-        datePublished: post.publishedDate,
-        dateModified: post.publishedDate,
-        author: {
-          "@type": "Person",
-          name: "Rajeev Puri",
-          url: "https://razeev.com",
-        },
-        mainEntityOfPage: canonicalUrl,
-        image: {
-          "@type": "ImageObject",
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-        },
-        keywords: post.tags.join(", ") || undefined,
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://razeev.com",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Blog",
-            item: "https://razeev.com/blog",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: post.title,
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ],
-  };
-
   return (
     <article className="mx-auto pt-8 md:pt-12 px-5 flex flex-col lg:flex-row gap-12 relative items-start">
       <div
@@ -190,20 +114,20 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
 
             {post.image && (
               <div
-                className="relative w-full h-[50dvh] rounded-lg overflow-hidden"
+                className="relative w-full h-[50dvh] rounded-md overflow-hidden"
               >
                 <Lightbox
                   src={`/blog/${post.slug}/cover`}
                   alt={post.title}
                   caption={post.title}
-                  className="relative block size-full cursor-zoom-in rounded-lg border-0 bg-transparent p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"
+                  className="relative block size-full cursor-zoom-in rounded-md border-0 bg-transparent p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <Image
                     src={`/blog/${post.slug}/cover`}
                     alt={post.title}
                     fill
                     sizes="(min-width: 1024px) 100vw, 100vw"
-                    className="object-center object-cover rounded-lg"
+                    className="object-center object-cover rounded-md"
                     loading="eager"
                     fetchPriority="high"
                   />
@@ -231,7 +155,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        dangerouslySetInnerHTML={{ __html: articleJsonLd({ ...articleDetails(post), blog: true }) }}
       />
     </article>
   );

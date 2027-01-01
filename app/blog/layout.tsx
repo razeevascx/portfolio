@@ -1,13 +1,11 @@
-import { ReactNode } from "react";
-import Link from "next/link";
-import Container from "@/components/Container";
+import type { ReactNode } from "react";
 
 export default function BlogLayout({ children }: { children: ReactNode }) {
   return (
-    <Container className="max-w-6xl">
-        <article className="prose dark:prose-invert max-w-none">
-          <div className="text-foreground leading-relaxed font-light">{children}</div>
-        </article>
-    </Container>
+    <div className="mx-auto max-w-6xl overflow-x-hidden">
+      <div className="prose dark:prose-invert max-w-none">
+        <div className="text-foreground leading-relaxed font-light">{children}</div>
+      </div>
+    </div>
   );
 }

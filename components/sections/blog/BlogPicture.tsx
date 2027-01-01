@@ -26,7 +26,7 @@ export function BlogPicture({
         caption={caption}
         className="block w-full cursor-zoom-in rounded-md border-0 bg-transparent p-0 hover:bg-transparent focus-visible:outline-2 focus-visible:outline-ring"
       >
-        <div className="relative w-full overflow-hidden rounded-base border border-border">
+        <div className="relative w-full overflow-hidden rounded-md border border-border">
           <Image
             src={src}
             alt={alt}

@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/metadata";
+import { articleJsonLd, pageMetadata } from "@/lib/metadata";
 import { Suspense } from "react";
 import ProjectImage from "@/components/cards/ProjectImage";
 import { components } from "../../mdx-components";
@@ -42,31 +42,35 @@ async function getStudy(pageId: string) {
   return normalizeNotionDividers(article.replaceAll("<empty-block/>", ""));
 }
 
+function studyDetails(project: Awaited<ReturnType<typeof findProject>>) {
+  return {
+    title: `${project.title} case study`,
+    description: project.description.trim() || `Explore how Rajeev Puri built ${project.title}.`,
+    path: `/case-studies/${project.slug}`,
+    image: project.image ? `/share/${project.slug}` : "/opengraph-image.png",
+    modifiedTime: project.modifiedTime,
+  };
+}
+
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
-  const project = await findProject(slug);
-  return pageMetadata(
-    `${project.title} case study | Rajeev Puri`,
-    project.description,
-    `/case-studies/${slug}`,
-    `/share/${slug}`,
-    true,
-  );
+  const project = await findProject((await params).slug);
+  const { title, description, path, image, modifiedTime } = studyDetails(project);
+  return pageMetadata(`${title} | Rajeev Puri`, description, path, image, { modifiedTime });
 }
 
 export default function CaseStudy({ params }: Props) {
   return (
-    <article className="relative w-full px-5 pt-8 md:pt-12">
+    <main className="relative w-full px-5 pt-8 md:pt-12">
       <Suspense fallback={<CaseStudySkeleton />}>
         <CaseStudyContent params={params} />
       </Suspense>
-    </article>
+    </main>
   );
 }
 
 function CaseStudySkeleton() {
   return (
-    <div role="status" className="aspect-video w-full bg-foreground/10 motion-safe:animate-pulse md:rounded-lg">
+    <div role="status" className="aspect-video w-full bg-foreground/10 motion-safe:animate-pulse rounded-md">
       <span className="sr-only">Loading case study…</span>
     </div>
   );
@@ -75,14 +79,20 @@ function CaseStudySkeleton() {
 async function CaseStudyContent({ params }: Props) {
   const { slug } = await params;
   const project = await findProject(slug);
+  const details = studyDetails(project);
   return (
-    <>
+    <article>
+      <h1 className="sr-only">{details.title}</h1>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: articleJsonLd(details) }}
+      />
       {project.image && (
         <Lightbox
           src={project.image}
           alt={project.title}
           caption={project.title}
-          className="mb-6 block w-full cursor-zoom-in overflow-hidden p-0 md:rounded-lg"
+          className="mb-6 block w-full cursor-zoom-in overflow-hidden p-0 rounded-md"
         >
           <ProjectImage
             slug={slug}
@@ -96,7 +106,7 @@ async function CaseStudyContent({ params }: Props) {
       <Suspense fallback={<p role="status" className="text-muted-foreground">Loading case study…</p>}>
         <CaseStudyBody id={project.id} />
       </Suspense>
-    </>
+    </article>
   );
 }
 

@@ -1,4 +1,4 @@
-import { siteDescription } from "@/lib/metadata";
+import { serializeJsonLd, siteDescription, siteUrl } from "@/lib/metadata";
 import { Geist_Mono, Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://razeev.com"),
+  metadataBase: new URL(siteUrl),
   title: "Rajeev Puri | Software Engineer",
   description: siteDescription,
   authors: [{ name: "Rajeev Puri", url: "https://razeev.com" }],
@@ -38,17 +38,6 @@ export const metadata: Metadata = {
     icon: "/logo.svg",
   },
   manifest: "/manifest.webmanifest",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
 };
 
 const jsonLd = {
@@ -121,7 +110,7 @@ export default function RootLayout({
         <script
           id="schema-org"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
       <body className={`antialiased font-sans selection:bg-primary/40`}>

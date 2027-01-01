@@ -59,7 +59,7 @@ export const components = {
     <blockquote className="my-6 border-l-2 border-primary/50 pl-5">{children}</blockquote>
   ),
   code: ({ children }: any) => (
-    <code className="rounded bg-muted px-[0.3em] py-[0.15em] font-mono text-[0.9em] text-foreground wrap-anywhere">
+    <code className="rounded-md bg-muted px-[0.3em] py-[0.15em] font-mono text-[0.9em] text-foreground wrap-anywhere">
       {children}
     </code>
   ),

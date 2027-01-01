@@ -34,7 +34,7 @@ async function BlogPosts() {
 
   return posts.length === 0 ? (
     <div
-      className="text-center py-20 border border-dashed border-border rounded-base"
+      className="text-center py-20 border border-dashed border-border rounded-md"
     >
       <p className="text-foreground-muted text-lg tracking-widest font-bold">
         No blog posts yet. Check back soon!

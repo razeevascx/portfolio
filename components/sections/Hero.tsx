@@ -10,13 +10,13 @@ export default function Hero() {
         className={`${sectionText} max-w-6xl text-left [&>p]:max-w-[51rem]`}
       >
         <p>Hey,</p>
-        <p>
+        <h1 className="max-w-[51rem]">
           I’m <span className="text-foreground">Rajeev Puri</span>, a{" "}
           <span className={`${handwriting.className} whitespace-nowrap text-primary`}>
             software engineer
           </span>{" "}
           and student based in the UK.
-        </p>
+        </h1>
         <p>
           I like building <span className="text-foreground">web apps</span> and
           finding ways to <span className="text-foreground">automate</span> the
@@ -27,7 +27,7 @@ export default function Hero() {
           Reach out to me at{" "}
           <a
             href="mailto:contact@razeev.com"
-            className="inline-block rounded-xl bg-foreground/10 px-3 transition-colors hover:bg-foreground/15 hover:text-foreground"
+            className="inline-block rounded-md bg-foreground/10 px-3 transition-colors hover:bg-foreground/15 hover:text-foreground"
           >
             @razeev
           </a>{" "}

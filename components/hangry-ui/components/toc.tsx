@@ -89,7 +89,7 @@ export const Toc = memo(function Toc({
                 width: item.level === 3 ? 12 : item.level === 2 ? 20 : 32,
                 marginLeft: ((item.level ?? 1) - 1) * 6,
               }}
-              className="block h-0.5 dark:h-px rounded-full bg-foreground/60 dark:bg-muted-foreground/40 transition-[color,background-color,scale] duration-[120ms] motion-safe:hover:scale-x-[1.08] hover:bg-primary dark:hover:bg-foreground dark:hover:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:bg-primary dark:focus-visible:bg-foreground dark:focus-visible:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:outline-none data-[active=true]:bg-primary dark:data-[active=true]:bg-foreground dark:data-[active=true]:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)]"
+              className="block h-0.5 dark:h-px rounded-md bg-foreground/60 dark:bg-muted-foreground/40 transition-[color,background-color,scale] duration-[120ms] motion-safe:hover:scale-x-[1.08] hover:bg-primary dark:hover:bg-foreground dark:hover:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:bg-primary dark:focus-visible:bg-foreground dark:focus-visible:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:outline-none data-[active=true]:bg-primary dark:data-[active=true]:bg-foreground dark:data-[active=true]:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)]"
             >
               <span className="sr-only">{item.label}</span>
             </a>

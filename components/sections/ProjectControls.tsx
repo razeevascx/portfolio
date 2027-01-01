@@ -35,7 +35,7 @@ export default function ProjectControls() {
 
   if (start && end) return null;
 
-  const style = "grid size-10 place-items-center rounded-full border border-foreground/15 text-foreground transition-colors enabled:hover:bg-foreground/10 disabled:opacity-30 md:size-11";
+  const style = "grid size-10 place-items-center rounded-md border border-foreground/15 text-foreground transition-colors enabled:hover:bg-foreground/10 disabled:opacity-30 md:size-11";
 
   return (
     <div className="flex shrink-0 gap-2">

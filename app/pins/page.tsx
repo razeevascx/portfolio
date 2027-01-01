@@ -34,8 +34,8 @@ export default function PinsPage() {
         <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
           {moreBoards.map((board) => (
             <li key={board.slug}>
-              <a href={boardUrl(board.slug)} className="group block rounded-lg focus-visible:outline-primary">
-                <div className="aspect-[3/2] overflow-hidden rounded-lg bg-muted transition-opacity group-hover:opacity-85">
+              <a href={boardUrl(board.slug)} className="group block rounded-md focus-visible:outline-primary">
+                <div className="aspect-[3/2] overflow-hidden rounded-md bg-muted transition-opacity group-hover:opacity-85">
                   <Suspense fallback={<div className="size-full bg-foreground/10 motion-safe:animate-pulse" />}>
                     <BoardCover board={board} />
                   </Suspense>

@@ -263,7 +263,7 @@
   .blog-content > .table-wrapper > table th code {
     display: inline-block;
     padding: 0.1rem 0.35rem;
-    border-radius: calc(var(--radius) * 0.45);
+    @apply rounded-md;
     background: var(--muted);
     color: var(--foreground);
     font-family: var(--font-geist-mono), monospace;

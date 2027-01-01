@@ -57,6 +57,7 @@ export interface Service {
 }
 
 export interface Project {
+  modifiedTime?: string;
   id: string;
   slug: string;
   title: string;

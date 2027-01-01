@@ -34,7 +34,7 @@ export default function CopyCommand({
       <span className="text-sm font-bold text-foreground md:text-base">
         {label}
       </span>
-      <code className="col-span-2 row-start-2 min-w-0 overflow-x-auto whitespace-nowrap rounded border border-foreground/5 bg-background/40 px-2.5 py-1.5 font-(family-name:--font-geist-mono) text-xs text-primary sm:col-span-1 sm:row-start-auto md:text-sm">
+      <code className="col-span-2 row-start-2 min-w-0 overflow-x-auto whitespace-nowrap rounded-md border border-foreground/5 bg-background/40 px-2.5 py-1.5 font-(family-name:--font-geist-mono) text-xs text-primary sm:col-span-1 sm:row-start-auto md:text-sm">
         {command}
       </code>
       <span className="col-start-2 row-start-1 flex items-center gap-2 text-muted-foreground group-hover:text-foreground sm:col-start-3 sm:border-l sm:border-foreground/10 sm:py-1 sm:pl-3">

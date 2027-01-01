@@ -40,7 +40,7 @@ export default function LocationCard({
       {status && (
         <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase tracking-widest pt-2">
           <span
-            className={`w-2 h-2 rounded-full animate-pulse ${statusDotClass}`}
+            className={`w-2 h-2 rounded-md animate-pulse ${statusDotClass}`}
           />
           <span>{time ? `${status} (${time})` : status}</span>
         </div>

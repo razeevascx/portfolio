@@ -82,6 +82,7 @@ export async function getProjectData(): Promise<Project[]> {
         const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         return {
           id: row.id,
+          modifiedTime: row.last_edited_time || undefined,
           slug: slug || row.id,
           title,
           description: getPlainText(props.Description),

@@ -8,6 +8,7 @@ export interface BlogPost {
   content: string;
   excerpt: string;
   publishedDate: string;
+  modifiedTime?: string;
   featured: boolean;
   readingTime: number;
   tags: string[];
@@ -118,6 +119,7 @@ export async function getBlogPosts(dataSourceId?: string): Promise<BlogPost[]> {
 
         return {
           id: row.id,
+          modifiedTime: row.last_edited_time || undefined,
           title: getPlainText(props.Title) || "Untitled",
           slug:
             normalizeSlug(getPlainText(props.Slug)) ||

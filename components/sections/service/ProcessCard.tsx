@@ -31,7 +31,7 @@ export default function ProcessCard({
 
         <div className="flex justify-between items-center relative z-10">
           <div className="flex items-center gap-4">
-            <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-500 group-hover:scale-110 transition-transform duration-500">
+            <div className="p-3 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-500 group-hover:scale-110 transition-transform duration-500">
               {Icon ? <Icon size={24} /> : null}
             </div>
             <div className="flex flex-col">
@@ -43,7 +43,7 @@ export default function ProcessCard({
               </h3>
             </div>
           </div>
-          <span className="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-widest bg-zinc-800 text-zinc-400 border border-zinc-700 group-hover:border-blue-500/30 group-hover:text-blue-300 transition-all">
+          <span className="px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-widest bg-zinc-800 text-zinc-400 border border-zinc-700 group-hover:border-blue-500/30 group-hover:text-blue-300 transition-all">
             {status}
           </span>
         </div>
@@ -60,7 +60,7 @@ export default function ProcessCard({
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className={`h-1.5 w-6 rounded-full transition-all duration-500 ${
+                className={`h-1.5 w-6 rounded-md transition-all duration-500 ${
                   i <= Number(step)
                     ? "bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"
                     : "bg-zinc-800"

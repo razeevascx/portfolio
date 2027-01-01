@@ -25,7 +25,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className={`sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b px-3 sm:px-4 py-2 text-sm font-semibold md:rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200 ${
+      className={`sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b px-3 sm:px-4 py-2 text-sm font-semibold rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200 ${
         scrolled
           ? "border-border bg-background/80 backdrop-blur-sm md:top-2 md:shadow-lg md:shadow-black/20"
           : "border-transparent"

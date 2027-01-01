@@ -8,9 +8,9 @@ export default function ProjectCard({ slug, title, image, logo }: Project) {
     <Link
       href={`/case-studies/${slug}`}
       aria-label={`${title} case study`}
-      className="group block rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+      className="group block rounded-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
     >
-      <div className="aspect-[16/10] overflow-hidden rounded-lg bg-muted">
+      <div className="aspect-[16/10] overflow-hidden rounded-md bg-muted">
         {image ? (
           <ProjectImage
             slug={slug}

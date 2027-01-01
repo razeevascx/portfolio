@@ -152,7 +152,7 @@ export default function ShareButton({
         <motion.button
           onClick={handleShare}
           whileTap={{ scale: 0.97 }}
-          className="rounded-none flex items-center gap-2 h-9 pl-3 pr-3 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-colors duration-150 border-r border-zinc-700"
+          className="rounded-md flex items-center gap-2 h-9 pl-3 pr-3 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium transition-colors duration-150 border-r border-zinc-700"
           title="Copy page"
         >
           {copied ? (
@@ -171,7 +171,7 @@ export default function ShareButton({
           whileTap={{ scale: 0.97 }}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="rounded-none flex items-center justify-center h-9 w-10 bg-zinc-800 hover:bg-zinc-700 text-white transition-colors duration-150"
+          className="rounded-md flex items-center justify-center h-9 w-10 bg-zinc-800 hover:bg-zinc-700 text-white transition-colors duration-150"
           title="More options"
         >
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.15 }}>

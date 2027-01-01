@@ -45,12 +45,12 @@ function ProjectsSkeleton() {
       <div className="flex gap-5 overflow-hidden">
         {[0, 1].map((index) => (
           <div key={index} className="shrink-0 basis-full md:basis-[72%]">
-            <div className="aspect-[16/10] rounded-lg bg-muted" />
+            <div className="aspect-[16/10] rounded-md bg-muted" />
             <div className="mt-3 h-6 w-2/5 rounded-md bg-muted md:h-7" />
           </div>
         ))}
       </div>
-      <div className="ml-auto h-10 w-22 rounded-full bg-muted md:h-11 md:w-24" />
+      <div className="ml-auto h-10 w-22 rounded-md bg-muted md:h-11 md:w-24" />
     </div>
   );
 }

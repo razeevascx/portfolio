@@ -1,64 +1,32 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/metadata";
 import { getBlogPosts } from "@/lib/notion/blog";
 import { getProjectData } from "@/lib/projectdata";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://razeev.com";
-  const now = new Date();
-  const projects = await getProjectData();
-  const projectImages = [...new Set(
-    projects.flatMap((project) => project.image ? [`${baseUrl}/share/${project.slug}`] : []),
-  )];
-  const profileImage = "https://avatars.githubusercontent.com/u/154011772?v=4";
+  const [projects, posts] = await Promise.all([getProjectData(), getBlogPosts()]);
+  const projectImages = projects
+    .filter((project) => project.image)
+    .map(({ slug }) => `${siteUrl}/share/${slug}`);
 
-  const staticEntries: MetadataRoute.Sitemap = [
+  const entries: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      images: [profileImage, ...projectImages],
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
+      url: siteUrl,
+      images: ["https://avatars.githubusercontent.com/u/154011772?v=4", ...new Set(projectImages)],
     },
-    {
-      url: `${baseUrl}/pins`,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    ...projects.map(({ slug }) => ({
-      url: `${baseUrl}/case-studies/${slug}`,
-      images: [`${baseUrl}/share/${slug}`],
-      priority: 0.7,
+    { url: `${siteUrl}/pins` },
+    { url: `${siteUrl}/blog` },
+    ...projects.map(({ slug, image, modifiedTime }) => ({
+      url: `${siteUrl}/case-studies/${slug}`,
+      images: image ? [`${siteUrl}/share/${slug}`] : undefined,
+      lastModified: modifiedTime,
     })),
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    ...posts.map(({ slug, image, modifiedTime }) => ({
+      url: `${siteUrl}/blog/${slug}`,
+      images: image ? [`${siteUrl}/blog/${slug}/cover`] : undefined,
+      lastModified: modifiedTime,
+    })),
   ];
 
-  try {
-    const posts = await getBlogPosts();
-    const postEntries = posts.map((p) => {
-      let lastMod = now;
-      if (p.publishedDate) {
-        const d = new Date(p.publishedDate);
-        if (!Number.isNaN(d.getTime())) {
-          lastMod = d;
-        }
-      }
-      return {
-        url: `${baseUrl}/blog/${p.slug}`,
-        images: p.image ? [`${baseUrl}/blog/${p.slug}/cover`] : undefined,
-        lastModified: lastMod,
-        changeFrequency: "monthly",
-        priority: 0.7,
-      };
-    }) as MetadataRoute.Sitemap;
-
-    return [...staticEntries, ...postEntries];
-  } catch (error) {
-    console.error("Failed to build sitemap:", error);
-    return staticEntries;
-  }
+  return entries;
 }

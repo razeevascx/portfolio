@@ -17,8 +17,8 @@ const NoiseOverlay = () => (
 
 const LightLeaks = () => (
   <div className="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
-    <div className="absolute top-0 right-[-20%] w-[80%] h-full bg-blue-500/5 blur-[140px] rounded-full rotate-12 animate-pulse"></div>
-    <div className="absolute bottom-0 left-[-10%] w-[60%] h-[60%] bg-blue-900/10 blur-[120px] rounded-full"></div>
+    <div className="absolute top-0 right-[-20%] w-[80%] h-full bg-blue-500/5 blur-[140px] rounded-md rotate-12 animate-pulse"></div>
+    <div className="absolute bottom-0 left-[-10%] w-[60%] h-[60%] bg-blue-900/10 blur-[120px] rounded-md"></div>
   </div>
 );
 
