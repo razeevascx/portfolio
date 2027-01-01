@@ -1,3 +1,4 @@
+import { TechStack } from "./About";
 import Contact, { EnquiryCards } from "./Contact";
 import BookingCards from "./contact/BookingCards";
 import TimeZone from "./contact/TimeZone";
@@ -12,6 +13,11 @@ type Question = {
 const services = {
   question: "What services do you provide?",
   answer: <Service />,
+};
+
+const techStack = {
+  question: "What tech stack do you use?",
+  answer: <TechStack />,
 };
 
 const contactQuestions = [
@@ -34,16 +40,16 @@ const contactQuestions = [
 ];
 
 export default function FAQ() {
-  const questions: Question[] = [services, ...contactQuestions];
+  const questions: Question[] = [services, techStack, ...contactQuestions];
   return (
     <section id="faq" aria-labelledby="faq-title" className="mx-auto max-w-6xl scroll-mt-20 px-5">
-      <h2 id="faq-title" className="mb-4 text-3xl font-bold tracking-tight text-foreground md:mb-6 md:text-5xl">
+      <h2 id="faq-title" className="mb-7 text-3xl font-bold tracking-tight text-foreground md:mb-10 md:text-5xl">
         Frequently asked questions
       </h2>
-      <div className="divide-y divide-border border-y border-border">
+      <div className="mx-auto max-w-4xl divide-y divide-border border-y border-border">
         {questions.map(({ question, answer }) => (
           <details key={question} className="group/faq">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium transition-colors hover:text-primary focus-visible:outline-primary md:py-5 md:text-xl [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium transition-colors hover:text-primary focus-visible:outline-primary md:py-7 md:text-xl [&::-webkit-details-marker]:hidden">
               {question}
               <Plus aria-hidden className="size-5 shrink-0 text-muted-foreground group-open/faq:rotate-45 group-open/faq:text-primary motion-safe:transition-transform" />
             </summary>

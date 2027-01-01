@@ -40,8 +40,10 @@ const nextConfig: NextConfig = {
       }),
     );
   },
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
   images: {
+    // Serve originals while Vercel Image Optimization returns HTTP 402.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

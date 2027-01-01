@@ -1,3 +1,5 @@
+import SocialCards from "@/components/cards/SocialCards";
+import SocialPreview from "@/components/ui/SocialPreview";
 import CopyCommand from "@/components/ui/CopyCommand";
 import Socialicons from "@/components/ui/Socialicons";
 import { handwriting, sectionText } from "./typography";
@@ -23,17 +25,14 @@ export default function Hero() {
           things I keep doing by hand. I enjoy figuring out how to turn a
           messy workflow into a few simple steps.
         </p>
-        <p>
+        <div className="max-w-[51rem]">
           Reach out to me at{" "}
-          <a
-            href="mailto:contact@razeev.com"
-            className="inline-block rounded-md bg-foreground/10 px-3 transition-colors hover:bg-foreground/15 hover:text-foreground"
-          >
-            @razeev
-          </a>{" "}
+          <SocialPreview>
+            <SocialCards names={["Pinterest", "Mail"]} />
+          </SocialPreview>{" "}
           or find me through:
-        </p>
-        <Socialicons showLabel gap="gap-x-5 gap-y-3" />
+        </div>
+        <Socialicons showPreview showLabel gap="gap-x-5 gap-y-3" />
         <div className="w-full max-w-xl">
           <CopyCommand command="curl -L https://razeev.com" label="View in terminal" />
         </div>

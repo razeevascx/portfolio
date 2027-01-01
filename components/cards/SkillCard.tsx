@@ -11,7 +11,7 @@ const SkillCard = ({ skill, className }: SkillCardProps) => {
   return (
     <motion.div
       className={cn(
-        "gap-4 p-2 rounded-md border transition-colors duration-300 flex items-center justify-center bg-background px-2 py-4 md:p-8 hover:bg-white/8  group select-none cursor-pointer",
+        "group flex flex-col items-center gap-2 rounded-md border bg-background p-3 text-center transition-colors hover:bg-muted sm:flex-row sm:gap-3 sm:p-4 sm:text-left",
         className,
       )}
       initial={{ opacity: 0, y: 10 }}
@@ -21,11 +21,9 @@ const SkillCard = ({ skill, className }: SkillCardProps) => {
       <div className="transition-transform duration-500 group-hover:scale-110 shrink-0">
         {skill.icon}
       </div>
-      <div className="flex-1 min-w-0">
-      <p className="text-xl font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
+      <p className="text-sm font-medium tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-base">
         {skill.label}
       </p>
-      </div>
     </motion.div>
   );
 };

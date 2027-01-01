@@ -1,0 +1,130 @@
+.gallery, .compact {
+  --gap: 1.5rem;
+  display: grid;
+  width: 100%;
+  max-width: 72rem;
+  gap: var(--gap);
+}
+
+.compact {
+  --gap: 0.625rem;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(10rem, 1fr);
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:is(.gallery, .compact) > a {
+  isolation: isolate;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 2.3% / 4%;
+  line-height: 1.25;
+}
+
+.gallery > a {
+  box-shadow:
+    0 3px 6px rgb(0 0 0 / 30%),
+    0 16px 30px -8px rgb(0 0 0 / 55%);
+}
+
+:is(.gallery, .compact) > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./grain.svg");
+  opacity: 0.5;
+}
+
+.contact p, .profile p {
+  font-size: 3.75cqw;
+}
+
+.profile {
+  padding: 5%;
+  background: #dedede;
+  color: black;
+}
+
+.barcode {
+  margin-top: auto;
+  width: 46cqw;
+  height: 10cqw;
+  fill: currentColor;
+}
+
+.contact {
+  align-items: center;
+  justify-content: center;
+  gap: 2%;
+  background: linear-gradient(#e0e3e5, #62cef3);
+  color: #102f41;
+}
+
+.envelope svg {
+  width: 16cqw;
+  height: auto;
+  stroke-width: 1.5;
+}
+
+.contact h2 {
+  font-size: 6.8cqw;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+
+:global(.dark) .profile {
+  background: #18181b;
+  color: #fafafa;
+}
+
+:global(.dark) .contact {
+  background: linear-gradient(#081528, #064c6d);
+  color: #f0f9ff;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  right: 1%;
+  width: 54%;
+  transform: translateY(-50%);
+}
+
+.logo svg {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(#0009, #0009), url("./grain.svg");
+}
+
+.profile[aria-label="Medium"] .logo {
+  right: 4%;
+  width: 50%;
+}
+
+/* The reference crops the lower arms of the X at the card edge. */
+.profile[aria-label="X"] .logo {
+  top: -5%;
+  right: -2%;
+  width: 73%;
+  transform: none;
+}
+
+@media (min-width: 48rem) {
+  .gallery .contact:last-child:nth-of-type(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--gap)) / 2);
+  }
+}

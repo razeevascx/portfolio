@@ -57,27 +57,18 @@ export default function Navbar() {
           className="size-7 invert dark:invert-0 md:size-8"
         />
       </Link>
-      <div className="flex items-center justify-self-end gap-1 sm:gap-2">
-        <a
-          href="mailto:contact@razeev.com"
-          className="py-2 transition-colors hover:text-primary"
-        >
-          <span className="md:hidden">Email</span>
-          <span className="hidden md:inline">contact@razeev.com</span>
-        </a>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="grid size-10 place-items-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:outline-primary"
-        >
-          <span className="sr-only dark:hidden">Switch to dark mode</span>
-          <span className="sr-only hidden dark:block">
-            Switch to light mode
-          </span>
-          <Sun aria-hidden className="hidden size-5 dark:block" />
-          <Moon aria-hidden className="size-5 dark:hidden" />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className="grid size-10 justify-self-end place-items-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:outline-primary"
+      >
+        <span className="sr-only dark:hidden">Switch to dark mode</span>
+        <span className="sr-only hidden dark:block">
+          Switch to light mode
+        </span>
+        <Sun aria-hidden className="hidden size-5 dark:block" />
+        <Moon aria-hidden className="size-5 dark:hidden" />
+      </button>
     </nav>
   );
 }

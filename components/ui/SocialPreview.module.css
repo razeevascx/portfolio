@@ -1,0 +1,43 @@
+.popup {
+  width: min(34rem, 100vw - 1rem);
+  background: transparent;
+  outline: none;
+  text-align: left;
+  font-weight: normal;
+}
+
+.popup:not([data-single])::backdrop {
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.popup[data-single] {
+  width: min(19rem, 100vw - 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popup {
+    transition: opacity 200ms ease, translate 200ms ease, left 220ms ease, top 180ms ease;
+  }
+
+  .popup::backdrop {
+    transition: backdrop-filter 200ms ease-in-out;
+  }
+
+  .popup:is([data-starting-style], [data-ending-style])::backdrop {
+    backdrop-filter: blur(0);
+  }
+
+  .popup:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    translate: 0 6px;
+  }
+
+  .preview {
+    animation: reveal 160ms ease;
+  }
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+}

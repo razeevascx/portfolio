@@ -7,7 +7,7 @@ import SkillCard from "@/components/cards/SkillCard";
 
 export function TechStack() {
   return (
-    <div className="grid grid-cols-2 gap-px bg-border md:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {[...clouds, ...frameworksAndTools].map((skill) => (
         <SkillCard key={skill.label} skill={skill} />
       ))}
