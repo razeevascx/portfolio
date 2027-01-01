@@ -26,12 +26,7 @@ import {
   LayoutDashboard,
   Rocket,
 } from "lucide-react";
-import {
-  BrandingIllustration,
-  DevOpsIllustration,
-  FullStackIllustration,
-  UIUXIllustration,
-} from "@/components/illustration/ServiceIllustrations";
+import ServiceIllustration from "@/components/illustration/ServiceIllustration";
 import { IconXTwitter, IconGithub, IconMedium, IconPinterest } from "nucleo-social-media";
 
 
@@ -128,7 +123,7 @@ export const services = [
   {
     id: "06",
     icon: <Infinity />,
-    illustration: <DevOpsIllustration />,
+    illustration: <ServiceIllustration name="DevOpsIllustration" />,
     title: "Cloud & DevOps",
     description:
       "I build and manage cloud infrastructure, automate deployments, and add monitoring so your applications stay secure, reliable, and ready to scale.",
@@ -138,7 +133,7 @@ export const services = [
   {
     id: "01",
     icon: <PaletteIcon />,
-    illustration: <BrandingIllustration />,
+    illustration: <ServiceIllustration name="BrandingIllustration" />,
     title: "Branding",
     description:
       "I help shape your brand from strategy to visual identity, then build a design system that keeps every digital touchpoint consistent.",
@@ -153,7 +148,7 @@ export const services = [
   {
     id: "02",
     icon: <Code />,
-    illustration: <FullStackIllustration />,
+    illustration: <ServiceIllustration name="FullStackIllustration" />,
     title: "Product Engineering",
     description:
       "I take web products from idea to launch, building the frontend and backend around thoughtful architecture, responsive design, and strong performance.",
@@ -168,7 +163,7 @@ export const services = [
   {
     id: "03",
     icon: <Palette />,
-    illustration: <UIUXIllustration />,
+    illustration: <ServiceIllustration name="UIUXIllustration" />,
     title: "Product Design",
     description:
       "I translate user needs into clear journeys, wireframes, and polished interfaces, making your product easier and more enjoyable to use.",

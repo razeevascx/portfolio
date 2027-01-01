@@ -53,6 +53,8 @@ export const toastStore = {
       listeners.delete(listener);
     };
   },
+  // Keep the renderer mounted after first use so exit animations can finish.
+  hasShown: () => nextId > 0,
   getSnapshot: () => notifications,
   getServerSnapshot: () => empty,
 };

@@ -2,7 +2,6 @@
 
 import { Copy, Share } from 'lucide-react';
 import { IconXTwitter, IconLinkedin } from 'nucleo-social-media';
-import * as motion from 'motion/react-client';
 import { toast } from "@/components/hangry-ui/components/toast-store";
 
 interface BlogShareProps {
@@ -52,18 +51,17 @@ export function BlogShare({ title, slug }: BlogShareProps) {
       <span>Share on</span>
       <div className="flex items-center divide-x divide-border">
         {socialShares.map((social) => (
-          <motion.a
+          <a
             key={social.name}
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-2 hover:text-foreground"
-            whileTap={{ scale: 0.95 }}
+            className="px-3 py-2 hover:text-foreground motion-safe:transition-transform motion-safe:active:scale-95"
             aria-label={`Share on ${social.name}`}
             title={`Share on ${social.name}`}
           >
             {social.icon}
-          </motion.a>
+          </a>
         ))}
         <button
           type="button"

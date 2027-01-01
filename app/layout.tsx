@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
-import { Toaster } from "@/components/hangry-ui/components/toast";
+import { Toaster } from "@/components/hangry-ui/components/deferred-toaster";
 import { NoiseOverlay } from "@/components/background/Nebula";
 import { socialLinks } from "@/lib/constants";
 

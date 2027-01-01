@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import * as motion from "motion/react-client";
 
 import { cn } from "@/lib/utils";
 import Container from "./Container";
@@ -15,29 +14,19 @@ export function NotFound({ className }: Readonly<{ className?: string }>) {
       )}
     >
       <div className="text-center flex flex-col items-center">
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="text-7xl md:text-[12rem] font-black tracking-tighter leading-[0.8] mb-4 text-foreground"
+        <h1
+          className="motion-safe:animate-[error-title_800ms_cubic-bezier(0.22,1,0.36,1)_both] text-7xl md:text-[12rem] font-black tracking-tighter leading-[0.8] mb-4 text-foreground"
         >
           404 <span className="text-primary">ERROR</span>
-        </motion.h1>
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-        >
+        </h1>
+        <div className="motion-safe:animate-[error-message_600ms_ease-out_200ms_both]">
           <p className="max-w-2xl text-muted-foreground text-lg md:text-xl font-medium tracking-tight border-l-2 border-border pl-6 leading-relaxed mt-10">
             Oops... this page seems to have wandered off. It might have been
             moved, renamed, or decided to take a vacation in a different subnet.
           </p>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 md:gap-6 mb-8 md:mb-12 mt-12"
+        </div>
+        <div
+          className="motion-safe:animate-[error-links_600ms_ease-out_600ms_both] flex flex-col sm:flex-row gap-4 md:gap-6 mb-8 md:mb-12 mt-12"
         >
           <Link
             href="/"
@@ -51,7 +40,7 @@ export function NotFound({ className }: Readonly<{ className?: string }>) {
           >
             Contact now
           </Link>
-        </motion.div>
+        </div>
 
       </div>
     </Container>

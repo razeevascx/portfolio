@@ -1,36 +1,16 @@
 import { cn } from "@/lib/utils";
-import * as motion from "motion/react-client";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface ContainerProps {
   id?: string;
   children: ReactNode;
   className?: string;
-  variants?: any;
-  initial?: any;
-  animate?: any;
-  transition?: any;
 }
 
-export default function Container({
-  id,
-  children,
-  className,
-  variants,
-  initial = "hidden",
-  animate = "visible",
-  transition,
-}: Readonly<ContainerProps>) {
+export default function Container({ id, children, className }: Readonly<ContainerProps>) {
   return (
-    <motion.section
-      id={id}
-      className={cn("max-w-6xl mx-auto overflow-x-hidden", className)}
-      variants={variants}
-      initial={initial}
-      animate={animate}
-      transition={transition}
-    >
+    <section id={id} className={cn("max-w-6xl mx-auto overflow-x-hidden", className)}>
       {children}
-    </motion.section>
+    </section>
   );
 }

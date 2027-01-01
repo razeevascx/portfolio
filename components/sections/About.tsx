@@ -1,5 +1,5 @@
 import Items from "@/components/ui/Items";
-import Container from "@/components/Container";
+import * as motion from "motion/react-client";
 import ProfileCard from "../ui/ProfileCard";
 import SectionHeading from "../ui/SectionHeading";
 import { frameworksAndTools, clouds } from "@/lib/skills-data";
@@ -18,9 +18,9 @@ export function TechStack() {
 const About = async ({ isPage = false }: { isPage?: boolean }) => {
 
   return (
-    <Container
+    <motion.section
       id="about"
-      className="w-full p-5"
+      className="mx-auto w-full max-w-6xl overflow-x-hidden p-5"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -36,7 +36,7 @@ const About = async ({ isPage = false }: { isPage?: boolean }) => {
       </SectionHeading>
       <TechStack />
 
-    </Container>
+    </motion.section>
   );
 };
 

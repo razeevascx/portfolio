@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import {Button} from "@/components/ui/Button";
 
 export default function Error({
   error,
@@ -21,12 +20,13 @@ export default function Error({
       <p className="text-muted-foreground mb-8 max-w-md">
         An unexpected error occurred. We&apos;ve been notified and are looking into it.
       </p>
-      <Button
-        onClick={() => reset()}
-        className="bg-foreground text-background hover:opacity-90 px-8 py-3 rounded-md font-bold"
+      <button
+        type="button"
+        onClick={reset}
+        className="inline-flex h-10 shrink-0 items-center justify-center rounded-md border border-transparent bg-foreground bg-clip-padding px-8 py-3 text-xs font-bold tracking-widest whitespace-nowrap text-background uppercase transition-all outline-none select-none hover:bg-primary/80 hover:opacity-90 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:translate-y-px"
       >
         Try again
-      </Button>
+      </button>
     </div>
   );
 }

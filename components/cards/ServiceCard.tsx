@@ -1,5 +1,5 @@
 import type { services } from "@/lib/constants";
-import * as motion from "motion/react-client";
+import RevealCard from "@/components/cards/RevealCard";
 
 type ServiceCardProps = {
   service: (typeof services)[number];
@@ -7,10 +7,7 @@ type ServiceCardProps = {
 
 export default function ServiceCard({ service }: ServiceCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+    <RevealCard
       className="group relative min-w-0 overflow-hidden rounded-md border border-border bg-background transition-colors duration-300 hover:border-primary"
     >
       <div className="relative flex h-44 items-center justify-center overflow-hidden bg-muted/50 dark:bg-zinc-900/10 p-3 md:h-52 md:p-4">
@@ -36,6 +33,6 @@ export default function ServiceCard({ service }: ServiceCardProps) {
         </h3>
 
       </div>
-    </motion.div>
+    </RevealCard>
   );
 }

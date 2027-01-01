@@ -1,4 +1,3 @@
-import * as motion from "motion/react-client";
 import { socialLinks } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -41,14 +40,12 @@ function Socialicons({
   return (
     <div className={cn(`flex flex-wrap ${gap} ${className}`)}>
       {renderLinks.map((link) => (
-        <motion.a
+        <a
           key={link.name}
           href={link.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`flex items-center gap-1.5 ${sizeClasses[size]} text-muted-foreground hover:text-foreground transition-colors duration-300 `}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
+          className={`flex items-center gap-1.5 ${sizeClasses[size]} text-muted-foreground hover:text-foreground transition-[color,scale] duration-300 motion-safe:hover:scale-110 motion-safe:active:scale-95`}
           aria-label={showUsername && link.username ? `${link.name}: ${link.username}` : link.name}
         >
           {showIcon && link.icon}
@@ -58,7 +55,7 @@ function Socialicons({
           {showUsername && link.username && (
             <span className="text-xs font-bold">{link.username}</span>
           )}
-        </motion.a>
+        </a>
       ))}
     </div>
   );

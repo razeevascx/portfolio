@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { navlink } from "@/lib/Navlinks";
-import { cn } from "@/lib/utils";
 import { useScroll } from "@/hooks/scroll";
 
 const links = [{ id: "home", title: "Home", url: "/" }, ...navlink];
@@ -26,11 +25,11 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main navigation"
-      className={cn(
-        "sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b border-transparent px-3 sm:px-4 py-2 text-sm font-semibold md:rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200",
-        scrolled &&
-          "border-border bg-background/80 backdrop-blur-sm md:top-2  md:shadow-lg md:shadow-black/20",
-      )}
+      className={`sticky top-1 z-50 mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center border-b px-3 sm:px-4 py-2 text-sm font-semibold md:rounded-md md:border md:text-base motion-safe:transition-all motion-safe:duration-200 ${
+        scrolled
+          ? "border-border bg-background/80 backdrop-blur-sm md:top-2 md:shadow-lg md:shadow-black/20"
+          : "border-transparent"
+      }`}
     >
       <div className="flex gap-0.5 sm:gap-1">
         {links.map((link) => (
@@ -38,7 +37,7 @@ export default function Navbar() {
             key={link.id}
             href={link.url}
             aria-current={active === link.id ? "true" : undefined}
-            className="rounded-md px-1 min-[390px]:px-2 py-2 transition-colors hover:bg-foreground/5 aria-[current=true]:bg-foreground/10 aria-[current=true]:text-foreground sm:px-3"
+            className="rounded-md px-1 min-[390px]:px-2 py-2 text-muted-foreground transition-colors hover:bg-foreground/5 aria-[current=true]:bg-foreground/10 aria-[current=true]:text-foreground sm:px-3"
           >
             {link.title}
           </Link>

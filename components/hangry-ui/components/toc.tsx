@@ -1,8 +1,6 @@
 "use client";
 
 import { memo, useEffect, useState } from "react";
-import { useReducedMotion } from "motion/react";
-import * as motion from "motion/react-client";
 import { Card } from "@/components/hangry-ui/components/card";
 
 export type TocItem = { id: string; label: string; level?: 1 | 2 | 3 };
@@ -15,7 +13,6 @@ export const Toc = memo(function Toc({
 }: TocProps) {
   const [active, setActive] = useState<Set<string>>(new Set(items[0] ? [items[0].id] : []));
   const [hovered, setHovered] = useState<string | null>(null);
-  const reduced = useReducedMotion();
 
   useEffect(() => {
     let frame = 0;
@@ -70,7 +67,7 @@ export const Toc = memo(function Toc({
       <ul className="flex flex-col items-center gap-2.5" aria-label={title}>
         {items.map((item) => (
           <li key={item.id}>
-            <motion.a
+            <a
               href={`#${encodeURIComponent(item.id)}`}
               aria-label={item.label}
               data-active={active.has(item.id)}
@@ -78,8 +75,6 @@ export const Toc = memo(function Toc({
               onMouseEnter={() => setHovered(item.id)}
               onFocus={() => setHovered(item.id)}
               onBlur={() => setHovered(null)}
-              whileHover={reduced ? undefined : { scaleX: 1.08 }}
-              transition={{ duration: reduced ? 0 : 0.12 }}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 const heading = document.getElementById(item.id);
@@ -87,17 +82,17 @@ export const Toc = memo(function Toc({
                 event.preventDefault();
                 window.history.pushState(null, "", `#${encodeURIComponent(item.id)}`);
                 heading.focus({ preventScroll: true });
-                heading.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
+                heading.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
                 setActive(new Set([item.id]));
               }}
               style={{
                 width: item.level === 3 ? 12 : item.level === 2 ? 20 : 32,
                 marginLeft: ((item.level ?? 1) - 1) * 6,
               }}
-              className="block h-0.5 dark:h-px rounded-full bg-foreground/60 dark:bg-muted-foreground/40 transition-colors hover:bg-primary dark:hover:bg-foreground dark:hover:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:bg-primary dark:focus-visible:bg-foreground dark:focus-visible:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:outline-none data-[active=true]:bg-primary dark:data-[active=true]:bg-foreground dark:data-[active=true]:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)]"
+              className="block h-0.5 dark:h-px rounded-full bg-foreground/60 dark:bg-muted-foreground/40 transition-[color,background-color,scale] duration-[120ms] motion-safe:hover:scale-x-[1.08] hover:bg-primary dark:hover:bg-foreground dark:hover:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:bg-primary dark:focus-visible:bg-foreground dark:focus-visible:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)] focus-visible:outline-none data-[active=true]:bg-primary dark:data-[active=true]:bg-foreground dark:data-[active=true]:shadow-[0_0_5px_1px_color-mix(in_srgb,var(--foreground)_65%,transparent)]"
             >
               <span className="sr-only">{item.label}</span>
-            </motion.a>
+            </a>
           </li>
         ))}
       </ul>
@@ -121,7 +116,7 @@ export const Toc = memo(function Toc({
                     window.history.pushState(null, "", `#${encodeURIComponent(item.id)}`);
                     heading.focus({ preventScroll: true });
                     heading.scrollIntoView({
-                      behavior: reduced ? "instant" : "smooth",
+                      behavior: scrollBehavior(),
                       block: "start",
                     });
                     setActive(new Set([item.id]));
@@ -138,3 +133,7 @@ export const Toc = memo(function Toc({
     </nav>
   );
 });
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+}

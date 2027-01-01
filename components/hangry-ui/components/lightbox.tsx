@@ -1,8 +1,6 @@
 "use client";
 
 import { memo, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import * as motion from "motion/react-client";
-import { useReducedMotion } from "motion/react";
 import { X } from "lucide-react";
 
 /* eslint-disable @next/next/no-img-element */
@@ -27,7 +25,6 @@ export const Lightbox = memo(function Lightbox({
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(1);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -83,15 +80,8 @@ export const Lightbox = memo(function Lightbox({
         >
           <X aria-hidden="true" className="size-5" />
         </button>
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
-          animate={
-            open || reducedMotion
-              ? { opacity: 1, y: 0, scale: 1 }
-              : { opacity: 0, y: 12, scale: 0.98 }
-          }
-          transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
-          className="relative z-10 flex max-h-[96dvh] max-w-[96vw] flex-col items-center gap-3 pt-12"
+        <div
+          className="motion-safe:animate-[lightbox-enter_220ms_ease-out] relative z-10 flex max-h-[96dvh] max-w-[96vw] flex-col items-center gap-3 pt-12"
         >
           <div className="max-h-[90dvh] max-w-[96vw] overflow-hidden">
             <button
@@ -111,17 +101,16 @@ export const Lightbox = memo(function Lightbox({
                 <img
                   src={src}
                   alt={alt}
-                  className="max-h-[90dvh] max-w-[96vw] origin-center object-contain"
+                  className="max-h-[90dvh] max-w-[96vw] origin-center object-contain motion-safe:transition-transform motion-safe:duration-[180ms] motion-safe:ease-out"
                   style={{
                     transform: `scale(${zoom})`,
-                    transition: reducedMotion ? "none" : "transform 180ms ease-out",
                   }}
                 />
               )}
             </button>
           </div>
           {caption && <p className={`typography-caption text-center text-foreground`}>{caption}</p>}
-        </motion.div>
+        </div>
       </dialog>
     </>
   );

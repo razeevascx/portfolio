@@ -2,7 +2,6 @@ import BlogToc from "@/components/sections/blog/BlogToc";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/notion/blog";
 import { normalizeNotionDividers } from "@/lib/notion/markdown";
 import { notFound } from "next/navigation";
-import Container from "@/components/Container";
 import { evaluate } from "next-mdx-remote-client/rsc";
 import { collectBlogHeadings, type BlogTocItem } from "@/lib/blog-headings";
 import { useMDXComponents } from "@/mdx-components";
@@ -10,7 +9,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlogShare } from "@/components/sections/blog/BlogShare";
 import { Lightbox } from "@/components/hangry-ui/components/lightbox";
-import * as motion from "motion/react-client";
 import { Suspense, ViewTransition } from "react";
 import { DotmSquare11 } from "@/components/ui/dotm-square-11";
 
@@ -70,29 +68,6 @@ export async function generateMetadata(props: BlogPostPageProps) {
   } as any;
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants: any = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  },
-};
-
 function normalizeRawTables(markdown: string): string {
   return markdown.replace(
     /<table([^>]*)>([\s\S]*?)<\/table>/g,
@@ -108,12 +83,7 @@ function normalizeRawTables(markdown: string): string {
 
 export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   return (
-    <Container
-      className="mx-auto max-w-6xl"
-      initial={false}
-      animate="visible"
-      variants={containerVariants}
-    >
+    <section className="mx-auto max-w-6xl overflow-x-hidden">
       <Suspense
         fallback={
           <div className="size-60 mx-auto">
@@ -123,7 +93,7 @@ export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
       >
         <BlogPostContent params={props.params} />
       </Suspense>
-    </Container>
+    </section>
   );
 }
 
@@ -204,26 +174,22 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
 
   return (
     <article className="mx-auto pt-8 md:pt-12 px-5 flex flex-col lg:flex-row gap-12 relative items-start">
-      <motion.div
-        initial={false}
-        variants={itemVariants}
+      <div
         id={`blog-content-${post.id}`}
         className="blog-content min-w-0 w-full"
       >
         <ViewTransition name={`blog-post-${post.id}`} default="none" share="blog-card-transition">
           <header className="mb-6">
             <ViewTransition name={`blog-title-${post.id}`} default="none" share="blog-title-transition">
-              <motion.h1
-                variants={itemVariants}
+              <h1
                 className="text-foreground text-4xl md:text-5xl lg:text-6xl mb-4 font-geist font-extrabold tracking-tight "
               >
                 {post.title}
-              </motion.h1>
+              </h1>
             </ViewTransition>
 
             {post.image && (
-              <motion.div
-                variants={itemVariants}
+              <div
                 className="relative w-full h-[50dvh] rounded-lg overflow-hidden"
               >
                 <Lightbox
@@ -242,7 +208,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
                     fetchPriority="high"
                   />
                 </Lightbox>
-              </motion.div>
+              </div>
             )}
           </header>
         </ViewTransition>
@@ -259,7 +225,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
           </Link>
           <BlogShare title={post.title} slug={post.slug} />
         </footer>
-      </motion.div>
+      </div>
 
       <BlogToc key={post.id} items={tocItems} />
 
