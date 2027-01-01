@@ -2,8 +2,18 @@ import Items from "@/components/ui/Items";
 import Container from "@/components/Container";
 import ProfileCard from "../ui/ProfileCard";
 import SectionHeading from "../ui/SectionHeading";
-import { frameworksAndTools,clouds,marketingAndAds } from "@/lib/skills-data";
+import { frameworksAndTools, clouds } from "@/lib/skills-data";
 import SkillCard from "@/components/cards/SkillCard";
+
+export function TechStack() {
+  return (
+    <div className="grid grid-cols-2 gap-px bg-border md:grid-cols-4">
+      {[...clouds, ...frameworksAndTools].map((skill) => (
+        <SkillCard key={skill.label} skill={skill} />
+      ))}
+    </div>
+  );
+}
 
 const About = async ({ isPage = false }: { isPage?: boolean }) => {
 
@@ -24,11 +34,7 @@ const About = async ({ isPage = false }: { isPage?: boolean }) => {
       <SectionHeading className="mt-12">
         Tech Stack.
       </SectionHeading>
-      <div className="grid grid-cols-2 gap-px bg-border md:grid-cols-4">
-        {[...clouds, ...frameworksAndTools].map((skill) => (
-          <SkillCard key={skill.label} skill={skill} />
-        ))}
-      </div>
+      <TechStack />
 
     </Container>
   );

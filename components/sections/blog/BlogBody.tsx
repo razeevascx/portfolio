@@ -7,7 +7,7 @@ export function BlogBody({ children, className = '' }: BlogBodyProps) {
   return (
     <p
       className={`
-        my-5
+        my-4 first:mt-0 last:mb-0
         ${className}
       `}
     >

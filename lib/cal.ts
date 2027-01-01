@@ -3,16 +3,16 @@ export const calUsername = "razeevascx";
 export const bookingOptions = [
   {
     duration: "15min",
-    durationDisplay: "15 Min Discovery Call",
-    title: "Free Expert Consultation & Intro",
+    durationDisplay: "15 min",
+    title: "Free discovery call",
     description:
-      "Book a brief discovery call to evaluate your project needs, discuss technical goals, and see how professional software engineering can scale your business.",
+      "Tell me what you’re building, who it’s for, and when you’d like to launch. We’ll see if I can help and agree on a next step.",
   },
   {
     duration: "30min",
-    durationDisplay: "30 Min Strategy Session",
-    title: "1-on-1 Technical Strategy & Planning",
+    durationDisplay: "30 min",
+    title: "Technical strategy session",
     description:
-      "Schedule an in-depth session for expert technical guidance, architectural planning, and deep-dive problem solving tailored to your specific software requirements.",
+      "Bring a technical decision or a problem you’re stuck on. We’ll compare options, weigh the trade-offs, and outline a plan.",
   },
 ];

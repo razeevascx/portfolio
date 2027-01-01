@@ -7,38 +7,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const projects = await getProjectData();
   const projectImages = [...new Set(
-    projects.slice(0, 15).flatMap((project) => project.image ? [project.image] : []),
+    projects.flatMap((project) => project.image ? [`${baseUrl}/share/${project.slug}`] : []),
   )];
   const profileImage = "https://avatars.githubusercontent.com/u/154011772?v=4";
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      images: [profileImage, ...projectImages.slice(0, 4)],
+      images: [profileImage, ...projectImages],
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/about`,
-      images: [profileImage],
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      images: projectImages,
-      lastModified: now,
+      url: `${baseUrl}/pins`,
       changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: now,
-      changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...projects.map(({ slug }) => ({
+      url: `${baseUrl}/case-studies/${slug}`,
+      images: [`${baseUrl}/share/${slug}`],
+      priority: 0.7,
+    })),
     {
       url: `${baseUrl}/blog`,
       lastModified: now,

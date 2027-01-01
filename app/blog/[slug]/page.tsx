@@ -46,6 +46,8 @@ export async function generateMetadata(props: BlogPostPageProps) {
       description,
       url: canonical,
       type: "article",
+      siteName: "Rajeev Puri",
+      locale: "en_GB",
       publishedTime: post.publishedDate,
       authors: ["Rajeev Puri"],
       tags: post.tags,
@@ -60,6 +62,7 @@ export async function generateMetadata(props: BlogPostPageProps) {
     },
     twitter: {
       card: "summary_large_image",
+      creator: "@razeevascx",
       title: post.title,
       description,
       images: [imageUrl],
@@ -106,7 +109,7 @@ function normalizeRawTables(markdown: string): string {
 export default function BlogPostPage(props: Readonly<BlogPostPageProps>) {
   return (
     <Container
-      className="pt-6 mx-auto max-w-6xl"
+      className="mx-auto max-w-6xl"
       initial={false}
       animate="visible"
       variants={containerVariants}
@@ -200,7 +203,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
   };
 
   return (
-    <article className="mx-auto max-w-4xl pt-12 px-5 md:px-8 flex flex-col lg:flex-row gap-12 relative items-start">
+    <article className="mx-auto pt-8 md:pt-12 px-5 flex flex-col lg:flex-row gap-12 relative items-start">
       <motion.div
         initial={false}
         variants={itemVariants}
@@ -208,40 +211,20 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
         className="blog-content min-w-0 w-full"
       >
         <ViewTransition name={`blog-post-${post.id}`} default="none" share="blog-card-transition">
-          <header className="mb-5">
+          <header className="mb-6">
             <ViewTransition name={`blog-title-${post.id}`} default="none" share="blog-title-transition">
               <motion.h1
                 variants={itemVariants}
-                className="text-foreground text-4xl md:text-5xl lg:text-6xl  font-geist font-extrabold tracking-tight "
+                className="text-foreground text-4xl md:text-5xl lg:text-6xl mb-4 font-geist font-extrabold tracking-tight "
               >
                 {post.title}
               </motion.h1>
             </ViewTransition>
-            <motion.div variants={itemVariants} className="flex flex-wrap ">
-              <div className=" mt-4 mb-4 items-center gap-2 group transition-colors hover:text-foreground font-medium flex  text-lg text-zinc-400">
-                Written by{" "}
-                {post.createdByAvatar ? (
-                  <Image
-                    src={post.createdByAvatar}
-                    alt={post.createdby}
-                    width={24}
-                    height={24}
-                    className="rounded-full object-cover size-6"
-                    unoptimized
-                  />
-                ) : (
-                  <span className="size-6 rounded-full ">
-                    {post.createdby.charAt(0)}
-                  </span>
-                )}
-                {post.createdby}
-              </div>
-            </motion.div>
 
             {post.image && (
               <motion.div
                 variants={itemVariants}
-                className="relative w-full h-[50dvh] mb-8 rounded-lg overflow-hidden"
+                className="relative w-full h-[50dvh] rounded-lg overflow-hidden"
               >
                 <Lightbox
                   src={`/blog/${post.slug}/cover`}
@@ -267,7 +250,7 @@ async function BlogPostContent(props: Readonly<BlogPostPageProps>) {
         {content}
 
         <hr className="my-8 border-border" />
-        <footer className="not-prose flex flex-wrap items-center justify-between gap-4 pb-6">
+        <footer className="not-prose flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/blog"
             className="inline-flex items-center gap-2 text-sm text-foreground-secondary underline underline-offset-4 hover:text-foreground"

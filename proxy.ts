@@ -10,9 +10,6 @@ export default function middleware(request: NextRequest) {
     // Map routes to their llms.txt endpoints
     const routeMap: Record<string, string> = {
       "/": "/llms.txt",
-      "/about": "/about/llms.txt",
-      "/contact": "/contact/llms.txt",
-      "/projects": "/projects/llms.txt",
       "/services": "/services/llms.txt",
       "/service": "/services/llms.txt",
       "/blog": "/blog/llms.txt",

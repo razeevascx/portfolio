@@ -7,7 +7,8 @@ import {
   Legend,
   wrapText,
 } from "@/lib/curl-utils";
-import { projectList, services, socialLinks } from "@/lib/constants";
+import { getProjectData } from "@/lib/projectdata";
+import { services, socialLinks } from "@/lib/constants";
 import { frameworksAndTools, language } from "@/lib/skills-data";
 
 export async function GET(request: NextRequest) {
@@ -43,6 +44,7 @@ ${Legend()}
     return CurlResponse(content);
   }
 
+  const projectList = await getProjectData();
   const sections = [
     `# Rajeev Puri - Software Engineer`,
     `> Based in London, UK. Specializing in Next.js, React, and Scalable System Architecture. Building high-performance web applications with a focus on user-centric design and secure infrastructure.`,
@@ -61,7 +63,7 @@ ${Legend()}
     ...services.map(s => `### ${s.title}\n**Technologies**: ${s.technologies.join(", ")}`),
 
     `## Featured Projects`,
-    ...projectList.map(p => `### ${p.title}\n${p.description}\n- **Tech Stack**: ${Object.values(p.tech).map(t => t.id).join(", ")}\n- **Link**: [GitHub](${p.link})${p.stars ? `\n- **Stars**: ${p.stars}` : ""}${p.forks ? `\n- **Forks**: ${p.forks}` : ""}`),
+    ...projectList.map(p => `### ${p.title}\n${p.description}\n- **Tech Stack**: ${Object.values(p.tech).map(t => t.id).join(", ")}\n- **Link**: [Project](${p.liveLink || p.link})${p.stars ? `\n- **Stars**: ${p.stars}` : ""}${p.forks ? `\n- **Forks**: ${p.forks}` : ""}`),
 
     `## Contact Information`,
     `- **Email**: contact@razeev.com`,
@@ -71,10 +73,7 @@ ${Legend()}
     `## Terminal Access`,
     `You can also view this portfolio in your terminal:`,
     `- Home: \`curl -L ${baseUrl}/llms.txt\``,
-    `- About: \`curl -L ${baseUrl}/about/llms.txt\``,
-    `- Projects: \`curl -L ${baseUrl}/projects/llms.txt\``,
     `- Blog: \`curl -L ${baseUrl}/blog/llms.txt\``,
-    `- Contact: \`curl -L ${baseUrl}/contact/llms.txt\``,
   ];
 
   return CurlResponse(sections.join("\n\n"));

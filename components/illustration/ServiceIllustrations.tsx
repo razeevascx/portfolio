@@ -24,15 +24,15 @@ const COLORS = {
   purple: "#a855f7",
   cyan: "#06b6d4",
   zinc: {
-    950: "#020203",
-    900: "#09090b",
-    800: "#18181b",
-    700: "#27272a",
-    600: "#3f3f46",
-    500: "#71717a",
-    400: "#a1a1aa",
-    300: "#d4d4d8",
-    200: "#e4e4e7",
+    950: "light-dark(#ffffff, #020203)",
+    900: "light-dark(#f4f4f5, #09090b)",
+    800: "light-dark(#d4d4d8, #18181b)",
+    700: "light-dark(#a1a1aa, #27272a)",
+    600: "light-dark(#71717a, #3f3f46)",
+    500: "light-dark(#52525b, #71717a)",
+    400: "light-dark(#3f3f46, #a1a1aa)",
+    300: "light-dark(#27272a, #d4d4d8)",
+    200: "light-dark(#18181b, #e4e4e7)",
   },
 };
 
@@ -174,7 +174,7 @@ const BrandingIllustration = () => (
         y2="65"
         stroke={COLORS.accent}
         strokeWidth="1"
-        opacity="0.4"
+        opacity={0.4}
         variants={draw}
       />
     </motion.g>

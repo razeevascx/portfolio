@@ -1,3 +1,4 @@
+import { siteDescription } from "@/lib/metadata";
 import { Geist_Mono, Geist } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -24,51 +25,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://razeev.com"),
-  title: {
-    default: "Rajeev Puri",
-    template: "%s",
-  },
-  description:
-    "Rajeev Puri, also known as razeevascx and razeevpuree, is a London-based software engineer. Explore his Next.js, React, and TypeScript projects and articles.",
-  keywords: [
-    // Core Roles
-    "Software Engineer London",
-    "Full Stack Developer UK",
-    "Product Engineer",
-    "Next.js Expert",
-    "React Developer",
-    "TypeScript Architect",
-
-    // Tech Stack (High Demand)
-    "Node.js",
-    "PostgreSQL",
-    "Supabase",
-    "AWS Lambda",
-    "Docker",
-    "Python Automation",
-    "Mainframe Technologies",
-    "IBM Z Xplore",
-
-    // Methodologies & Concepts
-    "System Architecture",
-    "UI/UX Design",
-    "Database Optimization",
-    "Cloud DevOps",
-    "CI/CD",
-    "Agile Development",
-    "Web Performance Optimization",
-
-    // Niche / Emerging
-    "AI Integration",
-    "Passwordless Authentication",
-    "Fintech Development",
-    "Scalable SaaS",
-  ],
+  title: "Rajeev Puri | Software Engineer",
+  description: siteDescription,
   authors: [{ name: "Rajeev Puri", url: "https://razeev.com" }],
   creator: "Rajeev Puri",
   category: "technology",
@@ -87,18 +49,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  openGraph: {
-    type: "website",
-    locale: "en_GB",
-    url: "https://razeev.com",
-    siteName: "Rajeev Puri",
-    title: "Rajeev Puri",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rajeev Puri",
-    creator: "@razeevascx",
-  },
 };
 
 const jsonLd = {
@@ -115,12 +65,13 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         addressLocality: "London",
-        addressCountry: "UK",
+        addressCountry: "GB",
       },
-      description:
-        "Full-stack Software Engineer based in London, UK, specializing in Next.js, React, TypeScript, and scalable Cloud Architecture. Expert in building high-performance web applications and system design.",
+      description: siteDescription,
       email: "contact@razeev.com",
-      sameAs: socialLinks.map((link) => link.url).filter((url) => url.startsWith("https://")),
+      sameAs: socialLinks
+        .map((link) => link.url)
+        .filter((url) => url.startsWith("https://")),
       knowsAbout: [
         "Software Development",
         "React",
@@ -142,8 +93,7 @@ const jsonLd = {
       url: "https://razeev.com",
       name: "Rajeev Puri Portfolio",
       alternateName: "razeevascx",
-      description:
-        "Official portfolio of Rajeev Puri (razeevascx), a London-based software engineer building Next.js, React, and TypeScript applications.",
+      description: siteDescription,
       publisher: { "@id": "https://razeev.com/#person" },
     },
   ],
@@ -155,17 +105,28 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.className}`}>
+    <html
+      suppressHydrationWarning
+      lang="en-GB"
+      className={`${geistSans.className} ${geistMono.variable} dark`}
+    >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              document.documentElement.classList.toggle("dark", localStorage.getItem("theme") !== "light");
+            } catch {}`,
+          }}
+        />
         <script
           id="schema-org"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`antialiased font-sans dark selection:bg-primary/40`}>
+      <body className={`antialiased font-sans selection:bg-primary/40`}>
         <Navbar />
-        <NoiseOverlay />
+        {/* <NoiseOverlay /> */}
 
         {children}
         <Footer />

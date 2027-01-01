@@ -17,13 +17,13 @@ export default function Error({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">
-      <h2 className="text-3xl font-bold text-white mb-4">Something went wrong!</h2>
-      <p className="text-zinc-400 mb-8 max-w-md">
+      <h2 className="text-3xl font-bold text-foreground mb-4">Something went wrong!</h2>
+      <p className="text-muted-foreground mb-8 max-w-md">
         An unexpected error occurred. We&apos;ve been notified and are looking into it.
       </p>
       <Button
         onClick={() => reset()}
-        className="bg-white text-black hover:bg-zinc-200 px-8 py-3 rounded-md font-bold"
+        className="bg-foreground text-background hover:opacity-90 px-8 py-3 rounded-md font-bold"
       >
         Try again
       </Button>

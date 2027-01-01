@@ -29,32 +29,18 @@ export default function CopyCommand({
   return (
     <button
       onClick={handleCopy}
-      className={`flex flex-col sm:flex-row sm:items-center sm:justify-between px-4 py-3 gap-3 border border-white/10 transition-all bg-white/3 hover:bg-white/8 backdrop-blur-md group cursor-pointer w-full rounded-md text-left ${className}`}
+      className={`group grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-md border border-foreground/10 bg-foreground/3 p-3 text-left transition-colors hover:bg-foreground/8 cursor-pointer sm:w-fit sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4 sm:py-2.5 ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 flex-1 min-w-0">
-        <span className="text-sm md:text-base font-bold text-white whitespace-nowrap shrink-0">
-          {label}
-        </span>
-        <div className="flex-1 min-w-0 w-full rounded bg-black/40 px-3 py-1.5 border border-white/5 group-hover:border-white/10 transition-colors">
-          <code className="block text-xs md:text-sm font-mono text-blue-400 overflow-x-auto whitespace-nowrap scrollbar-none">
-            {command}
-          </code>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-center shrink-0 sm:ml-2 sm:pl-4 sm:border-l border-white/10 min-h-[24px]">
-        {copied ? (
-          <div className="flex items-center gap-2 text-green-400">
-            <Check size={16} />
-            <span className="text-[10px] font-black uppercase tracking-widest sm:hidden">Copied</span>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2 text-white/50 group-hover:text-white transition-colors">
-            <Copy size={16} />
-            <span className="text-[10px] font-black uppercase tracking-widest sm:hidden">Copy</span>
-          </div>
-        )}
-      </div>
+      <span className="text-sm font-bold text-foreground md:text-base">
+        {label}
+      </span>
+      <code className="col-span-2 row-start-2 min-w-0 overflow-x-auto whitespace-nowrap rounded border border-foreground/5 bg-background/40 px-2.5 py-1.5 font-(family-name:--font-geist-mono) text-xs text-primary sm:col-span-1 sm:row-start-auto md:text-sm">
+        {command}
+      </code>
+      <span className="col-start-2 row-start-1 flex items-center gap-2 text-muted-foreground group-hover:text-foreground sm:col-start-3 sm:border-l sm:border-foreground/10 sm:py-1 sm:pl-3">
+        {copied ? <Check size={16} className="text-green-700 dark:text-green-400" /> : <Copy size={16} />}
+        <span className="text-xs font-medium sm:sr-only">{copied ? "Copied" : "Copy"}</span>
+      </span>
     </button>
   );
 }

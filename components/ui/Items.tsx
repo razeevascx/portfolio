@@ -4,19 +4,19 @@ function Items({ Number = "", title, headingTag = "h2" }: any) {
   const Heading = headingTag;
   return (
     <motion.div
-      className="space-y-4 mb-16 "
+      className="mb-6 md:mb-8"
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
       <motion.div
-        className="border-l-4 border-blue-500 pl-4"
+        className={Number ? "border-l-4 border-blue-500 pl-4" : undefined}
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <Heading className="text-4xl md:text-5xl font-bold text-white">
-          <span className=" text-blue-500">{Number}. </span>
+        <Heading className="text-4xl md:text-5xl font-bold text-foreground">
+          {Number && <span className="text-blue-500">{Number}. </span>}
           {title}
         </Heading>
       </motion.div>

@@ -1,6 +1,6 @@
 const NoiseOverlay = () => (
   <div className="fixed inset-0 pointer-events-none z-100 overflow-hidden">
-    <svg className="w-full h-full opacity-[0.12]">
+    <svg className="w-full h-full opacity-[0.035] dark:opacity-[0.12]">
       <filter id="noiseFilter">
         <feTurbulence
           type="fractalNoise"
@@ -11,7 +11,7 @@ const NoiseOverlay = () => (
       </filter>
       <rect width="100%" height="100%" filter="url(#noiseFilter)" />
     </svg>
-    <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-50 bg-size-[100%_4px,3px_100%] pointer-events-none opacity-20"></div>
+    <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.03),rgba(0,255,0,0.01),rgba(0,0,255,0.03))] z-50 bg-size-[100%_4px,3px_100%] pointer-events-none opacity-5 dark:opacity-20"></div>
   </div>
 );
 

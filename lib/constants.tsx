@@ -58,16 +58,18 @@ export interface Service {
   type: "core" | "capable";
   title: string;
   description: string;
-  gridClass: string;
   technologies: string[];
 }
 
 export interface Project {
+  id: string;
+  slug: string;
   title: string;
   description: string;
   link: string;
   liveLink?: string;
   image?: string;
+  logo?: string;
   tech: Record<string, { id: string; icon: React.ReactNode | null }>;
   featured?: boolean;
   stars?: number;
@@ -130,7 +132,6 @@ export const services = [
     title: "Cloud & DevOps",
     description:
       "I build and manage cloud infrastructure, automate deployments, and add monitoring so your applications stay secure, reliable, and ready to scale.",
-    gridClass: "md:row-span-2",
     technologies: ["AWS/Vercel", "Docker", "Kubernetes", "GitHub Actions"],
     type: "capable",
   },
@@ -141,7 +142,6 @@ export const services = [
     title: "Branding",
     description:
       "I help shape your brand from strategy to visual identity, then build a design system that keeps every digital touchpoint consistent.",
-    gridClass: "md:col-span-2",
     technologies: [
       "Brand Architecture",
       "Figma",
@@ -157,7 +157,6 @@ export const services = [
     title: "Product Engineering",
     description:
       "I take web products from idea to launch, building the frontend and backend around thoughtful architecture, responsive design, and strong performance.",
-    gridClass: "md:col-span-1",
     technologies: [
       "TypeScript",
       "PostgreSQL",
@@ -173,7 +172,6 @@ export const services = [
     title: "Product Design",
     description:
       "I translate user needs into clear journeys, wireframes, and polished interfaces, making your product easier and more enjoyable to use.",
-    gridClass: "md:row-span-1",
     technologies: ["Figma", "Wireframing", "User Testing", "Framer Motion"],
     type: "core",
   },

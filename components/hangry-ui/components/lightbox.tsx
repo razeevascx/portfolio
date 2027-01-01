@@ -67,7 +67,7 @@ export const Lightbox = memo(function Lightbox({
         aria-label={caption ?? alt}
         onContextMenu={(event) => event.preventDefault()}
         onClose={() => setOpen(false)}
-        className="m-auto max-h-[96dvh] max-w-[96vw] overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[96dvh] max-w-[96vw] overflow-visible border-0 bg-transparent p-0 text-foreground backdrop:bg-background/90 backdrop:backdrop-blur-sm"
       >
         <button
           type="button"
@@ -107,18 +107,20 @@ export const Lightbox = memo(function Lightbox({
               data-zoomed={zoom > 1}
               className="block cursor-zoom-in border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-ring data-[zoomed=true]:cursor-zoom-out"
             >
-              <img
-                src={src}
-                alt={alt}
-                className="max-h-[90dvh] max-w-[96vw] origin-center object-contain"
-                style={{
-                  transform: `scale(${zoom})`,
-                  transition: reducedMotion ? "none" : "transform 180ms ease-out",
-                }}
-              />
+              {open && (
+                <img
+                  src={src}
+                  alt={alt}
+                  className="max-h-[90dvh] max-w-[96vw] origin-center object-contain"
+                  style={{
+                    transform: `scale(${zoom})`,
+                    transition: reducedMotion ? "none" : "transform 180ms ease-out",
+                  }}
+                />
+              )}
             </button>
           </div>
-          {caption && <p className={`typography-caption text-center text-white`}>{caption}</p>}
+          {caption && <p className={`typography-caption text-center text-foreground`}>{caption}</p>}
         </motion.div>
       </dialog>
     </>

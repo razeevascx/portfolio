@@ -1,68 +1,21 @@
 import { getBlogPosts } from "@/lib/notion/blog";
 import { Suspense } from "react";
 import { DotmSquare11 } from "@/components/ui/dotm-square-11";
-import { BlogPostCard } from "@/components/sections/blog";
-import Items from "@/components/ui/Items";
-import Container from "@/components/Container";
-import * as motion from "motion/react-client";
+import { BlogPostCard } from "@/components/sections/blog/BlogPostCard";
 
-import { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Blog | Rajeev Puri",
-  description:
-    "Technical insights and articles on Next.js, React, TypeScript, and software engineering. Sharing knowledge on building scalable web applications and modern digital experiences.",
-  alternates: {
-    canonical: "https://razeev.com/blog",
-  },
-  openGraph: {
-    title: "Blog | Rajeev Puri",
-    description:
-      "Technical insights and articles on Next.js, React, TypeScript, and software engineering. Sharing knowledge on building scalable web applications and modern digital experiences.",
-    url: "https://razeev.com/blog",
-    type: "website",
-  },
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants: any = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
+export const metadata = pageMetadata(
+  "Engineering Blog | Rajeev Puri",
+  "Technical articles by Rajeev Puri on web development, automation, testing and mainframe engineering.",
+  "/blog",
+  "/opengraph-image.png",
+);
 
 export default function BlogPage() {
   return (
-    <Container
-      id="blog"
-      className="w-full p-5"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      <motion.div variants={itemVariants}>
-        <Items
-          Number="04"
-          title="Blog"
-          headingTag="h1"
-        />
-      </motion.div>
-
+    <main id="blog" className="w-full px-5 pt-8 md:pt-12">
+      <h1 className="mb-6 text-4xl font-bold text-foreground md:mb-8 md:text-5xl">Blog</h1>
       <Suspense
         fallback={
           <div className="size-60 mx-auto">
@@ -72,7 +25,7 @@ export default function BlogPage() {
       >
         <BlogPosts />
       </Suspense>
-    </Container>
+    </main>
   );
 }
 
@@ -80,21 +33,20 @@ async function BlogPosts() {
   const posts = await getBlogPosts();
 
   return posts.length === 0 ? (
-    <motion.div
-      variants={itemVariants}
+    <div
       className="text-center py-20 border border-dashed border-border rounded-base"
     >
       <p className="text-foreground-muted text-lg tracking-widest font-bold">
         No blog posts yet. Check back soon!
       </p>
-    </motion.div>
+    </div>
   ) : (
-    <motion.div variants={containerVariants} className="blog-card-grid grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+    <div className="blog-card-grid grid grid-cols-1 gap-x-8 gap-y-8 md:gap-y-10 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, index) => (
-        <motion.div key={post.id} variants={itemVariants} className="relative">
+        <div key={post.id} className="relative">
           <BlogPostCard post={post} priority={index === 0} />
-        </motion.div>
+        </div>
       ))}
-    </motion.div>
+    </div>
   );
 }

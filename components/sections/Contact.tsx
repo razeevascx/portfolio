@@ -1,98 +1,52 @@
-import * as motion from "motion/react-client";
-import Items from "@/components/ui/Items";
-import { socialLinks } from "@/lib/constants";
-import Container from "@/components/Container";
-import { Mail } from "lucide-react";
-import Service from "./Service";
+import { CalendarDays, Target } from "lucide-react";
 
-function Contact({ isPage = false }: { isPage?: boolean }) {
-  const email = "contact@razeev.com";
-  const emailCode = `{
+const card = "min-w-0 rounded-md border border-border bg-background p-5 transition-colors hover:border-primary md:p-6";
+const grid = "grid gap-4 md:grid-cols-2 md:gap-5";
+const heading = "mb-2 flex items-center gap-3 text-xl font-semibold text-foreground";
+
+export default function Contact() {
+  const details = {
     name: "Rajeev Puri",
-    email: "${email}",
-    title: "BSc Student && Software Engineer",
-    gitHub: "https://github.com/razeevascx",
+    email: "contact@razeev.com",
+    title: "Software Engineer",
     website: "https://razeev.com",
-}`;
+  };
 
   return (
-    <>
-      <Container
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        id="contact"
-        className=" p-5"
-      >
-        <div className=" mx-auto">
-          <Items
-            Number="03"
-            title="Contact Me"
-            headingTag={isPage ? "h1" : "h2"}
-          />
-          <div className="relative">
-            <div className="rounded-md border-dashed border-2  p-6 font-mono text-sm  border-slate-700/50   hover:border-primary transition-all duration-300 group">
-              <span className="text-slate-400 ">{`// Contact Information`}</span>
-              <pre className="text-primary justify-normal text-lg font-serif font-bold tracking-wider whitespace-pre-wrap wrap-break-word">
-                <code>{emailCode}</code>
-              </pre>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2  mt-8">
-              <motion.a
-                href={`mailto:${email}`}
-                className={`flex flex-col justify-between p-6 md:p-8 border border-zinc-900 hover:border-primary transition-all duration-300 rounded-md group shadow-[0_0_20px_rgba(0,0,0,0.4)] hover:shadow-[0_0_30px_rgba(40,131,255,0.03)] select-none cursor-pointer `}
-              >
-                <div className="flex items-center gap-5">
-                  <div className="size-10 flex items-center justify-center border border-zinc-900 group-hover:border-primary  transition-all duration-300 shrink-0">
-                    <div className="text-white group-hover:text-primary transition-colors">
-                      <Mail className="text-2xl " />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-bold text-lg text-zinc-100 group-hover:text-primary tracking-wide transition-colors flex items-center gap-2">
-                      <span> Send Email</span>
-                    </div>
-                    <div className="text-xs text-zinc-500 font-sans mt-0.5">
-                      {email}
-                    </div>
-                  </div>
-                </div>
-              </motion.a>
-              {socialLinks
-                .filter((link) => link.name !== "Mail" && link.name !== "Pinterest")
-                .map((link, index) => (
-                  <motion.a
-                    key={index}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex flex-col justify-between p-6 md:p-8 border border-zinc-900 hover:border-primary transition-all duration-300 rounded-md group shadow-[0_0_20px_rgba(0,0,0,0.4)] hover:shadow-[0_0_30px_rgba(40,131,255,0.03)] select-none cursor-pointer ${link.hoverColor}`}
-                  >
-                    <div className="flex items-center gap-5">
-                      <div className="size-10 flex items-center justify-center border border-zinc-900 group-hover:border-primary  transition-all duration-300 shrink-0">
-                        <div className="text-white group-hover:text-primary transition-colors">
-                          {link.icon}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="font-bold text-lg text-zinc-100 group-hover:text-primary tracking-wide transition-colors flex items-center gap-2">
-                          <span>{link.name}</span>
-                        </div>
-                        <div className="text-xs text-zinc-500 font-sans mt-0.5">
-                          {link.description}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.a>
-                ))}
-            </div>
-          </div>
-        </div>
-      </Container>
-      <Service  />
-    </>
+    <div
+      className="rounded-md border-2 border-dashed border-slate-700/50 p-4 font-mono text-sm transition-colors hover:border-primary md:p-6"
+    >
+      <span className="text-muted-foreground">{"// Contact Information"}</span>
+      <pre className="font-bold whitespace-pre-wrap wrap-anywhere text-primary md:text-lg">
+        <code>{JSON.stringify(details, null, 2)}</code>
+      </pre>
+    </div>
   );
 }
 
-export default Contact;
+export function EnquiryCards() {
+  return (
+    <div className={grid}>
+      <div className={card}>
+        <h3 className={heading}>
+          <Target aria-hidden className="size-5 text-primary" /> Project goals
+        </h3>
+        <p className="leading-relaxed text-muted-foreground">
+          Email{" "}
+          <a href="mailto:contact@razeev.com" className="wrap-anywhere text-foreground underline underline-offset-4 hover:text-primary">
+            contact@razeev.com
+          </a>{" "}
+          with what you’re building, who it’s for, and where you need help.
+        </p>
+      </div>
+      <div className={card}>
+        <h3 className={heading}>
+          <CalendarDays aria-hidden className="size-5 text-primary" /> Timeline and budget
+        </h3>
+        <p className="leading-relaxed text-muted-foreground">
+          If you have a launch date or budget range in mind, include those too.
+        </p>
+      </div>
+    </div>
+  );
+}

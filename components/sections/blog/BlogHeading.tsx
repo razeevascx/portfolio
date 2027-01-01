@@ -24,7 +24,7 @@ export function BlogHeading({
   children,
   className = '',
 }: BlogHeadingProps) {
-  const baseStyles = 'text-foreground scroll-m-24 mb-4 mt-10 first:mt-0 font-semibold leading-snug tracking-tight';
+  const baseStyles = 'text-foreground scroll-m-24 mb-3 mt-7 md:mt-8 first:mt-0 font-semibold leading-snug tracking-tight';
 
   const sizeStyles = {
     h1: "text-3xl md:text-4xl",

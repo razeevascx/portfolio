@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useMemo, useState, type ComponentType, type SVGProps } from "react";
+import { memo, type ReactNode, useState, type ComponentType, type SVGProps } from "react";
 import {
   BashDark,
   Bun,
@@ -16,8 +16,6 @@ import {
   Yarn,
 } from "@ridemountainpig/svgl-react";
 import { Copy, FileCode } from "lucide-react";
-import hljs from "highlight.js";
-import "highlight.js/styles/atom-one-dark.css";
 import { toast } from "@/components/hangry-ui/components/toast-store";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/hangry-ui/components/tabs";
 import { GuideCard } from "@/components/hangry-ui/components/guide-card";
@@ -43,6 +41,7 @@ const languageIcons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
 
 interface CodeBlockProps {
   code?: string;
+  highlightedCode?: ReactNode;
   language?: string;
   filename?: string;
   showLineNumbers?: boolean;
@@ -54,6 +53,7 @@ interface CodeBlockProps {
 
 export function CodeBlock({
   code = 'const greeting = "Hello, world!";\nconsole.log(greeting);',
+  highlightedCode,
   language = "javascript",
   filename = "",
   showLineNumbers,
@@ -108,6 +108,7 @@ export function CodeBlock({
       )}
       <CodeBlockRenderer
         code={displayedCode}
+        highlightedCode={commands ? undefined : highlightedCode}
         language={displayedLanguage}
         filename={filename}
         showLineNumbers={
@@ -204,23 +205,19 @@ function CodeBlockHeader({
 
 const CodeBlockRenderer = memo(function CodeBlockRenderer({
   code,
+  highlightedCode,
   language,
   filename,
   showLineNumbers,
   packageManager,
 }: {
   code: string;
+  highlightedCode?: ReactNode;
   language: string;
   filename: string;
   showLineNumbers: boolean;
   packageManager?: string;
 }) {
-  const highlightedCode = useMemo(() => {
-    const highlighted = hljs.getLanguage(language)
-      ? hljs.highlight(code, { language }).value
-      : hljs.highlightAuto(code).value;
-    return highlighted;
-  }, [code, language]);
   return (
     <pre
       tabIndex={0}
@@ -240,10 +237,9 @@ const CodeBlockRenderer = memo(function CodeBlockRenderer({
           ))}
         </span>
       )}
-      <code
-        className="min-w-max font-mono whitespace-pre"
-        dangerouslySetInnerHTML={{ __html: highlightedCode }}
-      />
+      <code className="min-w-max font-mono whitespace-pre">
+        {highlightedCode ?? code}
+      </code>
     </pre>
   );
 });

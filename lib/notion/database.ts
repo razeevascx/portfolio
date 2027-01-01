@@ -21,6 +21,7 @@ export const getProjectRows = async (dataSourceId?: string) => {
       method: "post",
       body: {
         page_size: 100,
+        filter: { property: "Featured", checkbox: { equals: true } },
         start_cursor,
       },
     });

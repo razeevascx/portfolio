@@ -18,7 +18,7 @@ export default function CalBookingButton() {
       const cal = await getCalApi({ namespace: "footer-booking" });
       cal("modal", {
         calLink,
-        config: { layout: "month_view", theme: "dark", useSlotsViewOnSmallScreen: "true" },
+        config: { layout: "month_view", theme: document.documentElement.classList.contains("dark") ? "dark" : "light", useSlotsViewOnSmallScreen: "true" },
       });
     } catch {
       window.location.assign(bookingUrl);
@@ -33,7 +33,7 @@ export default function CalBookingButton() {
       onClick={openCalendar}
       aria-busy={opening}
       aria-haspopup="dialog"
-      className="inline-flex min-h-11 items-center justify-center border border-zinc-100 bg-zinc-100 px-5 py-2.5 text-base font-medium leading-6 text-zinc-950 transition-colors hover:border-white hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex min-h-11 items-center justify-center border border-foreground bg-foreground px-5 py-2.5 text-base font-medium leading-6 text-background transition-colors hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {opening ? "Opening…" : "Book a call"}
     </a>

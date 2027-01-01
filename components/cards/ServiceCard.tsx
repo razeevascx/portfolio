@@ -1,34 +1,21 @@
-import { cn } from "@/lib/utils";
-import { Activity, ChevronRightIcon, Layers } from "lucide-react";
+import type { services } from "@/lib/constants";
 import * as motion from "motion/react-client";
 
-interface ServiceCardProps {
-  service: any;
-  index: number;
-  className?: string;
-}
+type ServiceCardProps = {
+  service: (typeof services)[number];
+};
 
-const ServiceCard = ({ service, index,className }: ServiceCardProps) => {
-
+export default function ServiceCard({ service }: ServiceCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className={cn(
-        className,
-        "group relative flex flex-col rounded-md border border-zinc-800 bg-black transition-all duration-300 hover:border-primary overflow-hidden ",
-      )}
+      className="group relative min-w-0 overflow-hidden rounded-md border border-border bg-background transition-colors duration-300 hover:border-primary"
     >
-      {/* Visual Header / Illustration Slot */}
-      <div className="relative flex-1 min-h-40 p-6 flex items-center justify-center bg-zinc-900/10 overflow-hidden">
-        <div className="  transition-all duration-500 group-hover:scale-110 z-10">
-          {service.illustration || (
-            <Layers
-              size={40}
-              className="text-zinc-800 group-hover:text-primary transition-colors duration-300"
-            />
-          )}
+      <div className="relative flex h-44 items-center justify-center overflow-hidden bg-muted/50 dark:bg-zinc-900/10 p-3 md:h-52 md:p-4">
+        <div className="z-10 h-full w-full max-w-sm transition-transform duration-500 group-hover:scale-110">
+          {service.illustration}
         </div>
         {/* Decorative Grid Overlay */}
         <div
@@ -43,31 +30,12 @@ const ServiceCard = ({ service, index,className }: ServiceCardProps) => {
         <div className="absolute top-0 left-0 w-full h-px bg-accent-purple/30 -translate-y-full group-hover:animate-[scan_3s_linear_infinite]" />
       </div>
 
-      <div className="flex flex-col p-5 bg-black border-t border-zinc-800 group-hover:border-accent-purple/50 transition-colors">
-        <h3 className="text-xl md:text-2xl font-bold leading-tight text-white group-hover:text-blue-400 transition-colors duration-300">
+      <div className="p-5 md:p-6 bg-background border-t border-border group-hover:border-accent-purple/50 transition-colors">
+        <h3 className="text-xl md:text-2xl font-bold leading-tight text-foreground group-hover:text-primary transition-colors duration-300">
           {service.title}
         </h3>
 
-        <p className="text-zinc-500 text-base leading-relaxed group-hover:text-zinc-300 transition-colors duration-300 min-h-20 line-clamp-2">
-          {service.description}
-        </p>
-
-{/*
-        <div className="hidden lg:flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-zinc-900">
-          <div className="flex flex-wrap gap-2">
-            {service.technologies.map((tech: string, idx: number) => (
-              <span
-                key={idx}
-                className="inline-block px-3 py-1 text-[10px] text-zinc-500 border border-zinc-800 bg-zinc-900/50 font-mono uppercase tracking-wider group-hover:border-blue-500/20 group-hover:text-blue-300 transition-all duration-300"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div> */}
       </div>
     </motion.div>
   );
-};
-
-export default ServiceCard;
+}

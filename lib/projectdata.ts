@@ -1,4 +1,5 @@
 "use cache";
+import { cacheLife } from "next/cache";
 import type { Project } from "@/lib/constants";
 import { getProjectRows } from "@/lib/notion/database";
 
@@ -67,6 +68,7 @@ function toTechStack(technologies: string[]): Project["tech"] {
 }
 
 export async function getProjectData(): Promise<Project[]> {
+  cacheLife({ stale: 60, revalidate: 300, expire: 1800 });
   try {
     const rows = await getProjectRows();
 
@@ -76,12 +78,17 @@ export async function getProjectData(): Promise<Project[]> {
 
         const technologies = getTechnologies(props.Technologies);
 
+        const title = getPlainText(props.Name) || "Untitled";
+        const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         return {
-          title: getPlainText(props.Name) || "Untitled",
+          id: row.id,
+          slug: slug || row.id,
+          title,
           description: getPlainText(props.Description),
           link: props["GitHub Link"]?.url || "",
           liveLink: props["Live Link"]?.url || undefined,
           image: getImageUrl(props.Image),
+          logo: getImageUrl(props.Logo) ?? row.icon?.file?.url ?? row.icon?.custom_emoji?.url ?? row.icon?.external?.url,
           tech: toTechStack(technologies),
           featured: !!props.Featured?.checkbox,
           stars:
@@ -94,9 +101,9 @@ export async function getProjectData(): Promise<Project[]> {
               : undefined,
         } as Project;
       })
-      .filter((project) => project.title || project.link);
+      .filter((project) => project.featured);
     return projects.sort(
-      (a, b) => Number(!!(b as any).image) - Number(!!(a as any).image),
+      (a, b) => Number(!!b.image) - Number(!!a.image),
     );
   } catch (error) {
     console.error("Failed to load project data from Notion:", error);

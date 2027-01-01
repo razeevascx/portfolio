@@ -46,12 +46,12 @@ export const components = {
       <BlogBody>{children}</BlogBody>
     ),
   ul: ({ children }: any) => (
-    <ul className="my-5 list-disc pl-6 marker:text-muted-foreground [&>li]:mt-2 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
+    <ul className="my-4 list-disc pl-6 marker:text-muted-foreground [&>li+li]:mt-1 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
       {children}
     </ul>
   ),
   ol: ({ children }: any) => (
-    <ol className="my-5 list-decimal pl-6 marker:text-muted-foreground [&>li]:mt-2 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
+    <ol className="my-4 list-decimal pl-6 marker:text-muted-foreground [&>li+li]:mt-1 [&_p]:my-2 [&_ul]:my-2 [&_ol]:my-2">
       {children}
     </ol>
   ),
@@ -130,7 +130,7 @@ export const components = {
 
   // Tables
   table: ({ children }: any) => (
-    <div className="table-wrapper my-8 overflow-x-auto">
+    <div className="table-wrapper my-6 overflow-x-auto">
       <table className="w-full min-w-160">
         {Children.toArray(children).some((child) => {
           if (!isValidElement(child)) {

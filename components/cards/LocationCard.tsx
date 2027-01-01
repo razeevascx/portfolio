@@ -20,17 +20,17 @@ export default function LocationCard({
   statusDotClass = "bg-emerald-500",
 }: LocationCardProps) {
   return (
-    <div className="p-8 md:p-10 space-y-6 rounded-md border border-zinc-800  cursor-pointer  hover:border-primary ">
-      <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-[0.25em] block">
+    <div className="p-8 md:p-10 space-y-6 rounded-md border border-border  cursor-pointer  hover:border-primary ">
+      <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-[0.25em] block">
         {label}
       </span>
 
       <div>
-        <h3 className="text-white text-4xl font-semibold tracking-tight">
+        <h3 className="text-foreground text-4xl font-semibold tracking-tight">
           {title}
         </h3>
         {subtitle && (
-          <p className="text-zinc-500 text-xs mt-1 font-sans">{subtitle}</p>
+          <p className="text-muted-foreground text-xs mt-1 font-sans">{subtitle}</p>
         )}
       </div>
 
@@ -38,7 +38,7 @@ export default function LocationCard({
 
 
       {status && (
-        <div className="flex items-center gap-2 text-[10px] text-zinc-500 uppercase tracking-widest pt-2">
+        <div className="flex items-center gap-2 text-[10px] text-muted-foreground uppercase tracking-widest pt-2">
           <span
             className={`w-2 h-2 rounded-full animate-pulse ${statusDotClass}`}
           />

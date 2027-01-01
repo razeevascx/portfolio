@@ -34,10 +34,7 @@ ${post.tags.length > 0 ? `- **Tags**: ${post.tags.join(", ")}` : ""}
 
 ## Legend
 - Home: curl razeev.com/llms.txt
-- About: curl razeev.com/about/llms.txt
 - Blog: curl razeev.com/blog/llms.txt
-- Projects: curl razeev.com/projects/llms.txt
-- Contact: curl razeev.com/contact/llms.txt
 `;
     return CurlResponse(mdContent);
   }
